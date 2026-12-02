@@ -3,7 +3,7 @@ title: Triple Whale
 description: Track your NEXT campaign in Triple Whale on a store that syncs orders to Shopify. Stores without Shopify can load the pixel but do not get attributed sales yet.
 sidebar_label: Triple Whale
 audience: [merchant, developer]
-last_verified: 2026-11-16
+last_verified: 2026-12-02
 tags:
  - Guide
 ---
@@ -76,18 +76,22 @@ A shopper who pays with Apple Pay, Google Pay or PayPal may never type an email 
 
 ## Verify it works
 
+<Callout type="warn" title="Test orders do not show in Triple Whale reports">
+Triple Whale leaves Shopify test orders out of its Summary and Attribution reports. A test order can reach Shopify and still never appear in Triple Whale, even when everything is set up correctly. To check attribution, place a small real order.
+</Callout>
+
 1. Open your campaign in a new private window, with test details on the link, for example `?utm_source=tw-test&utm_campaign=tw-test`.
 2. In the browser console, run `TriplePixel('State')`. It should return `"Ready"`.
-3. Type an email at checkout and place an order.
-4. Check the order reached Shopify with the `NEXT` tag. A [test order](https://docs.nextcommerce.com/docs/manage/orders/test-orders) is not sent to Shopify automatically, so request fulfillment on it in NEXT. It arrives in Shopify marked as a test order.
-5. In Triple Whale, find the order by the buyer's email and check the source it is attributed to.
+3. Type an email into the checkout and place a small real order with a card. This is a real charge, not a test card payment, so use a low-priced product and refund the order afterwards. Do not use an express button such as Apple Pay, Google Pay or PayPal for this check, because the email is then not typed into the checkout.
+4. Check the order reached Shopify with the `NEXT` tag, and that the email on the Shopify order is exactly the one you typed.
+5. In Triple Whale, open the order's customer journey and check that it shows your campaign visit and your test source.
 
 | What you see in Triple Whale | What it means |
 | --- | --- |
-| One order, attributed to your test source | Everything is working |
-| One order, not attributed | The order arrived from Shopify, but Triple Whale did not connect it to the visit. Check `triplewhale_contact_enabled` is on and the email matches |
+| One order, with your campaign visit and test source | Everything is working |
+| One order, with no campaign visit | The order arrived from Shopify, but Triple Whale did not connect it to the visit. Check `triplewhale_contact_enabled` is on and the email on the Shopify order exactly matches the one typed at checkout |
 | Two orders for one sale | The campaign is still sending the purchase. Check `triplewhale_blocked_events`. If that is set, the order may have shipped in two parts, which [shows as two Shopify orders](https://guides.nextcommerce.com/guides/shop-sync-daily-operations#shopify-analytics) |
-| No order | The order has not reached Shopify yet, or Triple Whale is not connected to that Shopify store |
+| No order | The order was a test order, it has not reached Shopify yet, or Triple Whale is not connected to that Shopify store |
 
 Triple Whale's Pixel Helper extension only works in a normal Chrome window. In Triple Whale's Pixel Settings, "Online Store: Not Installed" is expected for a campaign.
 

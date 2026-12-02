@@ -66,13 +66,10 @@ The campaign does not send the purchase itself. If it did, Triple Whale would se
 | Any page loads | The visit |
 | An item is added to the cart | `AddToCart` |
 | The shopper enters an email or phone at checkout | `Contact` |
+| The order is placed | `Contact`, from the email and phone on the order |
 | The order syncs to Shopify | The order, through Triple Whale's Shopify connection |
 
 The sale appears in Triple Whale after the order syncs to Shopify, not at the moment of payment. An accepted upsell is added to the same NEXT order, so it is included when that order syncs.
-
-<Callout type="warn" title="Express wallet buyers">
-A shopper who pays with Apple Pay, Google Pay or PayPal may never type an email or phone into the checkout. No `Contact` is sent for them, so Triple Whale may not be able to connect their order to an ad.
-</Callout>
 
 ## Verify it works
 
@@ -82,7 +79,7 @@ Triple Whale leaves Shopify test orders out of its Summary and Attribution repor
 
 1. Open your campaign in a new private window, with test details on the link, for example `?utm_source=tw-test&utm_campaign=tw-test`.
 2. In the browser console, run `TriplePixel('State')`. It should return `"Ready"`.
-3. Type an email into the checkout and place a small real order with a card. This is a real charge, not a test card payment, so use a low-priced product and refund the order afterwards. Do not use an express button such as Apple Pay, Google Pay or PayPal for this check, because the email is then not typed into the checkout.
+3. Type an email into the checkout and place a small real order with a card. This is a real charge, not a test card payment, so use a low-priced product and refund the order afterwards. Do not use an express button such as Apple Pay, Google Pay or PayPal for this check, because the order then uses your wallet's email and you cannot compare it against one you typed.
 4. Check the order reached Shopify with the `NEXT` tag, and that the email on the Shopify order is exactly the one you typed.
 5. In Triple Whale, open the order's customer journey and check that it shows your campaign visit and your test source.
 

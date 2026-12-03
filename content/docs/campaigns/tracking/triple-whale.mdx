@@ -3,7 +3,7 @@ title: Triple Whale
 description: Track your NEXT campaign in Triple Whale on a store that syncs orders to Shopify. Stores without Shopify can load the pixel but do not get attributed sales yet.
 sidebar_label: Triple Whale
 audience: [merchant, developer]
-last_verified: 2026-12-02
+last_verified: 2026-12-03
 tags:
  - Guide
 ---
@@ -20,7 +20,7 @@ This guide is for stores that sync their orders to Shopify with Shop Sync, where
 3. Shop Sync creates the order in Shopify, and Triple Whale picks it up from there.
 4. Triple Whale uses the email or phone to connect the Shopify order to the campaign visit.
 
-The campaign does not send the purchase itself. If it did, Triple Whale would see the same sale twice: once from the campaign and once from Shopify.
+The campaign does not send the purchase itself. Triple Whale gets the sale from Shopify.
 
 ## Before you start
 
@@ -53,7 +53,7 @@ The campaign does not send the purchase itself. If it did, Triple Whale would se
 | `triplewhale_name` | Turns the pixel on for your Triple Whale shop |
 | `triplewhale_platform` | Ties the campaign to your Shopify store in Triple Whale |
 | `triplewhale_contact_enabled` | Sends the shopper's email and phone, so the Shopify order can be connected to the visit |
-| `triplewhale_blocked_events` | Stops the campaign sending the purchase, so the sale is counted once |
+| `triplewhale_blocked_events` | Stops the campaign sending the purchase. Shopify already sends the order to Triple Whale |
 
 <Callout type="info" title="This sends personal data">
 `triplewhale_contact_enabled` sends the shopper's email and phone to Triple Whale as soon as they are entered. It is not tied to the marketing opt-in checkbox. Turn it on only when your privacy policy covers it. See [Privacy and consent](/docs/campaigns/tracking#privacy-and-consent).
@@ -87,7 +87,7 @@ Triple Whale leaves Shopify test orders out of its Summary and Attribution repor
 | --- | --- |
 | One order, with your campaign visit and test source | Everything is working |
 | One order, with no campaign visit | The order arrived from Shopify, but Triple Whale did not connect it to the visit. Check `triplewhale_contact_enabled` is on and the email on the Shopify order exactly matches the one typed at checkout |
-| Two orders for one sale | The campaign is still sending the purchase. Check `triplewhale_blocked_events`. If that is set, the order may have shipped in two parts, which [shows as two Shopify orders](https://guides.nextcommerce.com/guides/shop-sync-daily-operations#shopify-analytics) |
+| Two orders for one sale | The order may have shipped in two parts, which [shows as two Shopify orders](https://guides.nextcommerce.com/guides/shop-sync-daily-operations#shopify-analytics). Also check `triplewhale_blocked_events` is set as in the setup above |
 | No order | The order was a test order, it has not reached Shopify yet, or Triple Whale is not connected to that Shopify store |
 
 Triple Whale's Pixel Helper extension only works in a normal Chrome window. In Triple Whale's Pixel Settings, "Online Store: Not Installed" is expected for a campaign.

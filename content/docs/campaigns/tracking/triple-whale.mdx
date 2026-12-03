@@ -87,7 +87,7 @@ Triple Whale leaves Shopify test orders out of its Summary and Attribution repor
 | --- | --- |
 | One order, with your campaign visit and test source | Everything is working |
 | One order, with no campaign visit | The order arrived from Shopify, but Triple Whale did not connect it to the visit. Check `triplewhale_contact_enabled` is on and the email on the Shopify order exactly matches the one typed at checkout |
-| Two orders for one sale | The order may have shipped in two parts, which [shows as two Shopify orders](https://guides.nextcommerce.com/guides/shop-sync-daily-operations#shopify-analytics) |
+| Two orders for one sale | The order may have shipped in two parts, which [shows as two Shopify orders](https://guides.nextcommerce.com/guides/shop-sync-daily-operations#shopify-analytics). Also check `triplewhale_blocked_events` is set as in the setup above |
 | No order | The order was a test order, it has not reached Shopify yet, or Triple Whale is not connected to that Shopify store |
 
 Triple Whale's Pixel Helper extension only works in a normal Chrome window. In Triple Whale's Pixel Settings, "Online Store: Not Installed" is expected for a campaign.

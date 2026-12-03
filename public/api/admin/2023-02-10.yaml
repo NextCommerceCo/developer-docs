@@ -57,6 +57,7 @@ components:
             * `hua_han` - hua_han
             * `jt_express` - jt_express
             * `jy_express` - jy_express
+            * `komon_express` - komon_express
             * `myhermes` - myhermes
             * `ontrac` - ontrac
             * `other` - other
@@ -99,6 +100,7 @@ components:
             - hua_han
             - jt_express
             - jy_express
+            - komon_express
             - myhermes
             - ontrac
             - other
@@ -123,7 +125,7 @@ components:
           type:
             - string
             - 'null'
-          x-spec-enum-id: c0cf6bc6e54c4dfa
+          x-spec-enum-id: 4e8518865d28784c
         lines:
           items:
             type:
@@ -288,6 +290,127 @@ components:
           type: object
       required:
         - available_locations
+      type: object
+    BaseTransaction:
+      properties:
+        amount:
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          type: string
+        amount_available_for_refund:
+          default: '0.00'
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          type: string
+        attribution:
+          allOf:
+            - $ref: '#/components/schemas/MarketingAttribution'
+          readOnly: true
+        auth_code:
+          maxLength: 255
+          type:
+            - string
+            - 'null'
+        currency:
+          maxLength: 6
+          type:
+            - string
+            - 'null'
+        date_created:
+          format: date-time
+          readOnly: true
+          type: string
+        external_id:
+          maxLength: 255
+          type:
+            - string
+            - 'null'
+        id:
+          readOnly: true
+          type: integer
+        initiator:
+          allOf:
+            - $ref: '#/components/schemas/Agent'
+          readOnly: true
+        is_disputed:
+          type: boolean
+        is_external:
+          type: boolean
+        is_test:
+          type:
+            - boolean
+            - 'null'
+        network_transaction_id:
+          maxLength: 255
+          type:
+            - string
+            - 'null'
+        order:
+          type:
+            - string
+            - 'null'
+        parent_id:
+          description: |
+            The ID of an associated transaction.
+            - For capture transactions, the parent is the authorization transaction. 
+            - For void transactions, the parent is the authorization transaction. 
+            - For refund transactions, the parent is the debit transaction. 
+          readOnly: true
+          type:
+            - integer
+            - 'null'
+        payment_details:
+          allOf:
+            - $ref: '#/components/schemas/TransactionPaymentDetail'
+          readOnly: true
+        payment_method:
+          maxLength: 255
+          type:
+            - string
+            - 'null'
+        report_values:
+          allOf:
+            - $ref: '#/components/schemas/TransactionReportValues'
+          readOnly: true
+        response_code:
+          type: integer
+        statement_descriptor:
+          maxLength: 255
+          type:
+            - string
+            - 'null'
+        status:
+          description: |-
+            * `succeeded` - Succeeded
+            * `failed` - Failed
+          enum:
+            - succeeded
+            - failed
+            - ''
+          type: string
+          x-spec-enum-id: d90eeb0b4be0fcef
+        subscription:
+          allOf:
+            - $ref: '#/components/schemas/TransactionSubscription'
+          readOnly: true
+        type:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserInline'
+      required:
+        - amount
+        - attribution
+        - date_created
+        - id
+        - initiator
+        - order
+        - parent_id
+        - payment_details
+        - report_values
+        - response_code
+        - subscription
+        - type
+        - user
       type: object
     BillingAddress:
       properties:
@@ -720,7 +843,7 @@ components:
         description:
           type: string
         external_tax_code:
-          description: Tax code to be used with external tax systems such as Avalara, Taxjar.
+          description: Tax code to be used with external tax systems such as Avalara, TaxJar.
           maxLength: 64
           title: Tax Code
           type:
@@ -774,7 +897,7 @@ components:
         description:
           type: string
         external_tax_code:
-          description: Tax code to be used with external tax systems such as Avalara, Taxjar.
+          description: Tax code to be used with external tax systems such as Avalara, TaxJar.
           maxLength: 64
           title: Tax Code
           type:
@@ -2462,6 +2585,8 @@ components:
             - string
             - 'null'
         currency:
+          maxLength: 3
+          title: Dispute Currency
           type:
             - string
             - 'null'
@@ -2471,7 +2596,6 @@ components:
           type: string
         happened_at:
           format: date-time
-          readOnly: true
           title: Dispute Date
           type: string
         id:
@@ -2489,12 +2613,11 @@ components:
         report_amount:
           format: decimal
           pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
-          readOnly: true
           type:
             - string
             - 'null'
         report_currency:
-          readOnly: true
+          maxLength: 3
           type:
             - string
             - 'null'
@@ -2544,13 +2667,12 @@ components:
             - new
             - open
             - resolved
-          readOnly: true
           type: string
           x-spec-enum-id: 4c48cc1c536a35b2
         transaction:
-          type:
-            - integer
-            - 'null'
+          allOf:
+            - $ref: '#/components/schemas/BaseTransaction'
+          readOnly: true
         type:
           description: |-
             * `alert` - Alert
@@ -2558,18 +2680,13 @@ components:
           enum:
             - alert
             - chargeback
-          readOnly: true
           type: string
           x-spec-enum-id: 3c60da80149644ea
       required:
         - date_created
-        - happened_at
         - id
         - order
-        - report_amount
-        - report_currency
-        - status
-        - type
+        - transaction
       type: object
     DisputeNote:
       properties:
@@ -2597,75 +2714,6 @@ components:
         - id
         - message
         - updated_at
-      type: object
-    DisputeRequest:
-      properties:
-        amount:
-          format: decimal
-          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
-          title: Dispute Amount
-          type:
-            - string
-            - 'null'
-        arn:
-          maxLength: 256
-          type:
-            - string
-            - 'null'
-        case_number:
-          maxLength: 256
-          type:
-            - string
-            - 'null'
-        currency:
-          type:
-            - string
-            - 'null'
-        metadata:
-          oneOf:
-            - {}
-            - type: 'null'
-        resolution:
-          description: |-
-            * `could_not_find_order` - Transaction Not found
-            * `declined_or_canceled_nothing_to_do` - Nothing To Do
-            * `issued_full_refund` - Issued Full Refund
-            * `issued_refund_for_remaining_amount` - Refunded Remaining Amount
-            * `3ds_authorized_successfully` - Transaction 3DS Authorized
-            * `previously_refunded_nothing_to_do` - Previously Refunded
-            * `unable_to_refund_merchant_account_closed` - Unable to Refund
-            * `won` - Won
-            * `lost` - Lost
-            * `accepted` - Accepted
-            * `other` - Other
-          enum:
-            - could_not_find_order
-            - declined_or_canceled_nothing_to_do
-            - issued_full_refund
-            - issued_refund_for_remaining_amount
-            - 3ds_authorized_successfully
-            - previously_refunded_nothing_to_do
-            - unable_to_refund_merchant_account_closed
-            - won
-            - lost
-            - accepted
-            - other
-            - ''
-            - null
-          type:
-            - string
-            - 'null'
-          x-spec-enum-id: e6e5fbbffbd90aea
-        resolution_other_message:
-          maxLength: 256
-          title: Other Message
-          type:
-            - string
-            - 'null'
-        transaction:
-          type:
-            - integer
-            - 'null'
       type: object
     Export:
       properties:
@@ -5668,7 +5716,64 @@ components:
             - integer
             - 'null'
       type: object
-    PatchedDisputeRequest:
+    PatchedProductImageUpdateRequest:
+      properties:
+        caption:
+          maxLength: 200
+          type: string
+        display_order:
+          description: An image with a display order of zero will be the primary image for a product
+          maximum: 2147483647
+          minimum: 0
+          type: integer
+        variants:
+          items:
+            type: integer
+          type: array
+      type: object
+    PatchedUpdateDefinitionRequest:
+      properties:
+        enable_export:
+          default: false
+          type: boolean
+        enable_filter:
+          default: false
+          type: boolean
+        name:
+          maxLength: 255
+          minLength: 1
+          type: string
+        object:
+          description: |-
+            Source object this metadata is linked to.
+
+            * `attribution` - Attribution
+            * `customer` - Customer
+            * `dispute` - Dispute
+            * `line` - Line Item
+            * `order` - Order
+            * `product` - Product
+            * `variant` - Variant
+            * `blog` - Blog
+            * `page` - Page
+          enum:
+            - attribution
+            - customer
+            - dispute
+            - line
+            - order
+            - product
+            - variant
+            - blog
+            - page
+          type: string
+          x-spec-enum-id: 0f14c63699a4309c
+        validations:
+          items:
+            $ref: '#/components/schemas/ValidationRequest'
+          type: array
+      type: object
+    PatchedUpdateDisputeRequest:
       properties:
         amount:
           format: decimal
@@ -5736,63 +5841,6 @@ components:
           type:
             - integer
             - 'null'
-      type: object
-    PatchedProductImageUpdateRequest:
-      properties:
-        caption:
-          maxLength: 200
-          type: string
-        display_order:
-          description: An image with a display order of zero will be the primary image for a product
-          maximum: 2147483647
-          minimum: 0
-          type: integer
-        variants:
-          items:
-            type: integer
-          type: array
-      type: object
-    PatchedUpdateDefinitionRequest:
-      properties:
-        enable_export:
-          default: false
-          type: boolean
-        enable_filter:
-          default: false
-          type: boolean
-        name:
-          maxLength: 255
-          minLength: 1
-          type: string
-        object:
-          description: |-
-            Source object this metadata is linked to.
-
-            * `attribution` - Attribution
-            * `customer` - Customer
-            * `dispute` - Dispute
-            * `line` - Line Item
-            * `order` - Order
-            * `product` - Product
-            * `variant` - Variant
-            * `blog` - Blog
-            * `page` - Page
-          enum:
-            - attribution
-            - customer
-            - dispute
-            - line
-            - order
-            - product
-            - variant
-            - blog
-            - page
-          type: string
-          x-spec-enum-id: 0f14c63699a4309c
-        validations:
-          items:
-            $ref: '#/components/schemas/ValidationRequest'
-          type: array
       type: object
     PatchedUpdateGiftCardRequest:
       properties:
@@ -7925,7 +7973,7 @@ components:
         num_in_stock:
           maximum: 2147483647
           minimum: -2147483648
-          title: Number in stock
+          title: Number in Stock
           type:
             - integer
             - 'null'
@@ -7975,7 +8023,7 @@ components:
         num_in_stock:
           maximum: 2147483647
           minimum: -2147483648
-          title: Number in stock
+          title: Number in Stock
           type:
             - integer
             - 'null'
@@ -8025,7 +8073,7 @@ components:
         num_in_stock:
           maximum: 2147483647
           minimum: -2147483648
-          title: Number in stock
+          title: Number in Stock
           type:
             - integer
             - 'null'
@@ -8073,7 +8121,7 @@ components:
         num_in_stock:
           maximum: 2147483647
           minimum: -2147483648
-          title: Number in stock
+          title: Number in Stock
           type:
             - integer
             - 'null'
@@ -8096,7 +8144,7 @@ components:
         num_in_stock:
           maximum: 2147483647
           minimum: -2147483648
-          title: Number in stock
+          title: Number in Stock
           type:
             - integer
             - 'null'
@@ -9019,6 +9067,7 @@ components:
             * `hua_han` - hua_han
             * `jt_express` - jt_express
             * `jy_express` - jy_express
+            * `komon_express` - komon_express
             * `myhermes` - myhermes
             * `ontrac` - ontrac
             * `other` - other
@@ -9061,6 +9110,7 @@ components:
             - hua_han
             - jt_express
             - jy_express
+            - komon_express
             - myhermes
             - ontrac
             - other
@@ -9082,7 +9132,7 @@ components:
             - ysd_post
             - yunexpress
           type: string
-          x-spec-enum-id: c0cf6bc6e54c4dfa
+          x-spec-enum-id: 4e8518865d28784c
         carrier_other_name:
           maxLength: 256
           type:
@@ -9692,6 +9742,75 @@ components:
       required:
         - name
         - object
+      type: object
+    UpdateDisputeRequest:
+      properties:
+        amount:
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          title: Dispute Amount
+          type:
+            - string
+            - 'null'
+        arn:
+          maxLength: 256
+          type:
+            - string
+            - 'null'
+        case_number:
+          maxLength: 256
+          type:
+            - string
+            - 'null'
+        currency:
+          type:
+            - string
+            - 'null'
+        metadata:
+          oneOf:
+            - {}
+            - type: 'null'
+        resolution:
+          description: |-
+            * `could_not_find_order` - Transaction Not found
+            * `declined_or_canceled_nothing_to_do` - Nothing To Do
+            * `issued_full_refund` - Issued Full Refund
+            * `issued_refund_for_remaining_amount` - Refunded Remaining Amount
+            * `3ds_authorized_successfully` - Transaction 3DS Authorized
+            * `previously_refunded_nothing_to_do` - Previously Refunded
+            * `unable_to_refund_merchant_account_closed` - Unable to Refund
+            * `won` - Won
+            * `lost` - Lost
+            * `accepted` - Accepted
+            * `other` - Other
+          enum:
+            - could_not_find_order
+            - declined_or_canceled_nothing_to_do
+            - issued_full_refund
+            - issued_refund_for_remaining_amount
+            - 3ds_authorized_successfully
+            - previously_refunded_nothing_to_do
+            - unable_to_refund_merchant_account_closed
+            - won
+            - lost
+            - accepted
+            - other
+            - ''
+            - null
+          type:
+            - string
+            - 'null'
+          x-spec-enum-id: e6e5fbbffbd90aea
+        resolution_other_message:
+          maxLength: 256
+          title: Other Message
+          type:
+            - string
+            - 'null'
+        transaction:
+          type:
+            - integer
+            - 'null'
       type: object
     UpdateOrderRequest:
       properties:
@@ -12222,13 +12341,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedDisputeRequest'
+              $ref: '#/components/schemas/PatchedUpdateDisputeRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedDisputeRequest'
+              $ref: '#/components/schemas/PatchedUpdateDisputeRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedDisputeRequest'
+              $ref: '#/components/schemas/PatchedUpdateDisputeRequest'
       responses:
         '200':
           content:
@@ -12263,13 +12382,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DisputeRequest'
+              $ref: '#/components/schemas/UpdateDisputeRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/DisputeRequest'
+              $ref: '#/components/schemas/UpdateDisputeRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/DisputeRequest'
+              $ref: '#/components/schemas/UpdateDisputeRequest'
       responses:
         '200':
           content:
@@ -19807,7 +19926,7 @@ webhooks:
                               num_in_stock:
                                 maximum: 2147483647
                                 minimum: -2147483648
-                                title: Number in stock
+                                title: Number in Stock
                                 type: integer
                               partner_sku:
                                 type: string
@@ -20653,7 +20772,86 @@ webhooks:
                 resolution: null
                 resolution_other_message: null
                 status: string
-                transaction: null
+                transaction:
+                  amount: '0.00'
+                  amount_available_for_refund: '0.00'
+                  attribution:
+                    affiliate: null
+                    agent:
+                      email: null
+                      first_name: string
+                      id: 0
+                      last_name: string
+                    funnel: null
+                    gclid: null
+                    metadata: {}
+                    subaffiliate1: null
+                    subaffiliate2: null
+                    subaffiliate3: null
+                    subaffiliate4: null
+                    subaffiliate5: null
+                    utm_campaign: null
+                    utm_content: null
+                    utm_medium: null
+                    utm_source: null
+                    utm_term: null
+                  auth_code: null
+                  currency: null
+                  date_created: '2024-01-01T00:00:00Z'
+                  external_id: null
+                  id: 0
+                  initiator:
+                    email: null
+                    first_name: string
+                    id: 0
+                    last_name: string
+                  is_disputed: false
+                  is_external: false
+                  is_test: null
+                  network_transaction_id: null
+                  order: null
+                  parent_id: null
+                  payment_details:
+                    avs_code: string
+                    avs_message: string
+                    bankcard_exp_month: null
+                    bankcard_exp_year: null
+                    bankcard_first_six: null
+                    bankcard_last_four: null
+                    bankcard_number: null
+                    card_token: string
+                    cvv_code: string
+                    cvv_message: string
+                    gateway:
+                      id: 0
+                      is_next_payments: false
+                      name: string
+                      type: string
+                    is_3ds: false
+                    optimized_3ds: false
+                    paypal_vault_id: string
+                    sca_flow: string
+                  payment_method: null
+                  report_values:
+                    amount: '0.00'
+                    currency: string
+                  response_code: 0
+                  statement_descriptor: null
+                  status: string
+                  subscription:
+                    billing_cycle: null
+                    id: 0
+                  type: string
+                  user:
+                    accepts_marketing: false
+                    email: null
+                    first_name: string
+                    id: 0
+                    ip: null
+                    language: null
+                    last_name: string
+                    phone_number: null
+                    user_agent: null
                 type: string
               event_id: a7a26ff2-e851-45b6-9634-d595f45458b7
               event_type: dispute.created
@@ -20685,6 +20883,8 @@ webhooks:
                       maxLength: 256
                       type: string
                     currency:
+                      maxLength: 3
+                      title: Dispute Currency
                       type: string
                     date_created:
                       format: date-time
@@ -20704,6 +20904,7 @@ webhooks:
                       pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
                       type: string
                     report_currency:
+                      maxLength: 3
                       type: string
                     resolution:
                       description: |-
@@ -20750,7 +20951,261 @@ webhooks:
                       type: string
                       x-spec-enum-id: 4c48cc1c536a35b2
                     transaction:
-                      type: integer
+                      properties:
+                        amount:
+                          format: decimal
+                          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+                          type: string
+                        amount_available_for_refund:
+                          default: '0.00'
+                          format: decimal
+                          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+                          type: string
+                        attribution:
+                          properties:
+                            affiliate:
+                              description: Affiliate identifier.
+                              maxLength: 500
+                              type: string
+                            agent:
+                              properties:
+                                email:
+                                  format: email
+                                  maxLength: 254
+                                  title: Email address
+                                  type: string
+                                first_name:
+                                  maxLength: 255
+                                  type: string
+                                id:
+                                  type: integer
+                                last_name:
+                                  maxLength: 255
+                                  type: string
+                              required:
+                                - id
+                              type: object
+                            funnel:
+                              description: The marketing funnel attributed to the order.
+                              type: string
+                            gclid:
+                              description: Google Click Identifier.
+                              maxLength: 500
+                              type: string
+                            metadata:
+                              description: Additional attribution metadata.
+                            subaffiliate1:
+                              description: Sub-affiliate identifier 1.
+                              maxLength: 500
+                              title: Sub-Affiliate 1
+                              type: string
+                            subaffiliate2:
+                              description: Sub-affiliate identifier 2.
+                              maxLength: 500
+                              title: Sub-Affiliate 2
+                              type: string
+                            subaffiliate3:
+                              description: Sub-affiliate identifier 3.
+                              maxLength: 500
+                              title: Sub-Affiliate 3
+                              type: string
+                            subaffiliate4:
+                              description: Sub-affiliate identifier 4.
+                              maxLength: 500
+                              title: Sub-Affiliate 4
+                              type: string
+                            subaffiliate5:
+                              description: ' Sub-affiliate identifier 5.'
+                              maxLength: 500
+                              title: Sub-Affiliate 5
+                              type: string
+                            utm_campaign:
+                              description: Campaign name.
+                              maxLength: 500
+                              type: string
+                            utm_content:
+                              description: Content of the traffic (e.g., banner, text link).
+                              maxLength: 500
+                              type: string
+                            utm_medium:
+                              description: Medium of the traffic (e.g., email, CPC).
+                              maxLength: 500
+                              type: string
+                            utm_source:
+                              description: Source of the traffic (e.g., search engine, newsletter).
+                              maxLength: 500
+                              type: string
+                            utm_term:
+                              description: Search term or keyword.
+                              maxLength: 500
+                              type: string
+                          type: object
+                        auth_code:
+                          maxLength: 255
+                          type: string
+                        currency:
+                          maxLength: 6
+                          type: string
+                        date_created:
+                          format: date-time
+                          type: string
+                        external_id:
+                          maxLength: 255
+                          type: string
+                        id:
+                          type: integer
+                        initiator:
+                          properties:
+                            email:
+                              format: email
+                              maxLength: 254
+                              title: Email address
+                              type: string
+                            first_name:
+                              maxLength: 255
+                              type: string
+                            id:
+                              type: integer
+                            last_name:
+                              maxLength: 255
+                              type: string
+                          type: object
+                        is_disputed:
+                          type: boolean
+                        is_external:
+                          type: boolean
+                        is_test:
+                          type: boolean
+                        network_transaction_id:
+                          maxLength: 255
+                          type: string
+                        order:
+                          type: string
+                        parent_id:
+                          description: |
+                            The ID of an associated transaction.
+                            - For capture transactions, the parent is the authorization transaction. 
+                            - For void transactions, the parent is the authorization transaction. 
+                            - For refund transactions, the parent is the debit transaction. 
+                          type: integer
+                        payment_details:
+                          properties:
+                            avs_code:
+                              description: AVS result code returned by the gateway.
+                              type: string
+                            avs_message:
+                              description: Description of the AVS result.
+                              type: string
+                            bankcard_exp_month:
+                              type: integer
+                            bankcard_exp_year:
+                              type: integer
+                            bankcard_first_six:
+                              title: First Six
+                              type: string
+                            bankcard_last_four:
+                              title: Last four
+                              type: string
+                            bankcard_number:
+                              type: string
+                            card_token:
+                              type: string
+                            cvv_code:
+                              description: CVV result code returned by the gateway.
+                              type: string
+                            cvv_message:
+                              description: Description of the CVV result.
+                              type: string
+                            gateway:
+                              properties:
+                                id:
+                                  type: integer
+                                is_next_payments:
+                                  type: boolean
+                                name:
+                                  type: string
+                                type:
+                                  type: string
+                              type: object
+                            is_3ds:
+                              type: boolean
+                            optimized_3ds:
+                              type: boolean
+                            paypal_vault_id:
+                              type: string
+                            sca_flow:
+                              type: string
+                          type: object
+                        payment_method:
+                          maxLength: 255
+                          type: string
+                        report_values:
+                          properties:
+                            amount:
+                              format: decimal
+                              pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+                              type: string
+                            currency:
+                              type: string
+                          type: object
+                        response_code:
+                          type: integer
+                        statement_descriptor:
+                          maxLength: 255
+                          type: string
+                        status:
+                          description: |-
+                            * `succeeded` - Succeeded
+                            * `failed` - Failed
+                          enum:
+                            - succeeded
+                            - failed
+                            - ''
+                          type: string
+                          x-spec-enum-id: d90eeb0b4be0fcef
+                        subscription:
+                          properties:
+                            billing_cycle:
+                              type: integer
+                            id:
+                              type: integer
+                          type: object
+                        type:
+                          type: string
+                        user:
+                          properties:
+                            accepts_marketing:
+                              title: Subscribe to Marketing Emails
+                              type: boolean
+                            email:
+                              format: email
+                              maxLength: 254
+                              title: Email address
+                              type: string
+                            first_name:
+                              maxLength: 255
+                              type: string
+                            id:
+                              type: integer
+                            ip:
+                              title: Ip address
+                              type: string
+                            language:
+                              maxLength: 10
+                              title: Preferred language
+                              type: string
+                            last_name:
+                              maxLength: 255
+                              type: string
+                            phone_number:
+                              maxLength: 128
+                              type: string
+                            user_agent:
+                              type: string
+                          required:
+                            - id
+                          type: object
+                      type: object
                     type:
                       description: |-
                         * `alert` - Alert
@@ -20762,13 +21217,9 @@ webhooks:
                       x-spec-enum-id: 3c60da80149644ea
                   required:
                     - date_created
-                    - happened_at
                     - id
                     - order
-                    - report_amount
-                    - report_currency
-                    - status
-                    - type
+                    - transaction
                   type: object
                 event_id:
                   description: Unique id associated with this webhook event.
@@ -20839,7 +21290,86 @@ webhooks:
                 resolution: null
                 resolution_other_message: null
                 status: string
-                transaction: null
+                transaction:
+                  amount: '0.00'
+                  amount_available_for_refund: '0.00'
+                  attribution:
+                    affiliate: null
+                    agent:
+                      email: null
+                      first_name: string
+                      id: 0
+                      last_name: string
+                    funnel: null
+                    gclid: null
+                    metadata: {}
+                    subaffiliate1: null
+                    subaffiliate2: null
+                    subaffiliate3: null
+                    subaffiliate4: null
+                    subaffiliate5: null
+                    utm_campaign: null
+                    utm_content: null
+                    utm_medium: null
+                    utm_source: null
+                    utm_term: null
+                  auth_code: null
+                  currency: null
+                  date_created: '2024-01-01T00:00:00Z'
+                  external_id: null
+                  id: 0
+                  initiator:
+                    email: null
+                    first_name: string
+                    id: 0
+                    last_name: string
+                  is_disputed: false
+                  is_external: false
+                  is_test: null
+                  network_transaction_id: null
+                  order: null
+                  parent_id: null
+                  payment_details:
+                    avs_code: string
+                    avs_message: string
+                    bankcard_exp_month: null
+                    bankcard_exp_year: null
+                    bankcard_first_six: null
+                    bankcard_last_four: null
+                    bankcard_number: null
+                    card_token: string
+                    cvv_code: string
+                    cvv_message: string
+                    gateway:
+                      id: 0
+                      is_next_payments: false
+                      name: string
+                      type: string
+                    is_3ds: false
+                    optimized_3ds: false
+                    paypal_vault_id: string
+                    sca_flow: string
+                  payment_method: null
+                  report_values:
+                    amount: '0.00'
+                    currency: string
+                  response_code: 0
+                  statement_descriptor: null
+                  status: string
+                  subscription:
+                    billing_cycle: null
+                    id: 0
+                  type: string
+                  user:
+                    accepts_marketing: false
+                    email: null
+                    first_name: string
+                    id: 0
+                    ip: null
+                    language: null
+                    last_name: string
+                    phone_number: null
+                    user_agent: null
                 type: string
               event_id: a7a26ff2-e851-45b6-9634-d595f45458b7
               event_type: dispute.updated
@@ -20871,6 +21401,8 @@ webhooks:
                       maxLength: 256
                       type: string
                     currency:
+                      maxLength: 3
+                      title: Dispute Currency
                       type: string
                     date_created:
                       format: date-time
@@ -20890,6 +21422,7 @@ webhooks:
                       pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
                       type: string
                     report_currency:
+                      maxLength: 3
                       type: string
                     resolution:
                       description: |-
@@ -20936,7 +21469,261 @@ webhooks:
                       type: string
                       x-spec-enum-id: 4c48cc1c536a35b2
                     transaction:
-                      type: integer
+                      properties:
+                        amount:
+                          format: decimal
+                          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+                          type: string
+                        amount_available_for_refund:
+                          default: '0.00'
+                          format: decimal
+                          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+                          type: string
+                        attribution:
+                          properties:
+                            affiliate:
+                              description: Affiliate identifier.
+                              maxLength: 500
+                              type: string
+                            agent:
+                              properties:
+                                email:
+                                  format: email
+                                  maxLength: 254
+                                  title: Email address
+                                  type: string
+                                first_name:
+                                  maxLength: 255
+                                  type: string
+                                id:
+                                  type: integer
+                                last_name:
+                                  maxLength: 255
+                                  type: string
+                              required:
+                                - id
+                              type: object
+                            funnel:
+                              description: The marketing funnel attributed to the order.
+                              type: string
+                            gclid:
+                              description: Google Click Identifier.
+                              maxLength: 500
+                              type: string
+                            metadata:
+                              description: Additional attribution metadata.
+                            subaffiliate1:
+                              description: Sub-affiliate identifier 1.
+                              maxLength: 500
+                              title: Sub-Affiliate 1
+                              type: string
+                            subaffiliate2:
+                              description: Sub-affiliate identifier 2.
+                              maxLength: 500
+                              title: Sub-Affiliate 2
+                              type: string
+                            subaffiliate3:
+                              description: Sub-affiliate identifier 3.
+                              maxLength: 500
+                              title: Sub-Affiliate 3
+                              type: string
+                            subaffiliate4:
+                              description: Sub-affiliate identifier 4.
+                              maxLength: 500
+                              title: Sub-Affiliate 4
+                              type: string
+                            subaffiliate5:
+                              description: ' Sub-affiliate identifier 5.'
+                              maxLength: 500
+                              title: Sub-Affiliate 5
+                              type: string
+                            utm_campaign:
+                              description: Campaign name.
+                              maxLength: 500
+                              type: string
+                            utm_content:
+                              description: Content of the traffic (e.g., banner, text link).
+                              maxLength: 500
+                              type: string
+                            utm_medium:
+                              description: Medium of the traffic (e.g., email, CPC).
+                              maxLength: 500
+                              type: string
+                            utm_source:
+                              description: Source of the traffic (e.g., search engine, newsletter).
+                              maxLength: 500
+                              type: string
+                            utm_term:
+                              description: Search term or keyword.
+                              maxLength: 500
+                              type: string
+                          type: object
+                        auth_code:
+                          maxLength: 255
+                          type: string
+                        currency:
+                          maxLength: 6
+                          type: string
+                        date_created:
+                          format: date-time
+                          type: string
+                        external_id:
+                          maxLength: 255
+                          type: string
+                        id:
+                          type: integer
+                        initiator:
+                          properties:
+                            email:
+                              format: email
+                              maxLength: 254
+                              title: Email address
+                              type: string
+                            first_name:
+                              maxLength: 255
+                              type: string
+                            id:
+                              type: integer
+                            last_name:
+                              maxLength: 255
+                              type: string
+                          type: object
+                        is_disputed:
+                          type: boolean
+                        is_external:
+                          type: boolean
+                        is_test:
+                          type: boolean
+                        network_transaction_id:
+                          maxLength: 255
+                          type: string
+                        order:
+                          type: string
+                        parent_id:
+                          description: |
+                            The ID of an associated transaction.
+                            - For capture transactions, the parent is the authorization transaction. 
+                            - For void transactions, the parent is the authorization transaction. 
+                            - For refund transactions, the parent is the debit transaction. 
+                          type: integer
+                        payment_details:
+                          properties:
+                            avs_code:
+                              description: AVS result code returned by the gateway.
+                              type: string
+                            avs_message:
+                              description: Description of the AVS result.
+                              type: string
+                            bankcard_exp_month:
+                              type: integer
+                            bankcard_exp_year:
+                              type: integer
+                            bankcard_first_six:
+                              title: First Six
+                              type: string
+                            bankcard_last_four:
+                              title: Last four
+                              type: string
+                            bankcard_number:
+                              type: string
+                            card_token:
+                              type: string
+                            cvv_code:
+                              description: CVV result code returned by the gateway.
+                              type: string
+                            cvv_message:
+                              description: Description of the CVV result.
+                              type: string
+                            gateway:
+                              properties:
+                                id:
+                                  type: integer
+                                is_next_payments:
+                                  type: boolean
+                                name:
+                                  type: string
+                                type:
+                                  type: string
+                              type: object
+                            is_3ds:
+                              type: boolean
+                            optimized_3ds:
+                              type: boolean
+                            paypal_vault_id:
+                              type: string
+                            sca_flow:
+                              type: string
+                          type: object
+                        payment_method:
+                          maxLength: 255
+                          type: string
+                        report_values:
+                          properties:
+                            amount:
+                              format: decimal
+                              pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+                              type: string
+                            currency:
+                              type: string
+                          type: object
+                        response_code:
+                          type: integer
+                        statement_descriptor:
+                          maxLength: 255
+                          type: string
+                        status:
+                          description: |-
+                            * `succeeded` - Succeeded
+                            * `failed` - Failed
+                          enum:
+                            - succeeded
+                            - failed
+                            - ''
+                          type: string
+                          x-spec-enum-id: d90eeb0b4be0fcef
+                        subscription:
+                          properties:
+                            billing_cycle:
+                              type: integer
+                            id:
+                              type: integer
+                          type: object
+                        type:
+                          type: string
+                        user:
+                          properties:
+                            accepts_marketing:
+                              title: Subscribe to Marketing Emails
+                              type: boolean
+                            email:
+                              format: email
+                              maxLength: 254
+                              title: Email address
+                              type: string
+                            first_name:
+                              maxLength: 255
+                              type: string
+                            id:
+                              type: integer
+                            ip:
+                              title: Ip address
+                              type: string
+                            language:
+                              maxLength: 10
+                              title: Preferred language
+                              type: string
+                            last_name:
+                              maxLength: 255
+                              type: string
+                            phone_number:
+                              maxLength: 128
+                              type: string
+                            user_agent:
+                              type: string
+                          required:
+                            - id
+                          type: object
+                      type: object
                     type:
                       description: |-
                         * `alert` - Alert
@@ -20948,13 +21735,9 @@ webhooks:
                       x-spec-enum-id: 3c60da80149644ea
                   required:
                     - date_created
-                    - happened_at
                     - id
                     - order
-                    - report_amount
-                    - report_currency
-                    - status
-                    - type
+                    - transaction
                   type: object
                 event_id:
                   description: Unique id associated with this webhook event.
@@ -23244,7 +24027,7 @@ webhooks:
                               num_in_stock:
                                 maximum: 2147483647
                                 minimum: -2147483648
-                                title: Number in stock
+                                title: Number in Stock
                                 type: integer
                               partner_sku:
                                 type: string
@@ -24853,7 +25636,7 @@ webhooks:
                               num_in_stock:
                                 maximum: 2147483647
                                 minimum: -2147483648
-                                title: Number in stock
+                                title: Number in Stock
                                 type: integer
                               partner_sku:
                                 type: string
@@ -26031,7 +26814,7 @@ webhooks:
                                 num_in_stock:
                                   maximum: 2147483647
                                   minimum: -2147483648
-                                  title: Number in stock
+                                  title: Number in Stock
                                   type: integer
                                 price:
                                   format: decimal
@@ -26598,7 +27381,7 @@ webhooks:
                                 num_in_stock:
                                   maximum: 2147483647
                                   minimum: -2147483648
-                                  title: Number in stock
+                                  title: Number in Stock
                                   type: integer
                                 price:
                                   format: decimal
@@ -27472,7 +28255,7 @@ webhooks:
                               num_in_stock:
                                 maximum: 2147483647
                                 minimum: -2147483648
-                                title: Number in stock
+                                title: Number in Stock
                                 type: integer
                               partner_sku:
                                 type: string
@@ -28092,7 +28875,7 @@ webhooks:
                               num_in_stock:
                                 maximum: 2147483647
                                 minimum: -2147483648
-                                title: Number in stock
+                                title: Number in Stock
                                 type: integer
                               partner_sku:
                                 type: string
@@ -28712,7 +29495,7 @@ webhooks:
                               num_in_stock:
                                 maximum: 2147483647
                                 minimum: -2147483648
-                                title: Number in stock
+                                title: Number in Stock
                                 type: integer
                               partner_sku:
                                 type: string

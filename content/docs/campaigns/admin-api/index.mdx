@@ -164,18 +164,18 @@ With `recalculate_prices` set to `true`, the currencies you left out are convert
 
 ### Why Offers
 
-Offers move pricing logic out of your funnel's JavaScript and into the Campaigns API, where it is calculated reliably and managed in one place. Keep one package per product at its base price, and let offers set every other price:
+Offers keep pricing in the Campaigns API instead of your funnel's JavaScript. Keep one package per product at its base price, and let offers set every other price:
 
-- One automatic offer per quantity (1x, 2x, 3x, 4x) sets the price at each tier. When tiers overlap, the larger quantity wins.
-- A `shipping_percentage` offer discounts the shipping price, for example at 3 or more.
-- A coupon offer (`offer_type` of `voucher`) on an exit pop discounts on top of the tier price.
-- Upsell pages skip automatic offers, so discount upsells with coupon offers.
+- One automatic offer per quantity (1x, 2x, 3x, 4x) sets each tier's price. The larger quantity wins.
+- A `shipping_percentage` offer discounts shipping: at 3 or more with `count`, or above an order value with `order_value`.
+- A code offer (`offer_type` of `voucher`) on an exit pop stacks on the tier price.
+- Upsell pages skip automatic offers, so use code offers there.
 
-See [Concepts → Offers](/docs/campaigns#offers) for a worked tier example.
+[Concepts → Offers](/docs/campaigns#offers) has a worked tier example.
 
 ### Add Offers to a Campaign
 
-An offer needs a `name`, a `condition` (which packages, and what quantity), and a `benefit` (the percentage off). It applies automatically at checkout unless `offer_type` is `voucher`.
+An offer needs a `name`, a `condition` (which packages and what quantity, or a minimum order value), and a `benefit` (the percentage off). It applies automatically at checkout unless `offer_type` is `voucher`.
 
 ```mermaid
 flowchart TD
@@ -192,7 +192,7 @@ flowchart TD
 {
   "name": "Buy 2 Save 30%", // unique within the campaign
   "condition": {
-    "type": "count", // any, count for a minimum quantity, or count_equal for an exact quantity
+    "type": "count", // any, count for a minimum quantity, count_equal for an exact quantity, or order_value for a minimum order value
     "value": 2, // package quantity, required when type is count or count_equal
     "package_ids": [2231] // package ids from campaignsPackagesCreate, or send all_packages: true
   },
@@ -208,6 +208,35 @@ flowchart TD
 - Scope tier offers with `package_ids`. `all_packages` would also discount add-ons.
 - Only one automatic offer of each benefit type applies. [Concepts → Offers](/docs/campaigns#offers) explains which one wins.
 - `"available": false` creates the offer switched off. Turn it on with [campaignsOffersPartialUpdate](/docs/admin-api/reference/campaigns/campaignsOffersPartialUpdate).
+
+Free shipping above an order value is an `order_value` condition with a `shipping_percentage` benefit:
+
+```json title="Create Free Shipping Offer" http-method="POST" http-target="https://{store}.29next.store/api/admin/campaigns/{id}/offers/"
+{
+  "name": "Free shipping over $100",
+  "offer_type": "offer",
+  "condition": {
+    "type": "order_value", // order value after every package, order, and code discount, before shipping
+    "minimum_values": [
+      {
+        "currency": "usd", // one of the campaign's currencies
+        "amount": "100"
+      }
+    ],
+    "recalculate_minimum_values": true // convert the minimum into the campaign currencies not listed
+  },
+  "benefit": {
+    "type": "shipping_percentage", // or order_percentage, package_percentage isn't allowed
+    "value": "100",
+    "price_rounding": "0.00"
+  },
+  "available": true
+}
+```
+
+- `minimum_values` sets one minimum per currency. A new minimum converts into the currencies not listed, from the default currency if listed, else the first currency listed.
+- `value`, `package_ids`, and `all_packages` are ignored. The condition covers every package.
+- A currency added to the campaign later gets the default currency's minimum, converted.
 
 Automatic offers run only at checkout. Upsell, downsell, and exit-pop discounts need a code offer (`offer_type` of `voucher`):
 
@@ -239,6 +268,7 @@ Automatic offers run only at checkout. Upsell, downsell, and exit-pop discounts 
 With [campaignsOffersPartialUpdate](/docs/admin-api/reference/campaigns/campaignsOffersPartialUpdate):
 
 - `condition` replaces the whole condition, so resend `type`, `value` when the type needs one, and `package_ids` or `all_packages: true`.
+- `minimum_values` is the exception: only the currencies sent change. Add `recalculate_minimum_values: true` to convert the others from the default currency if sent, else the first currency listed.
 - `benefit` needs `type` and `value`. An omitted `price_rounding` is kept; `null` clears it.
 
 ### Add Shipping Methods to a Campaign

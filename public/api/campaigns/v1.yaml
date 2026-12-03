@@ -791,6 +791,13 @@ components:
         description:
           description: Description of the condition
           type: string
+        minimum_value:
+          description: Minimum order value, after every product, order and coupon discount and before shipping, in the requested currency. Only set when `type` is `order_value`; null otherwise, or when the currency has no minimum.
+          format: decimal
+          nullable: true
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+          type: string
         type:
           allOf:
             - $ref: '#/components/schemas/OfferConditionTypeEnum'
@@ -800,11 +807,13 @@ components:
             * `any` - Any criteria, can always apply.
             * `count` - Package quantity greater than or equal to.
             * `count_equal` - Package quantity equal to.
+            * `order_value` - Order value after discounts greater than or equal to.
         value:
           description: Value of the condition
           type: integer
       required:
         - description
+        - minimum_value
         - type
         - value
       type: object
@@ -813,10 +822,12 @@ components:
         * `any` - Any criteria, can always apply.
         * `count` - Package quantity greater than or equal to.
         * `count_equal` - Package quantity equal to.
+        * `order_value` - Order value after discounts greater than or equal to.
       enum:
         - any
         - count
         - count_equal
+        - order_value
       type: string
     OfferPackage:
       properties:
@@ -965,6 +976,7 @@ components:
             * `sepa_debit` - SEPA Direct Debit
             * `shop_pay` - Shop Pay
             * `sofort` - Sofort
+            * `swish` - Swish
             * `twint` - Twint
           nullable: true
           oneOf:
@@ -1374,6 +1386,7 @@ components:
             * `sepa_debit` - SEPA Direct Debit
             * `shop_pay` - Shop Pay
             * `sofort` - Sofort
+            * `swish` - Swish
             * `twint` - Twint
       required:
         - payment_method
@@ -1416,6 +1429,7 @@ components:
         * `sepa_debit` - SEPA Direct Debit
         * `shop_pay` - Shop Pay
         * `sofort` - Sofort
+        * `swish` - Swish
         * `twint` - Twint
       enum:
         - affirm
@@ -1433,6 +1447,7 @@ components:
         - sepa_debit
         - shop_pay
         - sofort
+        - swish
         - twint
       type: string
     ProductInventoryAvailabilityEnum:

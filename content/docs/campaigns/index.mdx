@@ -5,17 +5,17 @@ description: Start or continue a campaign, preview locally, and connect products
 import { Callout } from 'fumadocs-ui/components/callout';
 import { CampaignFunnelFlow, CampaignAnatomy } from '@/components/campaign-concepts-flow';
 
-Campaigns are fully custom checkout funnels — landing, checkout, upsell, and receipt pages — backed by a CORS-enabled API that handles products, pricing, payments, and order creation. **No backend integration required.**
+Campaigns are custom checkout funnels (landing, checkout, upsell, and receipt pages) backed by a CORS-enabled API for products, pricing, payments, and orders. **No backend integration required.**
 
-Orders created through a campaign are regular store orders. They appear in the store's Orders list alongside storefront orders and are available through the Admin API and webhooks like any other order.
+Campaign orders are regular store orders. They appear in the store's Orders list, the Admin API, and webhooks.
 
 <Callout type="info" title="Start or continue with your coding agent">
-Start with the [campaign agent guide](/docs/agent-setup). Give your agent a funnel URL, design, existing repository or saved Map. It can inspect, plan and prepare a local preview before store access is available, while preserving your builder and host.
+Give your agent a funnel URL, design, repo, or saved Map with the [campaign agent guide](/docs/agent-setup). It can plan and prepare a local preview before you have store access, and you can keep your existing builder and host.
 
-Once the campaign and its offers are configured in NEXT, [Campaigns OS Start](https://campaigns.nextcommerce.com/start/) sets up your agent to build the pages on a starter template and place a test order. The optional [Workspace](https://campaign-map.nextcommerce.com/) is where you map the campaign, wire products, preview pages and check it; the plan saved there is a Map. The quick start below covers direct Page Kit scaffolding.
+Once the campaign and its offers are configured in NEXT, [Campaigns OS Start](https://campaigns.nextcommerce.com/start/) sets up your agent to build the pages on a starter template and place a test order. The optional [Workspace](https://campaign-map.nextcommerce.com/) is where you map the campaign, wire products, preview pages and check it; the plan saved there is a Map.
 </Callout>
 
-For direct project scaffolding, use the **[Campaign Page Kit](https://github.com/NextCommerceCo/campaign-page-kit)**: a CLI that scaffolds an SDK-ready starter template, runs a hot-reload dev server, and outputs a static site you can deploy to Netlify, Cloudflare Pages, Vercel, or any static host.
+To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com/NextCommerceCo/campaign-page-kit)**: a CLI that creates an SDK-ready starter, runs a hot-reload dev server, and builds a static site for any static host.
 
 ## Quick Start
 
@@ -36,7 +36,7 @@ npm install next-campaign-page-kit
 npx campaign-init
 ```
 
-`campaign-init` walks you through everything in one prompt-driven flow:
+`campaign-init` runs these steps:
 
 1. Pick a starter template (see [Starter templates](#starter-templates) below)
 2. Enter your campaign **name** and **slug** (the URL path, e.g. `/my-campaign/`)
@@ -46,11 +46,11 @@ npx campaign-init
 6. Optionally, an **AI context** doc is installed for Claude Code, Cursor, Codex, or Copilot
 
 <Callout type="idea" title="AI-ready out of the box">
-The `--ai-context` step writes the right context file to the right path for your assistant — `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`, or `.github/copilot-instructions.md`. Your AI editor will know the project structure, Liquid filters, and SDK conventions immediately.
+The `--ai-context` step writes your assistant's context file: `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`, or `.github/copilot-instructions.md`. It covers the project structure, Liquid filters, and SDK conventions.
 </Callout>
 
 <Callout type="info">
-Skipping the API key is fine for a look around: the scaffold runs against the starter templates' demo campaign, so the prices and checkout you see are the demo store's. Run `npm run config` to bind your campaign before testing anything that counts.
+Without an API key, the scaffold runs against the starter templates' demo campaign and store. Run `npm run config` to connect your campaign before testing.
 </Callout>
 
 ### 3. Start the dev server
@@ -59,26 +59,25 @@ Skipping the API key is fine for a look around: the scaffold runs against the st
 npm run dev
 ```
 
-This opens your campaign's first page (e.g. `/<slug>/presell/`) in the browser and hot-reloads as you edit. If you have multiple campaigns in the project, you'll get a picker.
+This opens your campaign's first page (e.g. `/<slug>/presell/`) and hot-reloads as you edit. With several campaigns in the project, you pick one first.
 
 <Callout type="success" title="🎉 You did it!">
-The local server renders the starter pages. Store connection and checkout behavior still depend on the correct campaign binding, packages, offers and allowed domain. A local build alone does not verify those dependencies.
+Checkout still depends on the right campaign binding, packages, offers, and allowed domain. A local build doesn't verify them.
 </Callout>
 
 ### 4. Place a test order
 
-After the target store and test-order effects are authorized, run the configured funnel on your local dev server. The card below avoids a real payment, but submitting it creates a test order and may trigger downstream integrations. Follow [Testing](/docs/testing) for the applicable controls before checking checkout and post-purchase behavior.
+Run the funnel on your dev server with the card below. It skips the real payment, but still creates a test order that can trigger downstream integrations.
 
 | Card number | Expiry | CVV | What it does |
 | --- | --- | --- | --- |
 | `6011 1111 1111 1117` | Any future date | Any | Test payment success flow without transaction |
 
-See [Testing](/docs/testing) for the full picture — 3DS, decline, and subscription test cards, the Test Gateway, and safe QA on live stores.
-
+[Testing](/docs/testing) covers 3DS, decline, and subscription test cards, the Test Gateway, and safe QA on live stores.
 
 ## What you got
 
-Each campaign is fully isolated — its own layouts, assets, and config — so you can run multiple campaigns in one repo without them stepping on each other.
+Each campaign has its own layouts, assets, and config, so one repo can hold several campaigns.
 
 ```
 my-campaigns/
@@ -102,7 +101,7 @@ my-campaigns/
 
 ## Starter templates
 
-Pick one at the `campaign-init` template prompt. Each template ships with SDK-ready checkout, upsell, and receipt surfaces, plus the supporting presell and landing pages for that family. Start from a maintained template, then replace campaign-specific copy, assets, package IDs, offer codes, shipping methods, tracking, and routes with values from Campaigns App and your build brief. Follow the recommendations in the [template browser](https://campaigns.nextcommerce.com/templates/): Apollo for a standard tiered checkout, or Apollo MV for configurable variant slots. Preserve an existing family when it fits the project.
+Each template ships SDK-ready checkout, upsell, and receipt pages, plus presell and landing pages. Replace its copy, assets, package IDs, offer codes, shipping methods, tracking, and routes with your campaign's values. Use Apollo for a standard tiered checkout, or Apollo MV for configurable variant slots ([template browser](https://campaigns.nextcommerce.com/templates/)). Keep an existing family when it fits the project.
 
 <CampaignTemplatesGrid slugs={['apollo', 'apollo-mv-single-step']} />
 
@@ -110,24 +109,23 @@ Pick one at the `campaign-init` template prompt. Each template ships with SDK-re
 
 ## Campaign Flow
 
-A typical campaign funnel guides customers through a series of pages:
+A typical campaign funnel:
 
 <CampaignFunnelFlow />
 
-- **Presell** — advertorial article that warms up cold traffic before the offer
-- **Landing** — marketing page that drives traffic
-- **Checkout** — package selection, shipping, payment
-- **Upsells** — post-purchase offers
-- **Receipt** — order confirmation
+- **Presell**: advertorial that warms up cold traffic before the offer
+- **Landing**: marketing page that drives traffic
+- **Checkout**: package selection, shipping, payment
+- **Upsells**: post-purchase offers
+- **Receipt**: order confirmation
 
-You can customize this flow to fit your campaign — add/remove pages, change the order, or even have multiple funnels for different audiences, customize the `next_page` parameter on each page that links pages to the next. 
-
+Add, remove, or reorder pages, or run several funnels for different audiences. Each page's `next_page` parameter sets the page after it.
 
 ---
 
 ## Cart SDK
 
-The pages above are wired up by the **Campaign Cart SDK**. Its documentation is generated from the SDK source and versioned with each release, so it lives on its own site rather than here.
+The **Campaign Cart SDK** runs these pages. Its docs are versioned with each release on their own site.
 
 **[cart-sdk.nextcommerce.com →](https://cart-sdk.nextcommerce.com/latest/)**
 
@@ -152,7 +150,7 @@ Building a specific funnel page:
 | [Upsell page](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/) | Accept and decline flows |
 | [Receipt page](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) | Order data rendering |
 
-Use the version selector on that site to read the docs for the SDK version your campaign loads. A campaign that still loads 0.4.x keeps working on it; its reference is the [0.4.43 docs](https://cart-sdk.nextcommerce.com/v0.4.43/), and [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) lists what to change before moving it to 0.5.
+Use the site's version selector to match the SDK version your campaign loads. Campaigns on 0.4.x keep working; see the [0.4.43 docs](https://cart-sdk.nextcommerce.com/v0.4.43/) and [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) before moving to 0.5.
 
 ---
 
@@ -166,31 +164,31 @@ A campaign serves one language at a time, so another language needs its own camp
 
 ### Packages
 
-A **package** is the campaign's sellable reference to a product or product variant. In SDK 0.4.x-compatible builds, keep packages focused on identity and base price:
+A **package** is the campaign's sellable reference to a product or product variant. In SDK 0.4.x-compatible builds, keep packages to identity and base price:
 
-- Keep one package for each product or variant customers can buy. In Campaigns App, selecting a store product in an offer creates its package (one per variant, at the store price), and later offers reuse it. Use **Add Products** on the campaign's **Products** tab for a product no offer discounts.
+- Keep one package per product or variant customers can buy. In Campaigns App, selecting a store product in an offer creates its package (one per variant, at the store price), and later offers reuse it. Use **Add Products** on the campaign's **Products** tab for a product no offer discounts.
 - Use the package's base list price as the anchor price.
 - Send the selected package ID and quantity from the page.
-- Use **offers** to discount checkout quantity tiers and **Code** offers for upsells, downsells, and exit-pop incentives.
+- Discount quantity tiers with **offers**, and upsells, downsells, and exit pops with **Code** offers.
 
-For bundle-based quantity discounts (e.g. "buy 3 for $21" or "buy 5 for $30"), use **offers** to discount the price at checkout rather than baking the discount into separate package records. This keeps the package list stable and lets the API return before/after pricing so template components can show savings consistently.
+Don't bake bundle discounts (e.g. "buy 3 for $21") into separate packages. Offers keep the package list stable and let the API return before/after pricing for savings displays.
 
-Package-level Quantity and Retail Price are legacy compatibility fields in Campaigns App. They may still appear when the campaign setting **Enable Package Retail Price & Quantity** is enabled, but new builds should prefer Offer-based price mutation.
+Package **Quantity** and **Retail Price** are legacy fields. They appear when the campaign setting **Enable Package Retail Price & Quantity** is on. New builds use offers instead.
 
-Packages can also be **recurring** for subscription products. When you reference a package in HTML (`data-next-package-id="…"`), the ID is the one shown on the product's row in the campaign's **Products** tab.
+Packages can also be **recurring** for subscription products. In HTML (`data-next-package-id="…"`), use the ID shown on the product's row in the campaign's **Products** tab.
 
 ### Offers
 
-Configure campaign discounts in [Campaigns App Offers & Discounts](https://docs.nextcommerce.com/docs/apps/campaigns-app/campaigns-offers-and-discounts). These are the rules the SDK and campaign templates use for pricing and savings. Two flavours:
+Configure offers in [Campaigns App Offers & Discounts](https://docs.nextcommerce.com/docs/apps/campaigns-app/campaigns-offers-and-discounts). An offer discounts the order when it meets a condition; the SDK and campaign templates use these rules for pricing and savings.
 
-- **Offer** — automatic, applies when the cart matches the rule (checkout page only)
-- **Code** — voucher-based, applies when the customer enters a code. Codes stack **on top of** automatic offers, and codes are also the mechanism for applying discounts on **upsell pages** (where automatic offers don't run).
+- **Offer**: applies automatically at checkout.
+- **Code**: applies when the customer enters it. Upsell pages use codes, since automatic offers don't run there.
 
-Only one automatic offer of each benefit type applies to an order. When several match, the offer with the larger minimum quantity wins. Among offers with the same minimum, a `count_equal` condition beats a `count` condition, then the larger discount wins, then the oldest offer. Codes apply after the automatic offers and compound on the price they left: a 10% code on a line already 50% off charges 45% of the original price. Package benefits apply before shipping, and shipping before order benefits.
+One automatic offer applies per benefit type. The winner has the largest quantity, then `count_equal`, then the largest `order_value` minimum, then the largest discount.
 
-In Campaigns App, the offer editor's **Offer Preview** shows the price exactly as the Campaigns API will charge it, including any codes you add with **Preview with additional coupons**.
+Codes stack on automatic offers. A 10% code on a line already 50% off charges 45% of the original price.
 
-The API returns adjusted before/after pricing so you can show savings. In modern Campaigns App setup, this replaces package-level compare-at pricing for most campaigns.
+Package benefits apply first, then order, then shipping.
 
 Every offer has a **condition** that decides when it applies and a **benefit** that decides what it discounts.
 
@@ -201,8 +199,11 @@ Every offer has a **condition** that decides when it applies and a **benefit** t
 | `any` | Always. No quantity requirement. | A code that takes 10% off any cart |
 | `count` | The quantity of a matching package is at or above `value` | Buy 2 or more Widgets |
 | `count_equal` | The quantity of a matching package is exactly `value` | Exactly 2 Widgets |
+| `order_value` | The order value after every package, order, and code discount, before shipping, is at or above the currency's minimum | Free shipping on orders of $50 or more |
 
-A condition targets either every package on the campaign (`all_packages: true`, which also covers packages added later) or a specific list of `package_ids`. In the Campaigns App dashboard, this is the offer's **Products** selection or **All Products**. Use `package_ids` for tier offers, since `all_packages` would also discount full-price add-ons.
+An `order_value` condition sets a minimum per campaign currency in `minimum_values` instead of a `value`, and always covers every package. The Cart API returns the minimum for the requested currency as `minimum_value`.
+
+Other conditions target `package_ids` or `all_packages: true` (every package, including ones added later): the dashboard's **Products** or **All Products**. Use `package_ids` for tier offers, since `all_packages` also discounts full-price add-ons.
 
 #### Benefit types
 
@@ -210,17 +211,19 @@ All benefits are percentage based. `value` is the percentage off.
 
 | Type | Discounts | Example |
 | --- | --- | --- |
-| `package_percentage` | The unit price of the packages matched by the condition | 30% off each Widget when buying 2 or more |
+| `package_percentage` | The unit price of each package matched by the condition | 30% off each Widget when buying 2 or more |
 | `shipping_percentage` | The shipping price | 50% off shipping when buying 3 or more |
 | `order_percentage` | The entire order | 10% off everything with a welcome code |
+
+An `order_value` condition can't take a `package_percentage` benefit. Use `order_percentage` or `shipping_percentage`.
 
 A benefit can also set `price_rounding` so each discounted unit price ends in `.00`, `.95`, `.97`, or `.99`. Without it, the discounted price is floored to the cent. Rounding never raises a price above its price before the offer.
 
 Create and manage offers with the [Campaigns Admin API](/docs/campaigns/admin-api#add-offers-to-a-campaign). The Cart API returns the same condition and benefit fields on each offer from [campaignRetrieve](/docs/campaigns/api/campaigns/campaignRetrieve).
 
-**Example — quantity-based bundle pricing:**
+**Example: quantity tier pricing**
 
-A single Widget package priced at $49.95/unit. Create one offer per quantity tier — including 1x — to control the discounted price the customer pays at each quantity:
+One Widget package at $49.95/unit, with one offer per quantity tier, including 1x:
 
 | Quantity | List price | Offer | Customer pays | Savings |
 | --- | --- | --- | --- | --- |
@@ -228,17 +231,17 @@ A single Widget package priced at $49.95/unit. Create one offer per quantity tie
 | **2x** | $99.90 | Buy 2 → $34.95 each (Save 30%) | $69.90 | $30.00 |
 | **3x** | $149.85 | Buy 3 → $29.95 each (Save 40%) | $89.85 | $60.00 |
 
-The package's list price stays at $49.95/unit. Each tier is a `count` condition on the Widget package with a `package_percentage` benefit. The API returns the adjusted total so the cart can render before/after pricing automatically.
+Each tier is a `count` condition on the Widget package with a `package_percentage` benefit. The list price stays at $49.95/unit.
 
 ### Shipping methods
 
-A **shipping method** in a campaign is a virtual link to a shipping method configured on the store, with campaign-specific custom pricing. This lets you charge a different shipping rate (e.g. a flat $4.95 or free shipping) per campaign without changing the underlying store-level shipping method.
+A campaign **shipping method** links to a store shipping method with its own campaign price, such as a flat $4.95 or free shipping. The store's shipping method doesn't change.
 
-For conditional shipping discounts, such as free shipping at 3 or more, use a `shipping_percentage` offer instead of a second shipping method.
+For conditional shipping discounts, such as free shipping at 3 or more or on orders of $50 or more, use a `shipping_percentage` offer instead of a second shipping method.
 
 ### Domains
 
-Domains are configured in the Campaigns app, under **Settings**, then **Allowed Domains**, and apply across all campaigns. They control which domains are authorized to use your campaign API keys.
+Allowed domains control where your campaign API keys work. Set them in the Campaigns app under **Settings**, then **Allowed Domains**. They apply to all campaigns.
 
 | Type | SDK Access | NEXT campaign analytics |
 | --- | --- | --- |
@@ -248,25 +251,25 @@ Domains are configured in the Campaigns app, under **Settings**, then **Allowed 
 The environment setting controls NEXT's own campaign analytics only. Vendor pixels and the SDK's event stream still run on development domains. See [Test and troubleshoot tracking](/docs/campaigns/tracking/testing-and-troubleshooting).
 
 <Callout type="idea">
-Add `localhost` and any staging domains as **development** domains so you can test the full checkout flow without adding sessions to NEXT campaign analytics. Vendor pixels on those pages still fire.
+Add `localhost` and any staging domains as **development** domains to test checkout without adding sessions to NEXT campaign analytics.
 </Callout>
 
 <Callout type="warn">
-Requests from domains not listed in either production or development will be rejected. Add every environment your SDK runs in.
+Requests from unlisted domains are rejected. Add every domain your SDK runs on.
 </Callout>
 
 ---
 
 ## Analytics & Tracking
 
-Every starter template ships with NEXT Campaign Analytics **on by default**. The SDK automatically tracks the full funnel (page views, add-to-cart, begin checkout, shipping and payment info, purchase, and upsells) for NEXT's own campaign reports. No code required.
+NEXT Campaign Analytics is **on by default** in every starter template. The SDK tracks the full funnel (page views, add-to-cart, begin checkout, shipping and payment info, purchase, and upsells) for NEXT's campaign reports, with no code.
 
 To send those events to your ad and analytics platforms, see [Tracking](/docs/campaigns/tracking).
 
 <Callout type="idea" title="Keep your campaign analytics clean">
 Two things keep test traffic out of NEXT's campaign reports:
 
-- **Development domains**: NEXT campaign analytics ignores visits from any domain set to *Development* in the Campaigns app, under **Settings**, then **Allowed Domains**. Add `localhost`, staging URLs and preview hosts there.
+- **Development domains**: visits from them are ignored. Add `localhost`, staging URLs, and preview hosts.
 - **`?ignore=true`**: add it to any link to turn tracking off for that browser tab. Turn it back on with `?ignore=false`.
 
 Do not use `?ignore=true` when you are checking that a purchase is reported. See [Test and troubleshoot tracking](/docs/campaigns/tracking/testing-and-troubleshooting).
@@ -276,9 +279,7 @@ Do not use `?ignore=true` when you are checking that a purchase is reported. See
 
 ## Non-interactive setup (agents, CI)
 
-`campaign-init` can run with no prompts — pass every value as a flag:
-
-This example uses `apollo` for a single-step checkout; pick the family in the [template browser](https://campaigns.nextcommerce.com/templates/). `CAMPAIGN_API_KEY` is the campaign's browser-visible Campaign Cart key, never an Admin API token.
+`campaign-init` runs without prompts when you pass every value as a flag. This example uses `apollo`, a single-step checkout; pick the family in the [template browser](https://campaigns.nextcommerce.com/templates/). `CAMPAIGN_API_KEY` is the campaign's browser-visible Campaign Cart key, never an Admin API token.
 
 ```bash
 npx campaign-init --non-interactive \
@@ -295,25 +296,25 @@ Add `--json` for machine-readable stdout. See the [page-kit CLI reference](https
 
 ## Hosting
 
-`npm run build` outputs a fully static site to `_site/` — no server, no runtime, just HTML, CSS, JS, and images. That means you can host it on any static host. Configure your provider with:
+`npm run build` outputs a static site to `_site/` that runs on any static host. Configure your provider with:
 
 - **Build command:** `npm run build`
 - **Publish directory:** `_site`
 
-Make sure to add the host's domain (e.g. `*.netlify.app`, your custom domain) to your campaign's **authorized domains** in the Campaigns App so the SDK can call the API from that origin.
+Add the host's domain (e.g. `*.netlify.app` or your custom domain) to your [allowed domains](#domains).
 
 ### Netlify
 
-[Netlify](https://www.netlify.com/) — connect your Git repo, Netlify auto-detects the build command and serves `_site/` on a `*.netlify.app` subdomain (custom domains free). Best for: zero-config Git deploys, branch previews, instant rollbacks.
+[Netlify](https://www.netlify.com/) auto-detects the build command from your Git repo and serves `_site/` on a `*.netlify.app` subdomain.
 
 ### Cloudflare Pages
 
-[Cloudflare Pages](https://pages.cloudflare.com/) — connect your Git repo, set framework preset to "None", build command to `npm run build`, output directory to `_site`. Best for: global edge network, generous free tier, fast cold starts via Cloudflare's CDN.
+[Cloudflare Pages](https://pages.cloudflare.com/): connect your Git repo, set the framework preset to "None", the build command to `npm run build`, and the output directory to `_site`.
 
 ### Render
 
-[Render](https://render.com/) — create a new **Static Site**, point it at your repo, set publish path to `_site`. Best for: a single dashboard alongside any backend services you already run on Render.
+[Render](https://render.com/): create a **Static Site** from your repo with publish path `_site`.
 
 ### Other static hosts
 
-The same `_site/` output works on **[Vercel](https://vercel.com/)**, **[GitHub Pages](https://pages.github.com/)**, **[AWS S3 + CloudFront](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)**, **[Surge](https://surge.sh/)**, or any host that serves static files. There is no server-side rendering and no runtime dependency on Node, so any plain static host will do.
+The same `_site/` output works on **[Vercel](https://vercel.com/)**, **[GitHub Pages](https://pages.github.com/)**, **[AWS S3 + CloudFront](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)**, **[Surge](https://surge.sh/)**, or any host that serves static files.

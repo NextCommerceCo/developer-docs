@@ -54,13 +54,11 @@ Campaigns can have custom shipping prices to optimize shipping fees and methods 
 - Shipping Method 2 - Express shipping at 14.99
 
 ### Offers
-**Offers** are the pricing layer. They apply discounts to the cart when conditions are met — either **automatically** (when the cart line/quantity matches an offer's rule) or via a **coupon code** the customer enters.
+**Offers** apply discounts automatically when the cart meets their condition, or when the customer enters a **coupon code**. [Concepts → Offers](/docs/campaigns#offers) covers the conditions, benefits, and which offer wins.
 
-Coupon codes are submitted through the `vouchers` array on cart, order, and upsell-create requests. Codes stack on top of automatic offers, and they're the only way to apply discounts on upsell pages (automatic offers don't run there).
+Send codes in the `vouchers` array on cart, order, and upsell-create requests. Codes stack on automatic offers and are the only discounts on upsell pages.
 
-The cart and order responses include applied `discounts`, `total_discounts`, and per-line discount breakdowns so the frontend can render savings without recalculating. The full set of offers configured on a campaign is returned by [`campaignRetrieve`](/docs/campaigns/api/campaigns/campaignRetrieve).
-
-See [Concepts → Offers](/docs/campaigns#offers) for the full model.
+Cart and order responses return `discounts`, `total_discounts`, and per-line discounts, so the page renders savings without recalculating. [`campaignRetrieve`](/docs/campaigns/api/campaigns/campaignRetrieve) returns the campaign's offers. An `order_value` condition includes `minimum_value` in the requested currency, for a "free shipping over $50" message.
 
 
 ## Getting Started

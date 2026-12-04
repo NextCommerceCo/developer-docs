@@ -9,8 +9,10 @@ Campaigns are custom checkout funnels (landing, checkout, upsell, and receipt pa
 
 Campaign orders are regular store orders. They appear in the store's Orders list, the Admin API, and webhooks.
 
-<Callout type="info" title="Campaigns OS Start">
-Give an agent a funnel URL, repo, or saved Map with the [campaign agent guide](/docs/agent-setup). It can plan and prepare a local concept before you have store access. The [Campaigns OS Start guide](https://campaigns.nextcommerce.com/start/) covers the Workspace/Map route. You can keep your existing builder and host.
+<Callout type="info" title="Start or continue with your coding agent">
+Give your agent a funnel URL, design, repo, or saved Map with the [campaign agent guide](/docs/agent-setup). It can plan and prepare a local preview before you have store access, and you can keep your existing builder and host.
+
+Once the campaign and its offers are configured in NEXT, [Campaigns OS Start](https://campaigns.nextcommerce.com/start/) sets up your agent to build the pages on a starter template and place a test order. The optional [Workspace](https://campaign-map.nextcommerce.com/) is where you map the campaign, wire products, preview pages and check it; the plan saved there is a Map.
 </Callout>
 
 To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com/NextCommerceCo/campaign-page-kit)**: a CLI that creates an SDK-ready starter, runs a hot-reload dev server, and builds a static site for any static host.
@@ -99,7 +101,7 @@ my-campaigns/
 
 ## Starter templates
 
-Each template ships SDK-ready checkout, upsell, and receipt pages, plus presell and landing pages. Replace its copy, assets, package IDs, offer codes, shipping methods, tracking, and routes with your campaign's values. Use Apollo for a standard tiered checkout, or Apollo MV for configurable variant slots ([catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/templates.json)). Keep an existing family when it fits the project.
+Each template ships SDK-ready checkout, upsell, and receipt pages, plus presell and landing pages. Replace its copy, assets, package IDs, offer codes, shipping methods, tracking, and routes with your campaign's values. Use Apollo for a standard tiered checkout, or Apollo MV for configurable variant slots ([template browser](https://campaigns.nextcommerce.com/templates/)). Keep an existing family when it fits the project.
 
 <CampaignTemplatesGrid slugs={['apollo', 'apollo-mv-single-step']} />
 
@@ -177,7 +179,7 @@ Packages can also be **recurring** for subscription products. In HTML (`data-nex
 
 ### Offers
 
-An offer discounts the order when it meets a condition.
+Configure offers in [Campaigns App Offers & Discounts](https://docs.nextcommerce.com/docs/apps/campaigns-app/campaigns-offers-and-discounts). An offer discounts the order when it meets a condition; the SDK and campaign templates use these rules for pricing and savings.
 
 - **Offer**: applies automatically at checkout.
 - **Code**: applies when the customer enters it. Upsell pages use codes, since automatic offers don't run there.
@@ -277,7 +279,7 @@ Do not use `?ignore=true` when you are checking that a purchase is reported. See
 
 ## Non-interactive setup (agents, CI)
 
-`campaign-init` runs without prompts when you pass every value as a flag. This example uses `apollo`, a single-step checkout; pick the family from the [template catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/templates.json). `CAMPAIGN_API_KEY` is the campaign's browser-visible Campaign Cart key, never an Admin API token.
+`campaign-init` runs without prompts when you pass every value as a flag. This example uses `apollo`, a single-step checkout; pick the family in the [template browser](https://campaigns.nextcommerce.com/templates/). `CAMPAIGN_API_KEY` is the campaign's browser-visible Campaign Cart key, never an Admin API token.
 
 ```bash
 npx campaign-init --non-interactive \

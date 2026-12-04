@@ -3,7 +3,7 @@ title: Test and troubleshoot tracking
 description: Place a test order on your campaign, check what was reported at each step, and fix the tracking problems that come up most often.
 sidebar_label: Testing and troubleshooting
 audience: [merchant, developer]
-last_verified: 2026-11-16
+last_verified: 2026-12-04
 tags:
  - Guide
 ---
@@ -11,12 +11,14 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 Use this page to check your tracking before you launch, and to fix it when something is missing.
 
+This page is for campaigns on Campaign Cart SDK 0.5.2, the version the starter templates load. Where a campaign still on SDK 0.4.x behaves differently, the page says so. The SDK version is in your campaign's `_data/campaigns.json` as `sdk_version`.
+
 ## Before you test
 
 - **Test on a deployed production build.** Build with `npm run build`. The development server (`npm run dev`) leaves tracking out.
 - **Use a new private window for each test.** It starts a clean visit, with no ad details left over from an earlier test.
 - **Pay with a [test card](/docs/testing).** No money moves.
-- **Do not use `?ignore=true`.** It turns tracking off for that browser tab.
+- **Do not use `?ignore=true`.** It turns tracking off for that browser tab. Open a page with `?ignore=false` to turn it back on.
 
 <Callout type="warn" title="Test orders reach your ad platforms">
 A test order reports a real-looking purchase to every platform you have turned on. A domain set to **Development** does not stop this; it only keeps the visit out of NEXT's own campaign analytics. Expect your test orders in your ad platform reports.
@@ -41,12 +43,18 @@ https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=tracki
 
 2. Go to checkout. Your platforms should show a page view and a checkout-started event.
 3. Enter your details and pay with a test card.
-4. Continue to the next page. This is where the purchase is reported. Each platform should show one purchase with your order number.
-5. Reload that page. No second purchase should appear.
+4. Check the purchase. Each platform should show one purchase with your order number. On SDK 0.5.2 it is reported on the checkout page as soon as the payment goes through. On SDK 0.4.x it is reported on the next page, so continue to it.
+5. Reload the page. No second purchase should appear.
 6. Accept an upsell if you have one. The upsell is reported on the page after it.
 7. Open the order in your store dashboard. Its attribution should show the test details from your link.
 
-Each platform guide has a **Verify it works** section that says where to look in that platform. Developers can also inspect the campaign's events in the browser with the SDK's [debugger](https://cart-sdk.nextcommerce.com/v0.4.43/reference/debugger).
+Each platform guide has a **Verify it works** section that says where to look in that platform.
+
+### See what the campaign sent
+
+On SDK 0.5.2, add `?debug=1` to the end of any campaign link. The SDK's debug panel opens, and stays open in that tab as you move through the funnel. Its **Analytics** tab lists each event the page sent, what it carried, which platforms it reached, and why an event was not sent. Open a page with `?debug=0` to close it. See [See what was sent](https://cart-sdk.nextcommerce.com/latest/analytics-reference/how-it-works/#see-what-was-sent).
+
+On SDK 0.4.x, use the [0.4.43 debugger](https://cart-sdk.nextcommerce.com/v0.4.43/reference/debugger) instead.
 
 A payment that fails reports no purchase. Only paid orders are reported. To check this yourself, a store with the Test Gateway can pay with the declining test card in the [testing guide](/docs/admin-api/guides/testing-guide#test-gateway).
 
@@ -66,7 +74,8 @@ The two numbers should be close. If a platform shows noticeably more or fewer pu
 | No platform receives anything, in one browser tab | `?ignore=true` was used earlier in the tab | Open a new private window |
 | One platform receives nothing | Its ID is missing from `_data/campaigns.json` | Add the ID and rebuild |
 | GTM or the Meta pixel loads but receives no events | It is switched off in `assets/config.js` | Switch it on. See [Google Tag Manager](/docs/campaigns/tracking/google-tag-manager#set-up) or [Meta](/docs/campaigns/tracking/meta#set-up) |
-| Checkout events arrive but no page views or purchases | `analytics.mode` in `assets/config.js` is not `'auto'` | Set it to `'auto'` |
+| Checkout events arrive but no page views or purchases, on SDK 0.4.x | `analytics.mode` in `assets/config.js` is not `'auto'` | Set it to `'auto'`. SDK 0.5.2 ignores this setting |
+| One event never reaches one platform | The event is on that platform's block list: `blockedEvents` in `assets/config.js` for GTM, Meta and RudderStack, or a setting such as `ga4_blocked_events` in `_data/campaigns.json` for the others | Remove it from the list. The platform's guide shows where its list is, for example [Google Tag Manager](/docs/campaigns/tracking/google-tag-manager#keep-an-event-out-of-gtm), [Meta](/docs/campaigns/tracking/meta#count-each-purchase-once) or [Google Analytics 4](/docs/campaigns/tracking/google-analytics-4#what-gets-tracked) |
 | A store app does nothing on the campaign | Most tracking apps only add their scripts to your Storefront. A few, such as the Meta Pixel app's purchase, also cover campaign orders | Set the platform up with its guide in this section. See the [overview](/docs/campaigns/tracking#how-tracking-works) for the apps that cover campaign orders |
 | The checkout itself fails to load the cart | The campaign's domain is not in **Allowed Domains** | Add it in the Campaigns app under **Settings**, then **Allowed Domains** |
 
@@ -74,7 +83,8 @@ The two numbers should be close. If a platform shows noticeably more or fewer pu
 
 | Problem | Cause | Fix |
 | --- | --- | --- |
-| No purchase after a test order | The shopper never reached the page after payment | Continue to the upsell or receipt page |
+| No purchase after a test order, on SDK 0.4.x | The shopper never reached the page after payment | Continue to the upsell or receipt page |
+| No purchase after a test order, on SDK 0.5.2 | The shopper paid away from the page, for example with PayPal, and has not come back to the campaign, or left the checkout before the purchase was sent | The purchase is sent on the first campaign page they open next. Continue to the upsell or receipt page |
 | No purchase when you reopen an order's page | Each order is reported once | Expected. Place a new test order |
 | NEXT campaign analytics shows no sessions | The domain is set to **Development** | Set it to **Production** |
 

@@ -3,7 +3,7 @@ title: Tracking overview
 description: How ad and analytics tracking works in NEXT Campaigns, which platforms are supported, and which guide to follow for Google, Meta, Everflow, Triple Whale, TikTok and more.
 sidebar_label: Overview
 audience: [merchant, developer]
-last_verified: 2026-11-16
+last_verified: 2026-12-04
 tags:
  - Guide
 ---
@@ -62,16 +62,18 @@ Some platforms can receive the shopper's email and phone to improve matching. Th
 
 ## For developers
 
-The campaign's own events, their fields, and the ad details saved on each order are documented in the Campaign Cart SDK reference. The starter templates use SDK 0.4.43, so use the 0.4.43 pages:
+The campaign's own events, their fields, and the ad details saved on each order are documented in the Campaign Cart SDK reference. The starter templates load SDK 0.5.2, documented in [How analytics works](https://cart-sdk.nextcommerce.com/latest/analytics-reference/how-it-works/), [Destinations](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/overview/), [Events](https://cart-sdk.nextcommerce.com/latest/events/) and the [JavaScript API](https://cart-sdk.nextcommerce.com/latest/javascript-api/). A campaign that still loads 0.4.x uses the 0.4.43 pages:
 
-| What you need | SDK reference |
-| --- | --- |
-| Every event and when it is sent | [Analytics events: event names](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events#event-names) |
-| The fields on each event | [Analytics events: payload reference](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events#payload-reference) |
-| What GTM, Meta and RudderStack each receive | [Analytics events: providers](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events#providers) |
-| Which link parameters are saved on the order | [URL parameters: attribution](https://cart-sdk.nextcommerce.com/v0.4.43/reference/url-parameters#attribution) |
-| Adding your own values to the order, with examples | [JavaScript API: attribution and metadata](https://cart-sdk.nextcommerce.com/v0.4.43/reference/javascript-api#attribution-and-metadata) |
-| Sending your own events, with examples | [JavaScript API: analytics](https://cart-sdk.nextcommerce.com/v0.4.43/reference/javascript-api#analytics) |
-| Checking events in the browser | [Debugger](https://cart-sdk.nextcommerce.com/v0.4.43/reference/debugger) |
+| What you need | SDK 0.5.2 | SDK 0.4.x |
+| --- | --- | --- |
+| Every tracking event and when it is sent | [How analytics works](https://cart-sdk.nextcommerce.com/latest/analytics-reference/how-it-works/) | [Analytics events: event names](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events#event-names) |
+| The fields on each event | [Tracking events](https://cart-sdk.nextcommerce.com/latest/analytics/) | [Analytics events: payload reference](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events#payload-reference) |
+| What GTM, GA4, Meta and RudderStack each receive, and how to turn each on, off or block an event | [Destinations](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/overview/) | [Analytics events: providers](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events#providers) |
+| The `dl_*` events GTM reads | [GTM destination](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/gtm/) | [Analytics events: event names](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events#event-names) |
+| Which link parameters are saved on the order | [URL parameters](https://cart-sdk.nextcommerce.com/latest/attribute-reference/setup/url-parameters/) | [URL parameters: attribution](https://cart-sdk.nextcommerce.com/v0.4.43/reference/url-parameters#attribution) |
+| Adding your own values to the order | [JavaScript API: actions](https://cart-sdk.nextcommerce.com/latest/javascript-api/#actions), with `next.actions.setMetadata` | [JavaScript API: attribution and metadata](https://cart-sdk.nextcommerce.com/v0.4.43/reference/javascript-api#attribution-and-metadata) |
+| Sending events to your own tool | [Destinations: by hand](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/overview/#by-hand), with `next.analytics.on` | [JavaScript API: analytics](https://cart-sdk.nextcommerce.com/v0.4.43/reference/javascript-api#analytics) |
+| Checking events in the browser | [See what was sent](https://cart-sdk.nextcommerce.com/latest/analytics-reference/how-it-works/#see-what-was-sent), with `?debug=1` | [Debugger](https://cart-sdk.nextcommerce.com/v0.4.43/reference/debugger) |
+| What changed from 0.4.x | [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) | |
 
 To read the saved ad details from an order, see [Marketing attribution](/docs/apps/guides/marketing-attribution).

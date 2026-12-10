@@ -1,16 +1,16 @@
-<!-- next-commerce-agent-setup version=4 date=2026-12-09 -->
+<!-- next-commerce-agent-setup version=4 date=2026-12-10 -->
 
 # Start or continue a NEXT campaign with an AI agent
 
-Use this procedure when the user supplies a design and offer sheet, funnel URL, existing campaign repository, clone ticket, or saved Map and wants to build, change, preview, verify, or resume a campaign. Keep their build and hosting choices. Campaign Page Kit is the reference path for a new static campaign; an existing or custom application can wire the [Campaign Cart SDK](https://cart-sdk.nextcommerce.com/latest/) directly and does not need to become a Page Kit project or adopt Campaigns OS.
+Keep the project's build tools and host. For a new static campaign, start with Page Kit. A custom frontend can use the [Campaign Cart SDK](https://cart-sdk.nextcommerce.com/latest/) directly.
 
-For storefront themes, apps, or other platform work, use the [developer index](https://developers.nextcommerce.com/llms.txt?ref=agent-setup) and [capability map](https://developers.nextcommerce.com/capabilities.json?ref=agent-setup) instead. For SDK attributes, actions, and events, fetch the plain-text SDK docs index at [cart-sdk.nextcommerce.com/latest/llms.txt](https://cart-sdk.nextcommerce.com/latest/llms.txt) (or [llms-full.txt](https://cart-sdk.nextcommerce.com/latest/llms-full.txt), or `/v<version>/llms.txt` to match a pinned release).
+For SDK attributes and events, use the [SDK text index](https://cart-sdk.nextcommerce.com/latest/llms.txt). For a pinned release, open its versioned documentation if its text index is unavailable. For other platform work, start with the [developer index](https://developers.nextcommerce.com/llms.txt?ref=agent-setup) and [capability map](https://developers.nextcommerce.com/capabilities.json?ref=agent-setup).
 
 ## Before writing
 
 Inspect the supplied files and current directory: the intended change, source design or URL, approved offer sheet, existing repo, campaign identity if known, build command, output directory, hosting method, and any saved brief, spec, Map or evidence. Preserve existing work; do not scaffold over an existing project.
 
-Ask for missing business decisions together, such as target products, offer prices, shipping rules, or which source design to follow, and keep inspecting and planning while answers or credentials are missing. Record installed versions and the source commit of any reused template or repo. Campaigns OS is optional and applies only when a project works from a saved Map, local `CampaignSpec`, or Build Packet; when a task does use Campaigns OS, follow its [runtime guidance](https://github.com/NextCommerceCo/campaigns-os/blob/main/docs/runtime-readiness.md).
+Ask for missing business decisions together, such as target products, offer prices, shipping rules, or which source design to follow, and keep inspecting and planning while answers or credentials are missing. Record installed versions and the source commit of any reused template or repo.
 
 Store access, repository publishing, deployment, test orders and analytics sends are separate effects; a source URL or API key authorizes none of them. Never print credentials or put them in the brief, handoff, committed files or command output.
 
@@ -22,62 +22,35 @@ Store access, repository publishing, deployment, test orders and analytics sends
 | Funnel/store URL with no approved offer yet | Read the source and distinguish observed facts from proposed behavior | A build brief, commerce dependency plan and local preview |
 | Existing or cloned campaign repo | Read its instructions, build/configuration and retained evidence | Inspect current behavior, replace only the required bindings, and verify new orders by read-back |
 | Existing external build | Inspect its own source, build and deployment conventions | Wire or update Campaign Cart SDK markup in place; retain its framework and host |
-| Local CampaignSpec, saved Map or Build Packet (optional Campaigns OS branch) | Identify the selected campaign and read existing intent/status | The Campaigns OS continuation command for that artifact |
+| Local CampaignSpec, saved Map or Build Packet (optional Campaigns OS branch) | Identify the selected campaign and read existing intent/status | Follow the [Campaigns OS agent entry](https://github.com/NextCommerceCo/campaigns-os/blob/main/AGENTS.md). Use `start` for intake and `next` to continue. In CampaignSpec v5, `select` chooses before payment, `checkout_step` collects a form step, and `checkout` takes payment. |
 
 These entries can join the same work at different points. Do not replay provisioning or scaffolding because a new session starts.
 
 ## Worked route: from design and offer sheet to a verified test order
 
-Follow these five steps for custom designs, clones, migrations, and Page Kit funnels alike. Each step pairs the agent/SDK path with the exact Campaigns app screen or API operation for a human doing that step by hand.
+### 1. Match the campaign to the offer sheet
 
-### 1. Read the live campaign against the approved offer sheet
+With store access authorized, call `GET /api/v1/campaigns/` using `Authorization: <campaign_api_key>`. Copy the unprefixed, browser-visible key from **Developer → Campaigns API**. An OAuth Admin API token carries its app’s granted permissions and belongs on the server.
 
-The browser-visible **Campaign API key** is a plain, unprefixed string (never `pk_...`). Keep it separate from an OAuth [Admin API](https://developers.nextcommerce.com/docs/admin-api) token, which has full store access and never belongs in browser code.
+Match `packages[]`, `offers[]`, `shipping_methods[]`, currency and payment methods to the approved offer. Compare bundle prices with `price_total`. The `price` field is per unit. Resolve mismatches before binding the affected offer. In the app, check **Products**, **Offers** and **Shipping**. See the [response schema](https://developers.nextcommerce.com/api/campaigns/v1.yaml) and [Campaigns Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api).
 
-When the Campaign API key is supplied, read the live campaign configuration over the CORS-enabled [Campaign Cart API](https://developers.nextcommerce.com/docs/campaigns/api) ([OpenAPI spec](https://developers.nextcommerce.com/api/campaigns/v1.yaml)) using [`campaignRetrieve`](https://developers.nextcommerce.com/docs/campaigns/api/campaigns/campaignRetrieve):
+### 2. Connect the pages
 
-- **Request:** `GET /api/v1/campaigns/` with header `Authorization: <campaign_api_key>`.
-- **Check against the offer sheet:** confirm `currency`, `packages[]` (`ref_id` — the integer passed to `data-next-package-id` — plus `name`, `price`, `qty`, and recurring fields), `shipping_options[]` (`ref_id` and `price`), `available_payment_methods`, and `offers[]` (automatic tier conditions/benefits and post-purchase coupon codes). See [Quickstart: Campaign key and package IDs](https://cart-sdk.nextcommerce.com/latest/quickstart/#campaign-key-and-package-ids). Do not invent `ref_id`s or offer codes; stop and report any mismatch between the live campaign and the approved offer sheet.
-- **By hand or over the Admin API:** In the Campaigns app, open the campaign, click **Developer** in the campaign header to copy the Campaign API key under **Campaigns API**, and verify **Products** (package `ref_id`s), **Offers** (automatic quantity offers and post-purchase **Code** offers), and **Shipping**. To create, update, or clone campaigns programmatically, use the [Campaigns Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api) (`campaignsCreate`, `campaignsPackagesCreate`, `campaignsOffersCreate`, `campaignsCloneCreate`) or the plan-approval workflow in the [next-campaigns-create skill](https://github.com/NextCommerceCo/skills/tree/main/next-campaigns-create). Missing catalogue products or variant prices are managed in the store's **Products** dashboard or over the [Admin API](https://developers.nextcommerce.com/docs/admin-api).
+Load the SDK with the campaign key. In 0.5 markup, a selector option specifies package and quantity with `data-next-items` (for example, `1x2` for two of package 1). A standalone add-item action uses `data-next-package-id`. Follow the [loader](https://cart-sdk.nextcommerce.com/latest/attribute-reference/setup/loader-script/), [landing](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/), [checkout](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/) and [receipt](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) guides. For existing legacy markup, use the [migration guide](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/).
 
-### 2. Wire canonical Campaign Cart SDK 0.5 attributes
+Add `data-next-defer` to each [post-purchase selector](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/). Otherwise, opening the upsell page before checkout can add its default option to the cart.
 
-For custom HTML or a new direct-wired build, author against Campaign Cart SDK `0.5` using the exact guides below:
+### 3. Preview on the intended host
 
-1. **Loader script:** Load `loader.js` in `<head>` with `data-campaign="{YOUR_CAMPAIGN_API_KEY}"` (unprefixed key) per [Loader script attributes](https://cart-sdk.nextcommerce.com/latest/attribute-reference/setup/loader-script/#attributes) and [Quickstart](https://cart-sdk.nextcommerce.com/latest/quickstart/#campaign-key-and-package-ids).
-2. **Landing, presell, and package selectors:** Wire `data-next-selector`, `data-next-option`, `data-next-package-id`, and `data-next-action` controls per [Landing and presell: Picking an option](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/#picking-an-option).
-3. **Checkout form and cart totals:** Bind customer, shipping, payment, and summary fields per [Checkout page: The cart on the page](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/#the-cart-on-the-page). Note that `cart.tax` does not exist before order creation; tax is calculated on the order and exposed as `order.tax` once the order is created.
-4. **Safe post-purchase upsells (`data-next-defer`):** On every post-purchase upsell selector, add `data-next-defer` to `data-next-selector` (or use standalone `acceptUpsell` / `skipUpsell` buttons for a single package without a selector) as shown in [Upsell page: One package](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/#one-package), [Upsell page: A choice of options](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/#a-choice-of-options), and [Selector attributes](https://cart-sdk.nextcommerce.com/latest/attribute-reference/objects/selector/#attributes). Without `data-next-defer`, opening an upsell URL before checkout (when no `ref_id` exists yet) writes the upsell selector's default option straight into the shopper's cart.
-5. **Receipt page:** Render order lines and totals per [Receipt page: Totals and details](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/#totals-and-details). In SDK `0.5` expressions, display the pre-shipping subtotal with `data-next-query="order.total - order.shipping_method.price"` (`order.subtotal` exists only on legacy `data-next-display="order.subtotal"`, documented in [Legacy attributes](https://cart-sdk.nextcommerce.com/latest/attribute-reference/legacy/legacy-attributes/#paths)).
+Run the project’s dev server or serve its static build. Localhost and `127.0.0.1` work on any port and NEXT excludes those visits from campaign analytics. For a hosted preview, add its hostname under **Settings → Allowed Domains** as **Development**. Vendor pixels can still fire. For a tracking test after using `?ignore=true`, set `ignore=false` on SDK 0.5.2 or start a fresh private session. See [campaign hosting](https://developers.nextcommerce.com/docs/campaigns#hosting) and [tracking QA](https://developers.nextcommerce.com/docs/campaigns/tracking/testing-and-troubleshooting).
 
-Existing `0.4.x` funnels and current Page Kit starter templates run in `0.4.x` compatibility markup on SDK `0.5.x` — keep a `0.4.x` page consistent in its own attribute generation rather than mixing `0.4` and `0.5` selectors on the same page, and consult the [0.4.43 docs](https://cart-sdk.nextcommerce.com/v0.4.43/) and [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) when upgrading.
+### 4. Exercise checkout and upsells
 
-- **By hand:** If you are building without Page Kit, serve static HTML directly; if you want a starter scaffold with Liquid includes and hot reload, use the optional Page Kit branch in **Build a local preview before connecting commerce** below.
+With test orders authorized, type a [test card](https://developers.nextcommerce.com/docs/testing#test-cards) into checkout. Use a distinct test email for each order. Buy once declining all upsells, then buy again accepting an upsell. In a fresh browser session, open the upsell URL before checkout, buy the base offer and decline the upsell. Check that the default upsell item never entered that cart. Exercise any relevant non-default tier, bump or coupon. Follow [Testing and verifying orders](https://cart-sdk.nextcommerce.com/latest/building-pages/testing-and-verifying-orders/).
 
-### 3. Serve locally or deploy a preview and configure allowed domains
+### 5. Reconcile the order
 
-Run the project's dev server (`npm run dev` in Page Kit, or your app's own local server) or build static output (`npm run build` → `_site/`) and deploy a preview URL ([Hosting](https://developers.nextcommerce.com/docs/campaigns#hosting)).
-
-- **By hand in the Campaigns app:** Open **Settings → Allowed Domains** ([Domains](https://developers.nextcommerce.com/docs/campaigns#domains)). Add preview and staging hosts as **Development** domains (SDK requests are authorized while NEXT campaign analytics ignores test sessions) and production domains as **Production** domains. On any domain where analytics is active, append `?ignore=true` to suppress analytics in that browser tab while testing layout, and omit `?ignore=true` only when verifying purchase tracking ([Test and troubleshoot tracking](https://developers.nextcommerce.com/docs/campaigns/tracking/testing-and-troubleshooting)).
-
-### 4. Place typed-card test orders across key journeys
-
-When test orders are authorized (and cleared in advance with the merchant on a live store), walk the served funnel in a real browser using the platform test card from [Testing: Test Cards](https://developers.nextcommerce.com/docs/testing#test-cards) and [Testing and verifying orders: Test cards](https://cart-sdk.nextcommerce.com/latest/building-pages/testing-and-verifying-orders/#test-cards):
-
-- **Success test card:** `6011 1111 1111 1117` (any future expiry date, any CVV, `.test` customer email). Creates a tagged **Test Order** with no payment gateway charge (`6011 0009 9013 9424` exercises 3DS).
-- **Journeys to walk** ([Journeys to verify](https://cart-sdk.nextcommerce.com/latest/building-pages/testing-and-verifying-orders/#journeys-to-verify)):
-  1. **Default checkout, decline all upsells:** verify base package quantity, tier discount, shipping, and total.
-  2. **Checkout, accept post-purchase upsells:** verify single-click upsells append lines (`is_upsell: true`) to the same order without re-entering card details.
-  3. **Open an upsell page before checkout, then buy and decline upsells:** verify no unselected upsell items were pre-written into the cart before purchase.
-- **By hand:** Type the test card directly into the checkout iframe in your browser, complete the accept/decline clicks through to the receipt URL (`?ref_id=<ref_id>`), and copy `ref_id` from the receipt query string.
-
-### 5. Verify each order via public-key read-back against the approved offer
-
-Do not rely on rendered page text alone. After each test journey reaches the receipt, read the persisted order back from the Campaign Cart API using [`orderRetrieve`](https://developers.nextcommerce.com/docs/campaigns/api/orders/orderRetrieve) ([Reading an order back](https://cart-sdk.nextcommerce.com/latest/building-pages/testing-and-verifying-orders/#reading-an-order-back) and [Campaign Cart API: Order Confirmation](https://developers.nextcommerce.com/docs/campaigns/api#order-confirmation)):
-
-- **Request:** `GET /api/v1/orders/<ref_id>/` with header `Authorization: <campaign_api_key>`.
-- **Compare three ways** ([Comparing API and page fields](https://cart-sdk.nextcommerce.com/latest/building-pages/testing-and-verifying-orders/#comparing-api-and-page-fields)): check `number`, `currency`, `lines[]` (`product_title` / `product_sku`, `quantity`, `is_upsell`, `price_incl_tax`), `shipping_incl_tax`, `total_discounts`, and `total_incl_tax` against **(a)** the totals shown on checkout, upsell, and receipt pages and **(b)** the merchant's approved offer sheet. Record each test order `number` and both totals in the handoff note.
-- **By hand in the dashboard:** Open the store dashboard's **Orders** list, filter for **Test Orders**, inspect each test order's lines, applied offers/coupons, shipping, and total against the offer sheet, and delete or cancel test orders when verification finishes ([Cleaning Up](https://developers.nextcommerce.com/docs/testing#cleaning-up)).
+Use the receipt’s `ref_id` and the same Campaign API key to call [`GET /api/v1/orders/<ref_id>/`](https://developers.nextcommerce.com/docs/campaigns/api/orders/orderRetrieve). Confirm `is_test` and compare quantities, discounts, shipping and totals with the approved offer and the amounts the shopper saw. Compare checkout with the base purchase and the final receipt with the persisted order including accepted upsells. Check `is_upsell` on the added lines. In **Orders → Test Orders**, verify the same order and follow the store’s [cleanup procedure](https://developers.nextcommerce.com/docs/testing#cleaning-up).
 
 ## From a source URL to a proposal
 
@@ -129,14 +102,6 @@ npm run build
 The CLI owns scaffolding and conflict handling; preserve its failure output instead of recreating the scaffold by hand. A successful build writes `_site/`. When customizing starter pages, replace starter demo values across checkout, upsell, and receipt surfaces — including package/shipping/voucher refs, `upsell_offer.rating_text` (or set `show_rating: false`), and the default `images/next-dark.svg` brand logo (`_includes/checkout-header.html`, `receipt.html`, and `logo=` on every upsell page's `upsell/header-bar.html` include). Use [next-campaigns-setup](https://github.com/NextCommerceCo/skills/tree/main/next-campaigns-setup) for Page Kit configuration; existing projects keep their own build procedure.
 
 A scaffold made without a campaign key runs against the starter templates' demo campaign: the prices, cart and checkout it shows are the demo store's. Use it to review layout and flow, place no orders against it, and record in the handoff that the preview is demo-bound; it is not evidence about the merchant's campaign. Bind the real campaign with `npm run config` before any check that is meant to count, which needs the authorization steps above. The preview shows the stock template, not a rebuild of the source funnel.
-
-## Optional branch: Campaigns OS for saved-Map and Build Packet funnels
-
-Campaigns OS lifecycle orchestration is optional and scoped to funnels driven by a saved Map, local `CampaignSpec`, or Build Packet — do not force it onto custom designs, clones, or migrations that already follow the worked route above.
-
-When a project does use a saved Map or Build Packet and real references are known, use the installed Campaigns OS [agent entry](https://github.com/NextCommerceCo/campaigns-os/blob/main/AGENTS.md) to choose local-spec or saved-Map intake; its `--help` lists `start` for intake and `next` for continuation. Current authoring is CampaignSpec v5: `select` chooses before payment, `checkout_step` collects a form step, and `checkout` takes payment, as the [public multi-step examples](https://github.com/NextCommerceCo/campaign-cart-starter-templates/tree/main/docs/fixtures/campaign-specs) show.
-
-Do not save a Map, publish a repo, deploy, submit an order or send analytics as a side effect of this procedure. Record what is authorized, then invoke the matching capability, and say which evidence was obtained: a static doctor pass, a public-key order read-back, an intercepted analytics request and a vendor receipt are different things.
 
 ## Leave work another session can continue
 

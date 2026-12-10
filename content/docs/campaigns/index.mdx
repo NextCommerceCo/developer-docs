@@ -251,11 +251,11 @@ Allowed domains control where your campaign API keys work. Set them in the Campa
 The environment setting controls NEXT's own campaign analytics only. Vendor pixels and the SDK's event stream still run on development domains. See [Test and troubleshoot tracking](/docs/campaigns/tracking/testing-and-troubleshooting).
 
 <Callout type="idea">
-Add `localhost` and any staging domains as **development** domains to test checkout without adding sessions to NEXT campaign analytics.
+Localhost and `127.0.0.1` work on any port without registration. NEXT excludes their visits from campaign analytics. Register hosted staging and preview domains as **Development**.
 </Callout>
 
 <Callout type="warn">
-Requests from unlisted domains are rejected. Add every domain your SDK runs on.
+Register each hosted domain where the SDK runs.
 </Callout>
 
 ---
@@ -269,7 +269,7 @@ To send those events to your ad and analytics platforms, see [Tracking](/docs/ca
 <Callout type="idea" title="Keep your campaign analytics clean">
 Two things keep test traffic out of NEXT's campaign reports:
 
-- **Development domains**: visits from them are ignored. Add `localhost`, staging URLs, and preview hosts.
+- **Development domains**: visits from them are ignored. Use this setting for staging and preview hosts.
 - **`?ignore=true`**: add it to any link to turn tracking off for that browser tab. Turn it back on with `?ignore=false`.
 
 Do not use `?ignore=true` when you are checking that a purchase is reported. See [Test and troubleshoot tracking](/docs/campaigns/tracking/testing-and-troubleshooting).

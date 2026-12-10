@@ -17,7 +17,7 @@ See the [Vercel import screen](https://vercel.com/new) and [build settings](http
 
 ## Review a branch preview
 
-Push a non-production branch and open the Preview deployment. If Deployment Protection is enabled, arrange reviewer access before running browser QA. Copy the hostname and complete the [preview checks](/docs/campaigns/hosting#verify-the-preview). Record the commit and tested campaign URL for the person approving release.
+Push a non-production branch and open the Preview deployment. If Deployment Protection is enabled, arrange reviewer access before running browser QA. Copy the hostname and complete the [preview checks](/docs/campaigns/hosting#verify-the-preview).
 
 ## Connect the live hostname
 
@@ -27,6 +27,6 @@ Define legacy paths in the project’s `vercel.json` redirects array. For exampl
 
 ## Release and rollback
 
-Merging to the configured production branch publishes the new build. Follow the [launch checks](/docs/campaigns/hosting#launch-and-recover) before directing ads to it. Use Instant Rollback to restore an eligible previous production deployment, or revert the source change and redeploy.
+Follow the [launch checks](/docs/campaigns/hosting#launch-and-recover). If verification fails, use Instant Rollback to restore an eligible previous production deployment, or revert the source change and redeploy.
 
 See the [Vercel deployment documentation](https://vercel.com/docs/deployments/environments).

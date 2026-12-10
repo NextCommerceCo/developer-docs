@@ -26,7 +26,7 @@ Confirm the production branch and deploy. Open the campaign's landing path on th
 
 ## Preview a change
 
-Enable non-production branch builds and use `npx wrangler versions upload` as the non-production deploy command. Push a branch and open the version URL from its build. Register that hostname as **Development** in Campaigns App and complete the [campaign preview checks](/docs/campaigns/hosting#verify-the-preview). See [Worker version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/).
+In **Settings → Build → Branch control**, enable preview builds. For a new Worker, keep the default Preview command, `npx wrangler preview`. Push a branch, open its Preview URL, and follow the [campaign preview checks](/docs/campaigns/hosting#verify-the-preview). For an older Worker, see [Cloudflare’s branch build settings](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/).
 
 ## Connect the campaign domain
 

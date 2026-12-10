@@ -15,7 +15,7 @@ See [Netlify’s Git import walkthrough](https://docs.netlify.com/start/quicksta
 
 ## Review a branch preview
 
-Open a pull request targeting the production branch. Follow the Netlify Deploy Preview link for that PR. Copy the hostname and complete the [preview checks](/docs/campaigns/hosting#verify-the-preview). Record the commit and tested campaign URL for the person approving release.
+Open a pull request targeting the production branch. Follow the Netlify Deploy Preview link for that PR. Copy the hostname and complete the [preview checks](/docs/campaigns/hosting#verify-the-preview).
 
 ## Connect the live hostname
 
@@ -25,6 +25,6 @@ Commit `_redirects` alongside package.json. The build command from step 3 copies
 
 ## Release and rollback
 
-Merging to the configured production branch publishes the new build. Follow the [launch checks](/docs/campaigns/hosting#launch-and-recover) before directing ads to it. Open Deploys, select the previous successful production deploy and publish it.
+Follow the [launch checks](/docs/campaigns/hosting#launch-and-recover). If the new release fails verification, open Deploys, select the previous successful production deploy and publish it.
 
 See the [Netlify deployment documentation](https://docs.netlify.com/deploy/deploy-types/deploy-previews/).

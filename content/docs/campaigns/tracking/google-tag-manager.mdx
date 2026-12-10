@@ -3,7 +3,7 @@ title: Google Tag Manager
 description: Send your campaign's events to your own Google Tag Manager container, and build tags on them.
 sidebar_label: Google Tag Manager
 audience: [merchant, developer]
-last_verified: 2026-11-16
+last_verified: 2026-12-04
 tags:
  - Guide
 ---
@@ -19,6 +19,8 @@ Use GTM when you want to manage tags yourself, or for a platform that has no gui
 - A campaign that is ready for tracking. See [Set up tracking](/docs/campaigns/tracking/getting-started).
 
 The **Google Tag Manager** app you set up under **Apps** in your NEXT dashboard only adds its script to your Storefront. It is not added to your Campaigns, so follow this page to add GTM to your campaign.
+
+This page is for campaigns on Campaign Cart SDK 0.5.2, the version the starter templates load. Where a campaign still on SDK 0.4.x behaves differently, the page says so. The SDK version is in your campaign's `_data/campaigns.json` as `sdk_version`.
 
 ## Set up
 
@@ -50,6 +52,8 @@ gtm: {
 With only `gtm_id`, the container loads but receives no campaign events. With only the `config.js` setting, the events are sent but there is no container to receive them.
 </Callout>
 
+SDK 0.5.2 also reads a newer setting for the same switch, `analytics.destinations.gtm.enabled`. You only need one of them. If you set both, the `destinations` one is used.
+
 ## Events you can build tags on
 
 Each event reaches GTM as a data layer event. Create a **Custom Event** trigger with the event name, then attach your tag.
@@ -62,11 +66,15 @@ Each event reaches GTM as a data layer event. Create a **Custom Event** trigger 
 | `dl_begin_checkout` | The checkout loads |
 | `dl_add_shipping_info` | A shipping address is entered |
 | `dl_add_payment_info` | Payment details are entered |
-| `dl_purchase` | The order is paid. Sent on the first page after payment |
+| `dl_purchase` | The order is paid. See [Purchases and upsells](#purchases-and-upsells) for which page sends it |
 | `dl_viewed_upsell` | An upsell page is shown |
 | `dl_upsell_purchase` | An upsell is accepted. Sent on the page after it |
 
-The full list, with every field, is in the SDK's [Analytics events reference](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events).
+SDK 0.5.2 also sends `dl_generate_lead` when the shopper's contact details are saved at checkout, and `dl_skipped_upsell` when an upsell is declined.
+
+These `dl_*` events use the same format as SDK 0.4.x, so tags built for a 0.4.x campaign keep working on 0.5.2. The SDK now calls this format deprecated, but it still sends it.
+
+The full list, with every field, is in the SDK's [GTM destination reference](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/gtm/). For a campaign on SDK 0.4.x, use the [0.4.43 analytics events reference](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events).
 
 ## Reading values in your tags
 
@@ -83,13 +91,14 @@ Create **Data Layer Variables** in GTM for the values you need.
 | Google click ID | `attribution.gclid` |
 | Meta click ID | `attribution.metadata.fbclid` |
 
-The events also carry the shopper's email, phone, name and address under `user_properties`. Decide which tags may read them, and see [Privacy and consent](/docs/campaigns/tracking#privacy-and-consent).
+The events also carry the shopper's details under `user_properties`. `dl_purchase` and `dl_upsell_purchase` carry the email, name, phone and billing address. On SDK 0.5.2 the events before the purchase carry only the email and country once the shopper has typed them, and `dl_user_data` also carries the name and phone. Decide which tags may read them, and see [Privacy and consent](/docs/campaigns/tracking#privacy-and-consent).
 
 ## Purchases and upsells
 
 | | `dl_purchase` | `dl_upsell_purchase` |
 | --- | --- | --- |
-| When | The first page after payment | The page after an upsell is accepted |
+| When, SDK 0.5.2 | Checkout for an on-page payment, or a return page that loads the paid order. See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase) | The page after an upsell is accepted |
+| When, SDK 0.4.x | The first page after payment | The page after an upsell is accepted |
 | Order ID | The order number, for example `100041` | The order reference followed by `-US1`, `-US2` and so on |
 | Amount | The price of the items as shown on your store, without shipping | The upsell only |
 
@@ -107,12 +116,37 @@ To count purchases in Google Ads from GTM, add a Google Ads conversion tag on a 
 
 Do this only if you are not already importing purchases into Google Ads from GA4. See [Use GA4 purchases in Google Ads](/docs/campaigns/tracking/google-analytics-4#use-ga4-purchases-in-google-ads).
 
+## Keep an event out of GTM
+
+To stop one event reaching your container, list it in `blockedEvents` in `assets/config.js`. There are two ways to write it:
+
+```js title="assets/config.js"
+// Inside analytics.providers, with dl_* names. Works on SDK 0.4.x and 0.5.2:
+gtm: {
+  enabled: true,
+  blockedEvents: ['dl_upsell_purchase']
+},
+```
+
+```js title="assets/config.js"
+// Inside analytics, with the SDK's own event names. SDK 0.5.2 only:
+destinations: {
+  gtm: { blockedEvents: ['upsell_completed'] }
+},
+```
+
+Use one or the other. On 0.5.2, a non-empty `destinations.gtm.blockedEvents` list replaces the `providers.gtm.blockedEvents` list; an empty list falls back to the provider list. The names that match each `dl_*` event are in the [GTM destination reference](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/gtm/#events).
+
+A blocked event is kept off `window.dataLayer`, which is what GTM reads. It still reaches `window.NextDataLayer`, so a script that reads that one still sees it.
+
 ## Verify it works
 
 1. Start **Preview** mode in your GTM container and open your campaign.
 2. You should see `dl_user_data` first, then the other events as you move through the funnel.
-3. Place an order with a [test card](/docs/testing). On the next page, `dl_purchase` appears with the order number.
+3. Place an order with a [test card](/docs/testing). Check GTM Preview for `dl_purchase` with the order number. See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase).
 4. Accept an upsell. `dl_upsell_purchase` appears on the page after it.
+
+To inspect the SDK’s data-layer pushes, use the [Analytics debug panel](/docs/campaigns/tracking/testing-and-troubleshooting#see-what-the-campaign-sent).
 
 ## Troubleshooting
 
@@ -120,6 +154,7 @@ Do this only if you are not already importing purchases into Google Ads from GA4
 | --- | --- | --- |
 | The container does not load | `gtm_id` is missing or empty | Add your container ID and rebuild |
 | The container loads but receives no events | `gtm` is switched off in `assets/config.js` | Switch it on |
+| One event never reaches the container | It is listed in `blockedEvents` | Remove it from the list. See [Keep an event out of GTM](#keep-an-event-out-of-gtm) |
 | Tags do not fire | The trigger's event name does not match | Copy the name from GTM Preview |
 | A page view trigger never fires | It listens for `dl_page_view` | Use `dl_user_data` |
 
@@ -127,4 +162,9 @@ More help is in [Test and troubleshoot tracking](/docs/campaigns/tracking/testin
 
 ## Hand-built campaigns
 
-On a campaign that is not built from a starter template, add your GTM container to every page yourself, then switch `gtm` on as in step 2. See the [Campaign Cart SDK analytics docs](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events).
+On a campaign that is not built from a starter template, add your GTM container to every page yourself.
+
+- **SDK 0.5.2:** the SDK sends its `dl_*` events to `window.dataLayer` unless your page turns them off, so the container is all you add. The starter templates turn them off in `assets/config.js` until you switch `gtm` on, which is why step 2 is needed there. See the [GTM destination reference](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/gtm/).
+- **SDK 0.4.x:** switch `gtm` on as in step 2. See the [0.4.43 analytics events reference](https://cart-sdk.nextcommerce.com/v0.4.43/reference/analytics-events).
+
+On SDK 0.5.2, developers can also listen to the SDK's own events with `next.analytics.on` and push them to the container in whatever shape the tags need. Turn the `dl_*` events off if you do, or the container gets each event twice. See [Destinations](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/overview/#by-hand).

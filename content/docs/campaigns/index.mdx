@@ -129,7 +129,8 @@ The **Campaign Cart SDK** runs these pages. Its docs are versioned with each rel
 
 | Reference | What it covers |
 | --- | --- |
-| [Getting started](https://cart-sdk.nextcommerce.com/latest/quickstart/) | Loading the SDK and configuring it |
+| [Getting started](https://cart-sdk.nextcommerce.com/latest/quickstart/) | Loading the SDK, campaign keys, and package IDs |
+| [Plain-text index (`llms.txt`)](https://cart-sdk.nextcommerce.com/latest/llms.txt) | Agent-readable guide index and full text ([`llms-full.txt`](https://cart-sdk.nextcommerce.com/latest/llms-full.txt)) |
 | [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) | What changed for pages built on 0.4.x: removed, deprecated, unchanged |
 | [Data attributes](https://cart-sdk.nextcommerce.com/latest/attributes/) | Every `data-next-*` attribute |
 | [JavaScript API](https://cart-sdk.nextcommerce.com/latest/javascript-api/) | The `window.next` methods |
@@ -145,8 +146,9 @@ Building a specific funnel page:
 | --- | --- |
 | [Landing and presell](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/) | Selectors, bundles, add to cart |
 | [Checkout page](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/) | Form fields, payment, express checkout |
-| [Upsell page](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/) | Accept and decline flows |
+| [Upsell page](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/) | Accept and decline flows (`data-next-defer` safe selectors) |
 | [Receipt page](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) | Order data rendering |
+| [Testing and verifying orders](https://cart-sdk.nextcommerce.com/latest/building-pages/testing-and-verifying-orders/) | Test cards, public-key order read-back, and journeys to verify |
 
 Use the site's version selector to match the SDK version your campaign loads. Campaigns on 0.4.x keep working; see the [0.4.43 docs](https://cart-sdk.nextcommerce.com/v0.4.43/) and [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) before moving to 0.5.
 
@@ -249,11 +251,11 @@ Allowed domains control where your campaign API keys work. Set them in the Campa
 The environment setting controls NEXT's own campaign analytics only. Vendor pixels and the SDK's event stream still run on development domains. See [Test and troubleshoot tracking](/docs/campaigns/tracking/testing-and-troubleshooting).
 
 <Callout type="idea">
-Add `localhost` and any staging domains as **development** domains to test checkout without adding sessions to NEXT campaign analytics.
+Localhost and `127.0.0.1` work on any port without registration. NEXT excludes their visits from campaign analytics. Register hosted staging and preview domains as **Development**.
 </Callout>
 
 <Callout type="warn">
-Requests from unlisted domains are rejected. Add every domain your SDK runs on.
+Register each hosted domain where the SDK runs.
 </Callout>
 
 ---
@@ -267,7 +269,7 @@ To send those events to your ad and analytics platforms, see [Tracking](/docs/ca
 <Callout type="idea" title="Keep your campaign analytics clean">
 Two things keep test traffic out of NEXT's campaign reports:
 
-- **Development domains**: visits from them are ignored. Add `localhost`, staging URLs, and preview hosts.
+- **Development domains**: visits from them are ignored. Use this setting for staging and preview hosts.
 - **`?ignore=true`**: add it to any link to turn tracking off for that browser tab. Turn it back on with `?ignore=false`.
 
 Do not use `?ignore=true` when you are checking that a purchase is reported. See [Test and troubleshoot tracking](/docs/campaigns/tracking/testing-and-troubleshooting).

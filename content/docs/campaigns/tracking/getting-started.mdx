@@ -75,7 +75,7 @@ https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=launch
 ```
 
 3. Go through checkout and pay with a [test card](/docs/testing).
-4. Check where the purchase is reported. On Campaign Cart SDK 0.5.2, the version the starter templates load, it is reported on the checkout page as soon as the payment goes through. A campaign still on SDK 0.4.x reports it on the next page after payment, so continue to it.
+4. Verify the purchase on the page appropriate to your SDK and payment method. See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase).
 5. Check each platform received it. Every platform guide has a **Verify it works** section, for example [Meta](/docs/campaigns/tracking/meta#verify-it-works).
 6. Open the order in your store dashboard and check that its attribution shows `utm_source` as `test` and `utm_campaign` as `launch-test`.
 

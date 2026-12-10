@@ -97,13 +97,12 @@ The events also carry the shopper's details under `user_properties`. `dl_purchas
 
 | | `dl_purchase` | `dl_upsell_purchase` |
 | --- | --- | --- |
-| When, SDK 0.5.2 | The checkout page, as soon as the payment goes through. If the shopper pays away from the page, for example with PayPal, the first campaign page they return to | The page after an upsell is accepted |
+| When, SDK 0.5.2 | Checkout for an on-page payment, or a return page that loads the paid order. See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase) | The page after an upsell is accepted |
 | When, SDK 0.4.x | The first page after payment | The page after an upsell is accepted |
 | Order ID | The order number, for example `100041` | The order reference followed by `-US1`, `-US2` and so on |
 | Amount | The price of the items as shown on your store, without shipping | The upsell only |
 
 - A purchase is sent once per order. Reloading the page does not send it again.
-- On SDK 0.5.2, if the shopper leaves the checkout before the purchase is sent, the next campaign page they open sends it.
 - A tag on `dl_purchase` alone misses upsell revenue. Add a tag on `dl_upsell_purchase` if you want it.
 - The amount is the item prices only. Add `ecommerce.shipping` if your platform should see shipping. On a store that shows prices without tax, add `ecommerce.tax` as well.
 
@@ -136,7 +135,7 @@ destinations: {
 },
 ```
 
-Use one or the other. On 0.5.2, a `destinations.gtm.blockedEvents` list replaces the `providers.gtm.blockedEvents` list; the two are not combined. The names that match each `dl_*` event are in the [GTM destination reference](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/gtm/#events).
+Use one or the other. On 0.5.2, a non-empty `destinations.gtm.blockedEvents` list replaces the `providers.gtm.blockedEvents` list; an empty list falls back to the provider list. The names that match each `dl_*` event are in the [GTM destination reference](https://cart-sdk.nextcommerce.com/latest/analytics-reference/destinations/gtm/#events).
 
 A blocked event is kept off `window.dataLayer`, which is what GTM reads. It still reaches `window.NextDataLayer`, so a script that reads that one still sees it.
 
@@ -144,10 +143,10 @@ A blocked event is kept off `window.dataLayer`, which is what GTM reads. It stil
 
 1. Start **Preview** mode in your GTM container and open your campaign.
 2. You should see `dl_user_data` first, then the other events as you move through the funnel.
-3. Place an order with a [test card](/docs/testing). `dl_purchase` appears with the order number: on SDK 0.5.2 while you are still on the checkout page, on SDK 0.4.x on the next page.
+3. Place an order with a [test card](/docs/testing). Check GTM Preview for `dl_purchase` with the order number. See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase).
 4. Accept an upsell. `dl_upsell_purchase` appears on the page after it.
 
-On SDK 0.5.2 you can also open any campaign page with `?debug=1` at the end of the link. The SDK's debug panel opens, and its **Analytics** tab lists each event the page sent, whether it reached GTM, and why not if it did not. Open a page with `?debug=0` to close the panel again. See [See what was sent](https://cart-sdk.nextcommerce.com/latest/analytics-reference/how-it-works/#see-what-was-sent).
+To inspect the SDK’s data-layer pushes, use the [Analytics debug panel](/docs/campaigns/tracking/testing-and-troubleshooting#see-what-the-campaign-sent).
 
 ## Troubleshooting
 

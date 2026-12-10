@@ -37,7 +37,7 @@ You can use the pixel on its own, but both together give Meta the most complete 
 }
 ```
 
-2. In `assets/config.js`, set `storeName` to your store name, switch `facebook` on, and enter the same pixel ID:
+2. In `assets/config.js`, set `storeName` to your store name, and enable the Facebook provider:
 
 ```js title="assets/config.js"
 window.nextConfig = {
@@ -45,19 +45,17 @@ window.nextConfig = {
   storeName: 'your-store',
   analytics: {
     enabled: true,
-    mode: 'auto',
     providers: {
       // ...other providers unchanged
       facebook: {
-        enabled: true,
-        settings: {
-          pixelId: '123456789012345'
-        }
+        enabled: true
       }
     }
   }
 };
 ```
+
+For legacy 0.4.x campaigns, keep `analytics.mode` set to 'auto' and set `providers.facebook.settings.pixelId` to the same pixel ID.
 
 3. Build with `npm run build` and deploy.
 
@@ -85,32 +83,16 @@ See the [Meta Pixel app docs](https://docs.nextcommerce.com/docs/apps/meta-pixel
 
 ## What gets tracked
 
-| When | Meta event |
-| --- | --- |
-| Any page loads | `PageView` |
-| A page shows a product | `ViewContent` |
-| An item is added to the cart | `AddToCart` |
-| An item is removed from the cart | `RemoveFromCart` (custom event) |
-| The checkout loads | `InitiateCheckout` |
-| A shipping address is entered | `AddShippingInfo` (custom event) |
-| Payment details are entered | `AddPaymentInfo` |
-| The order is paid | `Purchase` |
-| An upsell page is shown | `ViewedUpsell` (custom event) |
-| An upsell is declined | `SkippedUpsell` (custom event) |
+The starter templates use SDK 0.5.2.
 
-On SDK 0.4.x the `Purchase` is sent on the first page after payment: the upsell page, or the receipt if there is no upsell. On 0.5.1 and later it is usually sent earlier, as the note below says.
-
-<Callout type="info" title="Campaign Cart SDK 0.5.1 and later">
-The table above is for SDK 0.4.x. The starter templates load SDK 0.5.2, and on 0.5.1 and later the pixel gets these events instead:
-
-- `PageView`, `ViewContent`, `InitiateCheckout` and `AddPaymentInfo`, as above.
-- `AddToCart` for the first item added in a session only.
-- `Lead` when the shopper's contact details are saved at checkout.
-- `Purchase` once per order, on the checkout page when the order is paid there. None is sent when an upsell is accepted.
-- No `RemoveFromCart`, `AddShippingInfo`, `ViewedUpsell` or `SkippedUpsell`.
-
-The SDK sends `PageView` itself on every page, so remove `fbq('track', 'PageView')` from your pixel base code or it is sent twice.
-</Callout>
+| Shopper action | Meta event on 0.5.1 and 0.5.2 | SDK 0.4.x difference |
+| --- | --- | --- |
+| Load a page or view a product | `PageView` or `ViewContent` | Same |
+| Add an item | `AddToCart` on the first add in a session | Each add |
+| Open checkout or enter payment details | `InitiateCheckout` or `AddPaymentInfo` | Same |
+| Save contact details | `Lead` | No event |
+| Pay for the order | `Purchase` once per order | Sent on the first page after payment |
+| Remove an item, enter shipping, view or skip an upsell | No event | `RemoveFromCart`, `AddShippingInfo`, `ViewedUpsell` or `SkippedUpsell` |
 
 ## Purchases and upsells
 
@@ -118,8 +100,8 @@ The browser and the server report the same purchase with different amounts.
 
 | | Meta pixel (browser) | Meta Pixel app (server) |
 | --- | --- | --- |
-| When | On SDK 0.4.x, the first page after payment. On 0.5.1 and later, the checkout page when the order is paid there | 10 minutes after the order, with the delay on |
-| Amount | The price of the items in the first sale, as shown on your store, without shipping | The full order total, including tax and shipping |
+| When | See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase) | 10 minutes after the order, with the delay on |
+| Amount | On SDK 0.5.2, pre-tax item value for the initial sale, excluding shipping | The full order total, including tax and shipping |
 | Upsells | Not included | Included, when accepted within the 10 minutes |
 | ID | `your-store-100041` | `your-store-100041` |
 
@@ -138,7 +120,6 @@ Pick one of these.
 ```js title="assets/config.js"
 facebook: {
   enabled: true,
-  settings: { pixelId: '123456789012345' },
   blockedEvents: ['dl_purchase']
 }
 ```
@@ -176,13 +157,13 @@ Each campaign reports to the pixel in its own `fb_pixel_id`, so two campaigns ca
 }
 ```
 
-Set the same ID as `pixelId` in each campaign's `assets/config.js`. Then add every pixel you use in the Meta Pixel app, before you send traffic to the campaign. See the [Meta Pixel app docs](https://docs.nextcommerce.com/docs/apps/meta-pixel).
+Add every pixel you use in the Meta Pixel app, before you send traffic to the campaign. See the [Meta Pixel app docs](https://docs.nextcommerce.com/docs/apps/meta-pixel).
 
 ## Verify it works
 
 1. In Meta Events Manager, open **Test Events** for your pixel.
 2. Start the test from that page and go through your campaign in the same browser. You should see `PageView` on each page.
-3. Place an order with a [test card](/docs/testing). On the next page you should see `Purchase` with the event ID `your-store-` followed by the order number.
+3. Place an order with a [test card](/docs/testing). Check checkout for an on-page payment or the paid-order return page after a redirect. On 0.4.x, continue to the next page. Look for `Purchase` with the event ID `your-store-` followed by the order number.
 
 To test the Meta Pixel app as well:
 
@@ -216,7 +197,7 @@ Tips for **Test Events**:
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Nothing reaches Meta | `fb_pixel_id` is missing or empty | Add your pixel ID and rebuild |
-| The pixel loads but sends no events | `facebook` is switched off in `assets/config.js`, or `pixelId` is empty | Switch it on and set `pixelId` |
+| The pixel loads but sends no events | `facebook` is switched off in `assets/config.js` | Enable the provider and check the campaign’s `fb_pixel_id` |
 | Every purchase counted twice | `storeName` is missing, still `store-name`, or not your exact store name | Set `storeName` correctly, or use option 2 |
 | No server purchase for a real order | The campaign's pixel is not added in the app, the order is a subscription renewal, or 10 minutes have not passed | Add the pixel in the app and wait 10 minutes |
 | `blockedEvents` does nothing | A Meta event name was used | Use `dl_purchase`, not `Purchase` |

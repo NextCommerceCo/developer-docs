@@ -18,7 +18,7 @@ This page is for campaigns on Campaign Cart SDK 0.5.2, the version the starter t
 - **Test on a deployed production build.** Build with `npm run build`. The development server (`npm run dev`) leaves tracking out.
 - **Use a new private window for each test.** It starts a clean visit, with no ad details left over from an earlier test.
 - **Pay with a [test card](/docs/testing).** No money moves.
-- **Do not use `?ignore=true`.** It turns tracking off for that browser tab. Open a page with `?ignore=false` to turn it back on.
+- **Do not use `?ignore=true`.** It turns tracking off for that browser tab. On SDK 0.5.2, set `ignore=false` in the URL to resume tracking. On 0.4.x, start a fresh private session.
 
 <Callout type="warn" title="Test orders reach your ad platforms">
 A test order reports a real-looking purchase to every platform you have turned on. A domain set to **Development** does not stop this; it only keeps the visit out of NEXT's own campaign analytics. Expect your test orders in your ad platform reports.
@@ -43,16 +43,20 @@ https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=tracki
 
 2. Go to checkout. Your platforms should show a page view and a checkout-started event.
 3. Enter your details and pay with a test card.
-4. Check the purchase. Each platform should show one purchase with your order number. On SDK 0.5.2 it is reported on the checkout page as soon as the payment goes through. On SDK 0.4.x it is reported on the next page, so continue to it.
+4. Check each configured purchase destination for one purchase with the order number. See [when to expect a purchase](#when-to-expect-a-purchase).
 5. Reload the page. No second purchase should appear.
 6. Accept an upsell if you have one. The upsell is reported on the page after it.
 7. Open the order in your store dashboard. Its attribution should show the test details from your link.
 
 Each platform guide has a **Verify it works** section that says where to look in that platform.
 
+### When to expect a purchase
+
+SDK 0.5.2 sends the purchase on checkout when payment completes there. After an off-page payment, or if checkout closes before sending the event, the SDK can send it when a return page loads the paid order using `ref_id` or `order_ref_id`. On SDK 0.4.x, continue to the upsell or receipt page after payment.
+
 ### See what the campaign sent
 
-On SDK 0.5.2, add `?debug=1` to the end of any campaign link. The SDK's debug panel opens, and stays open in that tab as you move through the funnel. Its **Analytics** tab lists each event the page sent, what it carried, which platforms it reached, and why an event was not sent. Open a page with `?debug=0` to close it. See [See what was sent](https://cart-sdk.nextcommerce.com/latest/analytics-reference/how-it-works/#see-what-was-sent).
+On SDK 0.5.2, set the `debug` query parameter to `1` (append `&debug=1` to the test URL above). The **Analytics** tab shows event payloads, data-layer pushes and sends recorded by the SDK. Starter adapters can send independently. Confirm receipt in the destination’s test view. Set `debug=0` to close the panel. See [SDK debugger details](https://cart-sdk.nextcommerce.com/latest/analytics-reference/how-it-works/#see-what-was-sent).
 
 On SDK 0.4.x, use the [0.4.43 debugger](https://cart-sdk.nextcommerce.com/v0.4.43/reference/debugger) instead.
 
@@ -84,7 +88,7 @@ The two numbers should be close. If a platform shows noticeably more or fewer pu
 | Problem | Cause | Fix |
 | --- | --- | --- |
 | No purchase after a test order, on SDK 0.4.x | The shopper never reached the page after payment | Continue to the upsell or receipt page |
-| No purchase after a test order, on SDK 0.5.2 | The shopper paid away from the page, for example with PayPal, and has not come back to the campaign, or left the checkout before the purchase was sent | The purchase is sent on the first campaign page they open next. Continue to the upsell or receipt page |
+| No purchase after a test order, on SDK 0.5.2 | The shopper paid away from the page, for example with PayPal, and has not come back to the campaign, or left the checkout before the purchase was sent | Open the upsell or receipt URL with the paid order reference. See [purchase timing](#when-to-expect-a-purchase) |
 | No purchase when you reopen an order's page | Each order is reported once | Expected. Place a new test order |
 | NEXT campaign analytics shows no sessions | The domain is set to **Development** | Set it to **Production** |
 

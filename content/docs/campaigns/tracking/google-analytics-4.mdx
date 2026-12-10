@@ -47,7 +47,7 @@ Do not also add a GA4 tag for the same property in Google Tag Manager. Two copie
 | The order is paid | `purchase` |
 | An upsell is accepted | `upsell_purchase` |
 
-On Campaign Cart SDK 0.5.2, the version the starter templates load, the `purchase` is sent on the checkout page as soon as the payment goes through. If the shopper pays away from the page, for example with PayPal, it is sent on the first campaign page they return to. On SDK 0.4.x it is sent on the first page after payment: the upsell page, or the receipt if there is no upsell.
+The starter’s GA4 adapter follows the SDK’s [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase).
 
 To stop an event, add `ga4_blocked_events` to your campaign, for example `"ga4_blocked_events": "dl_add_shipping_info"`.
 
@@ -91,7 +91,7 @@ GA4 reads where a visitor came from off the page link, so keep your UTM paramete
 1. Connect Google Tag Assistant to your campaign at [tagassistant.google.com](https://tagassistant.google.com). This puts that browser's GA4 hits into debug mode, so they appear in DebugView.
 2. In GA4, open **Admin**, then **DebugView**.
 3. Go through checkout in the window Tag Assistant opens, so the events stay in debug mode. You should see `page_view`, `begin_checkout` and the other events.
-4. Place an order with a [test card](/docs/testing). You should see `purchase` with your order number as the transaction ID: on SDK 0.5.2 while you are still on the checkout page, on SDK 0.4.x on the next page.
+4. Place an order with a [test card](/docs/testing). Look for `purchase` with your order number as the transaction ID.
 5. Accept an upsell. You should see `upsell_purchase` on the page after it.
 
 ## Troubleshooting

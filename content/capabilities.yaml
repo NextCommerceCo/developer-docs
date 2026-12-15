@@ -337,7 +337,7 @@ capabilities:
     webhooks: []
     skills: [next-theme-dev, next-theme-figma, next-theme-design, next-theme-migrate]
     status: available
-    last_verified: 2026-09-03
+    last_verified: 2026-12-15
 
   - id: checkout-links
     title: Checkout links

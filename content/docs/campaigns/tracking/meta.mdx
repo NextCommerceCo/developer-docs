@@ -83,9 +83,9 @@ See the [Meta Pixel app docs](https://docs.nextcommerce.com/docs/apps/meta-pixel
 
 ## What gets tracked
 
-The starter templates use SDK 0.5.2.
+The starter templates use SDK 0.5.3.
 
-| Shopper action | Meta event on 0.5.1 and 0.5.2 | SDK 0.4.x difference |
+| Shopper action | Meta event on 0.5.1 and later | SDK 0.4.x difference |
 | --- | --- | --- |
 | Load a page or view a product | `PageView` or `ViewContent` | Same |
 | Add an item | `AddToCart` on the first add in a session | Each add |
@@ -101,7 +101,7 @@ The browser and the server report the same purchase with different amounts.
 | | Meta pixel (browser) | Meta Pixel app (server) |
 | --- | --- | --- |
 | When | See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase) | 10 minutes after the order, with the delay on |
-| Amount | On SDK 0.5.2, pre-tax item value for the initial sale, excluding shipping | The full order total, including tax and shipping |
+| Amount | On SDK 0.5.2 and later, pre-tax item value for the initial sale, excluding shipping | The full order total, including tax and shipping |
 | Upsells | Not included | Included, when accepted within the 10 minutes |
 | ID | `your-store-100041` | `your-store-100041` |
 

@@ -42,7 +42,7 @@ Add `data-next-defer` to each [post-purchase selector](https://cart-sdk.nextcomm
 
 ### 3. Preview on the intended host
 
-Run the project’s dev server or serve its static build. Localhost and `127.0.0.1` work on any port and NEXT excludes those visits from campaign analytics. For a hosted preview, add its hostname under **Settings → Allowed Domains** as **Development**. Vendor pixels can still fire. For a tracking test after using `?ignore=true`, set `ignore=false` on SDK 0.5.2 or start a fresh private session. See [campaign hosting](https://developers.nextcommerce.com/docs/campaigns#hosting) and [tracking QA](https://developers.nextcommerce.com/docs/campaigns/tracking/testing-and-troubleshooting).
+Run the project’s dev server or serve its static build. Localhost and `127.0.0.1` work on any port and NEXT excludes those visits from campaign analytics. For a hosted preview, add its hostname under **Settings → Allowed Domains** as **Development**. Vendor pixels can still fire. For a tracking test after using `?ignore=true`, set `ignore=false` on SDK 0.5.2 or start a fresh private session. See [campaign hosting](https://developers.nextcommerce.com/docs/campaigns/hosting) and [tracking QA](https://developers.nextcommerce.com/docs/campaigns/tracking/testing-and-troubleshooting).
 
 ### 4. Exercise checkout and upsells
 

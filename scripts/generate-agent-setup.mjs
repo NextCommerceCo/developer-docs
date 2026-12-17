@@ -41,7 +41,7 @@ if (!promptHeading.test(humanSource)) {
 const humanInstructions = humanSource.replace(promptHeading, '## Instructions your agent receives');
 const guide = `---
 title: Start or continue a campaign with an agent
-description: Start from a funnel URL, existing repository or Map, prepare a local preview, and leave a handoff another agent can continue
+description: Start from a supplied design and offer sheet, funnel URL, existing repository or Map, wire Campaign Cart SDK, verify test orders by read-back, and leave a handoff another agent can continue
 ---
 
 Give your coding agent this instruction:

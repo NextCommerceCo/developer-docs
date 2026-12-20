@@ -26,7 +26,7 @@ On the Admin API, you can skip card tokenization during early integration work b
 
 ## Testing Checkout and Campaign Funnels
 
-Test a campaign on `localhost` or `127.0.0.1` on any port. NEXT allows these origins automatically and excludes their visits from campaign analytics. For a hosted preview, register its hostname as **Development** in the Campaigns app. Then follow the [campaign checkout test](/docs/campaigns) with a test card.
+NEXT allows `localhost` and `127.0.0.1` on any port and excludes those visits from campaign analytics. For a hosted preview, register its exact hostname as **Development** under **Domains** in Campaigns. Vendor pixels can still fire. Follow the [campaign checkout test](/docs/campaigns#4-place-a-test-order) and compare the [stored order](/docs/campaigns/api/orders/orderRetrieve) with the final receipt.
 
 Upsell and post-purchase flows work the same way: the test card carries through the whole funnel, so every accept/decline path can be exercised without a real charge.
 

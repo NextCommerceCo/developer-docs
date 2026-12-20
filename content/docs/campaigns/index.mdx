@@ -9,8 +9,8 @@ Campaigns are custom checkout funnels (landing, checkout, upsell, and receipt pa
 
 Campaign orders are regular store orders. They appear in the store's Orders list, the Admin API, and webhooks.
 
-<Callout type="info" title="Campaigns OS Start">
-Give an agent a funnel URL, repo, or saved Map with the [campaign agent guide](/docs/agent-setup). It can plan and prepare a local concept before you have store access. The [Campaigns OS Start guide](https://campaigns.nextcommerce.com/start/) covers the Workspace/Map route. You can keep your existing builder and host.
+<Callout type="info" title="Build or update a campaign with an agent">
+Start with the [campaign agent guide](/docs/agent-setup). Bring a design, offer sheet, URL, repo or saved Map. You can preview pages without store access and keep your existing build tools and host.
 </Callout>
 
 To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com/NextCommerceCo/campaign-page-kit)**: a CLI that creates an SDK-ready starter, runs a hot-reload dev server, and builds a static site for any static host.
@@ -65,13 +65,13 @@ Checkout still depends on the right campaign binding, packages, offers, and allo
 
 ### 4. Place a test order
 
-Run the funnel on your dev server with the card below. It skips the real payment, but still creates a test order that can trigger downstream integrations.
+Confirm that you have permission to place test orders and that the intended campaign is connected. Never submit against the starter demo. A test card skips the real payment but creates an order that can trigger downstream integrations.
 
 | Card number | Expiry | CVV | What it does |
 | --- | --- | --- | --- |
 | `6011 1111 1111 1117` | Any future date | Any | Test payment success flow without transaction |
 
-[Testing](/docs/testing) covers 3DS, decline, and subscription test cards, the Test Gateway, and safe QA on live stores.
+[Retrieve the order](/docs/campaigns/api/orders/orderRetrieve) using the receipt’s `ref_id` and the same campaign key. Confirm `is_test` and compare the items, quantities, discounts, shipping and final total with the approved offer and receipt. [Testing](/docs/testing) covers 3DS, declines, subscriptions and cleanup.
 
 ## What you got
 
@@ -130,7 +130,6 @@ The **Campaign Cart SDK** runs these pages. Its docs are versioned with each rel
 | Reference | What it covers |
 | --- | --- |
 | [Getting started](https://cart-sdk.nextcommerce.com/latest/quickstart/) | Loading the SDK, campaign keys, and package IDs |
-| [Plain-text index (`llms.txt`)](https://cart-sdk.nextcommerce.com/latest/llms.txt) | Agent-readable guide index and full text ([`llms-full.txt`](https://cart-sdk.nextcommerce.com/latest/llms-full.txt)) |
 | [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) | What changed for pages built on 0.4.x: removed, deprecated, unchanged |
 | [Data attributes](https://cart-sdk.nextcommerce.com/latest/attributes/) | Every `data-next-*` attribute |
 | [JavaScript API](https://cart-sdk.nextcommerce.com/latest/javascript-api/) | The `window.next` methods |
@@ -146,9 +145,9 @@ Building a specific funnel page:
 | --- | --- |
 | [Landing and presell](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/) | Selectors, bundles, add to cart |
 | [Checkout page](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/) | Form fields, payment, express checkout |
-| [Upsell page](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/) | Accept and decline flows (`data-next-defer` safe selectors) |
+| [Upsell page](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/) | Accept and decline flows. Add `data-next-defer` to every `data-next-selector` so an early visit cannot add its default item. |
 | [Receipt page](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) | Order data rendering |
-| [Testing and verifying orders](https://cart-sdk.nextcommerce.com/latest/building-pages/testing-and-verifying-orders/) | Test cards, public-key order read-back, and journeys to verify |
+| [Testing](/docs/testing) and [order lookup](/docs/campaigns/api/orders/orderRetrieve) | Test cards, order details and cleanup |
 
 Use the site's version selector to match the SDK version your campaign loads. Campaigns on 0.4.x keep working; see the [0.4.43 docs](https://cart-sdk.nextcommerce.com/v0.4.43/) and [Migrating from 0.4.x](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/) before moving to 0.5.
 
@@ -241,7 +240,7 @@ For conditional shipping discounts, such as free shipping at 3 or more or on ord
 
 ### Domains
 
-Allowed domains control where your campaign API keys work. Set them in the Campaigns app under **Settings**, then **Allowed Domains**. They apply to all campaigns.
+Open **Domains** in Campaigns to manage which hosts can use your campaign API keys. These settings apply to all campaigns.
 
 | Type | SDK Access | NEXT campaign analytics |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ title: Google Analytics 4
 description: Track your NEXT campaign in Google Analytics 4, and use those purchases as conversions in Google Ads, including for YouTube ads.
 sidebar_label: Google Analytics 4
 audience: [merchant, developer]
-last_verified: 2026-11-16
+last_verified: 2026-12-04
 tags:
  - Guide
 ---
@@ -47,7 +47,7 @@ Do not also add a GA4 tag for the same property in Google Tag Manager. Two copie
 | The order is paid | `purchase` |
 | An upsell is accepted | `upsell_purchase` |
 
-The `purchase` is sent on the first page after payment: the upsell page, or the receipt if there is no upsell.
+The starter’s GA4 adapter follows the SDK’s [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase).
 
 To stop an event, add `ga4_blocked_events` to your campaign, for example `"ga4_blocked_events": "dl_add_shipping_info"`.
 
@@ -91,7 +91,7 @@ GA4 reads where a visitor came from off the page link, so keep your UTM paramete
 1. Connect Google Tag Assistant to your campaign at [tagassistant.google.com](https://tagassistant.google.com). This puts that browser's GA4 hits into debug mode, so they appear in DebugView.
 2. In GA4, open **Admin**, then **DebugView**.
 3. Go through checkout in the window Tag Assistant opens, so the events stay in debug mode. You should see `page_view`, `begin_checkout` and the other events.
-4. Place an order with a [test card](/docs/testing). On the next page you should see `purchase` with your order number as the transaction ID.
+4. Place an order with a [test card](/docs/testing). Look for `purchase` with your order number as the transaction ID.
 5. Accept an upsell. You should see `upsell_purchase` on the page after it.
 
 ## Troubleshooting

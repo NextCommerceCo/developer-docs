@@ -196,6 +196,16 @@ if (evaluationPrompt !== null) {
   }
 }
 
+const headersFile = read(join(OUT, '_headers'));
+check(headersFile !== null, 'out/_headers does not exist');
+if (headersFile !== null) {
+  for (const path of ['/agent-setup/prompt.md', '/evaluate/prompt.md']) {
+    const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rule = new RegExp(`^${escaped}\\r?\\n(?:[ \\t]+[^\\r\\n]+\\r?\\n)*?[ \\t]+Content-Type:\\s*text/plain;\\s*charset=utf-8\\b`, 'im');
+    check(rule.test(headersFile), `out/_headers does not serve ${path} as text/plain; charset=utf-8`);
+  }
+}
+
 // Domain bundles: plain Markdown, absolute links, bounded size, no MDX residue.
 // Budget: 400 KB per bundle. The largest (storefront, 18 pages) is ~200 KB at
 // 2026-09-03; the full corpus is ~1.5 MB. Raise the budget deliberately, in this

@@ -179,12 +179,12 @@ const full = await page(`${DEV}/llms-full.txt`);
 check('llms-full.txt is text', (full.headers.get('content-type') ?? '').startsWith('text/plain'));
 
 const setupPrompt = await page(`${DEV}/agent-setup/prompt.md`);
-check('agent setup prompt is Markdown', (setupPrompt.headers.get('content-type') ?? '').startsWith('text/markdown'));
+check('agent setup prompt is plain text', (setupPrompt.headers.get('content-type') ?? '').startsWith('text/plain'));
 check('agent setup prompt names Claude Code, Codex, and Cursor', ['Claude Code', 'OpenAI Codex', 'Cursor'].every((name) => setupPrompt.body.includes(name)));
 check('agent setup prompt is linked from llms.txt', (await fetchText(`${DEV}/llms.txt`)).body.includes(`${DEV_CANONICAL}/agent-setup/prompt.md`));
 
 const evaluationPrompt = await page(`${DEV}/evaluate/prompt.md`);
-check('evaluation prompt is Markdown', (evaluationPrompt.headers.get('content-type') ?? '').startsWith('text/markdown'));
+check('evaluation prompt is plain text', (evaluationPrompt.headers.get('content-type') ?? '').startsWith('text/plain'));
 check('evaluation prompt links the capability map and domain bundles', evaluationPrompt.body.includes(`${DEV_CANONICAL}/capabilities.json`) && evaluationPrompt.body.includes(`${DEV_CANONICAL}/llms/`));
 check('evaluation prompt is linked from llms.txt', (await fetchText(`${DEV}/llms.txt`)).body.includes(`${DEV_CANONICAL}/evaluate/prompt.md`));
 

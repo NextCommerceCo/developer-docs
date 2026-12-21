@@ -127,8 +127,8 @@ Use the repository's README or existing handoff note and link the artifacts that
 1. The requested outcome, chosen implementation and host, source URLs or clone commit, and unresolved business questions.
 2. Approved offer sheet, brief, spec, Map or Build Packet paths that exist; list absent artifacts as absent. Keep credentials out.
 3. Installed tool, SDK, and skill versions, working directory, build command and output directory.
-4. Which commerce bindings are verified against `GET /api/v1/campaigns/`, missing or inherited, and which actions remain unauthorized.
-5. The checks and test-order journeys run (with each test order `number`, displayed total, and `GET /api/v1/orders/<ref_id>/` read-back total where authorized), what they prove, outstanding defects, and the next local action or the specific missing input.
+4. Which commerce bindings you verified with `GET https://campaigns.apps.29next.com/api/v1/campaigns/`, which are missing or inherited, and which actions still need approval.
+5. Checks and journeys tested, what they prove, outstanding defects and the next action or missing input. For each test order, record its `number`, the displayed total and, where authorized, the total returned by `GET https://campaigns.apps.29next.com/api/v1/orders/<ref_id>/`.
 
 A returning session reads that note, checks the current revision and installed versions, and resumes without resetting the project or replaying completed writes. Let Campaigns OS commands create their own stage records when that optional branch is in use; never hand-write a passing Assembly Report or reuse a source campaign's QA for a clone.
 

@@ -160,6 +160,7 @@ if (setupPrompt !== null) {
     check(setupPrompt.includes(needle), `agent setup prompt is missing ${JSON.stringify(needle)}`);
   }
   check(!setupPrompt.includes('--api-key'), 'agent setup prompt asks for an API key during bootstrap');
+  check(!/\bGET\s+\/api\//.test(setupPrompt), 'Campaigns API calls in the agent prompt must include the API host');
   check(!setupPrompt.includes('npx skills add'), 'agent setup prompt duplicates the optional skill-install workflow');
   check(!/campaigns-os\/(?:blob|tree)\/main\//.test(setupPrompt), 'pilot guidance must match the installed toolkit');
   check(!setupPrompt.includes('next-campaigns-setup'), 'agent setup should keep one Page Kit workflow');

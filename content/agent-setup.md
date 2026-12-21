@@ -1,4 +1,4 @@
-<!-- next-commerce-agent-setup version=4 date=2026-12-21 -->
+<!-- next-commerce-agent-setup version=5 date=2026-12-21 -->
 
 # Start or continue a NEXT campaign with an AI agent
 
@@ -51,7 +51,9 @@ Run the project’s dev server or serve its static build. NEXT allows `localhost
 
 ### 4. Exercise checkout and upsells
 
-Confirm the intended campaign, test environment and approved number of orders. Never submit on a demo campaign. A [test card](https://developers.nextcommerce.com/docs/testing#test-cards) creates an order that can trigger integrations. Use a fresh session and a distinct test email per order.
+Confirm the intended campaign, test environment and approved number of orders. Never submit on a demo campaign. Once authorized, use a [NEXT test card](https://developers.nextcommerce.com/docs/testing#test-cards) to exercise checkout on the connected store. Use a fresh session and a distinct test email per order.
+
+NEXT takes no payment and does not automatically send [test orders](https://docs.nextcommerce.com/docs/manage/orders/test-orders) for shipping. It excludes them from store order, customer and transaction reports by default. The store operator can delete them later. Never request fulfillment manually during a test. Integrations and ad pixels can still receive events, so keep them isolated unless authorized.
 
 - If the funnel has upsells, first open an upsell URL without `ref_id` or `order_ref_id`. Check that the cart stays unchanged. Continue in the same tab.
 - Buy the base offer and decline any upsells. Verify that the order contains only the chosen items.
@@ -62,6 +64,8 @@ Cover relevant tiers, bumps and coupons within the approved limit. Record skippe
 ### 5. Reconcile the order
 
 Use the receipt’s `ref_id` and the same Campaign API key to [retrieve the order](https://developers.nextcommerce.com/docs/campaigns/api/orders/orderRetrieve) with `GET https://campaigns.apps.29next.com/api/v1/orders/<ref_id>/`. Confirm `is_test` and the expected currency. Compare checkout with the approved base purchase. Check both the final receipt and the stored order’s `total_incl_tax` against the approved offer including accepted upsells. Check the exact items, quantities, discounts, shipping, tax and `is_upsell` flags. Report discrepancies and follow the store’s [cleanup procedure](https://developers.nextcommerce.com/docs/testing#cleaning-up).
+
+If `is_test` is missing or false, stop and flag the order for review. Record results before cleanup. The dashboard's **Delete Test Orders** action removes all test orders in the store. Approval to place a test order does not authorize deletion.
 
 ## From a source URL to a proposal
 

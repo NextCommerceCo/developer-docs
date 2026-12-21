@@ -123,7 +123,7 @@ if (capabilityMap) {
   }
 }
 
-// Agent setup: raw Markdown and human guide are generated from one source.
+// The human guide links to the full procedure served to coding agents.
 const setupSource = read(join(ROOT, 'content', 'agent-setup.md'));
 check(setupSource !== null, 'content/agent-setup.md does not exist');
 const setupPrompt = read(join(OUT, 'agent-setup', 'prompt.md'));
@@ -144,6 +144,9 @@ if (setupPrompt !== null) {
     'GET https://campaigns.apps.29next.com/api/v1/orders/<ref_id>/',
     'data-next-defer',
     'data-next-upsell-context',
+    'does not automatically send [test orders]',
+    'order, customer and transaction reports by default',
+    'Approval to place a test order does not authorize deletion',
     'is_test',
     'total_incl_tax',
     'demo campaign',
@@ -170,14 +173,26 @@ if (setupPrompt !== null) {
 const setupGuide = read(join(OUT, 'docs', 'agent-setup.html')) ?? read(join(OUT, 'docs', 'agent-setup', 'index.html'));
 check(setupGuide !== null, 'out/docs/agent-setup.html does not exist');
 if (setupGuide !== null) {
-  check(setupGuide.includes('Read https://developers.nextcommerce.com/agent-setup/prompt.md'), 'agent setup guide is missing the one-line instruction');
+  const promptURL = 'https://developers.nextcommerce.com/agent-setup/prompt.md';
+  check(setupGuide.includes(`Read ${promptURL}`), 'agent setup guide is missing the starter prompt');
+  check(setupGuide.includes(`href="${promptURL}"`), 'agent setup guide needs a direct link to the full instructions');
   const sidebar = setupGuide.match(/<aside\b[^>]*id="nd-sidebar"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';
-  check(sidebar.includes('href="/docs/agent-setup"') && sidebar.includes('href="/docs/campaigns/templates"'),
-    'agent guide should stay in the Campaigns sidebar');
-  const intro = setupGuide.split('id="give-your-agent-the-task"')[0];
-  const destinations = [...intro.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
-  check(new Set(destinations).size >= 4, 'campaign guide should offer the four starting tasks');
-  for (const id of destinations) check(setupGuide.includes(`id="${id}"`), `missing campaign task destination #${id}`);
+  check(sidebar.includes('href="/docs/agent-setup"') && sidebar.includes('Create with Agents') && sidebar.includes('href="/docs/campaigns/templates"'),
+    'Create with Agents should stay in the Campaigns sidebar');
+  check(setupGuide.includes('id="ask-for-a-preview"') && setupGuide.includes('id="check-the-offer"'),
+    'the guide should cover preview and offer review');
+  check(setupGuide.includes('href="/docs/testing#test-cards"') && setupGuide.includes('href="/docs/testing#cleaning-up"'),
+    'the guide should link to NEXT test cards and explain cleanup');
+  check(!setupGuide.includes('## Leave work another session can continue') && !setupGuide.includes('campaigns-os next --packet'),
+    'the human guide should not embed the full technical prompt');
+}
+if (setupPrompt !== null) {
+  for (const path of ['llms-full.txt', 'llms/campaigns.txt']) {
+    const text = read(join(OUT, path)) ?? '';
+    check(text.includes(setupPrompt.trim()), `${path} is missing the full campaign instructions`);
+    check(text.includes('Read https://developers.nextcommerce.com/agent-setup/prompt.md') && !text.includes('[&_pre]:whitespace-pre-wrap'),
+      `${path} should include the starter example without its layout styles`);
+  }
 }
 
 const evaluationPrompt = read(join(OUT, 'evaluate', 'prompt.md'));

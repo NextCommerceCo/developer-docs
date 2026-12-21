@@ -1,0 +1,42 @@
+---
+title: Create with Agents
+description: Try a new offer without changing your storefront.
+---
+
+You sell coffee for $24 a bag. Would more shoppers buy two if you offered the pair for $40 with free shipping?
+
+With NEXT Campaigns, a coding agent can build a landing page and checkout for that offer. Send shoppers from one ad straight to the bundle. You manage pricing, shipping and orders in NEXT as usual.
+
+## Ask for a preview
+
+Open your project in Codex, Claude Code or another coding agent. For a new campaign, an empty folder is enough. You can start without store access.
+
+Copy this example and swap in your offer. You can also share a design, a link to an existing page or a saved Campaign Map.
+
+<div className="[&_pre]:w-full [&_pre]:whitespace-pre-wrap [&_code]:[overflow-wrap:anywhere]">
+
+```text
+Read https://developers.nextcommerce.com/agent-setup/prompt.md
+
+Build a landing page and checkout for my coffee ad.
+Feature the bundle and let shoppers choose either option.
+- One bag for $24 plus $5 shipping
+- Two bags for $40 with free shipping
+
+Update the shipping cost when shoppers switch options.
+Keep existing work and show me a local preview.
+Ask before accessing or changing my store, placing test orders or publishing.
+```
+
+</div>
+
+If your agent can't open the link, paste the [full instructions](https://developers.nextcommerce.com/agent-setup/prompt.md) into the chat.
+
+## Check the offer
+
+Use demo data for layout only. [Connect your NEXT campaign](/docs/campaigns#1-prerequisites) before testing checkout.
+
+1. **Try both options.** Before tax, one bag should cost $29 and two should cost $40. Switch back to one bag and check that the $5 shipping charge returns.
+2. **Create a test order.** Ask your agent to order the bundle once with a [NEXT test card](/docs/testing#test-cards). Check that the receipt and the order in NEXT both show two bags, $40 before tax and free shipping.
+
+**Test orders won't charge a card or ship automatically.** NEXT excludes them from your store's order, customer and transaction reports by default. You can [delete test orders later](/docs/testing#cleaning-up).

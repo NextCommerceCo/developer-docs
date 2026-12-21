@@ -9,8 +9,8 @@ Campaigns are custom checkout funnels (landing, checkout, upsell, and receipt pa
 
 Campaign orders are regular store orders. They appear in the store's Orders list, the Admin API, and webhooks.
 
-<Callout type="info" title="Build or update a campaign with an agent">
-Start with the [campaign agent guide](/docs/agent-setup). Bring a design, offer sheet, URL, repo or saved Map. You can preview pages without store access and keep your existing build tools and host.
+<Callout type="info" title="Working with a coding agent?">
+Follow [Create with Agents](/docs/agent-setup) to preview an offer before you connect your store. You can start from a design or use your existing project.
 </Callout>
 
 To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com/NextCommerceCo/campaign-page-kit)**: a CLI that creates an SDK-ready starter, runs a hot-reload dev server, and builds a static site for any static host.
@@ -65,7 +65,9 @@ Checkout still depends on the right campaign binding, packages, offers, and allo
 
 ### 4. Place a test order
 
-Confirm that you have permission to place test orders and that the intended campaign is connected. Never submit against the starter demo. A test card skips the real payment but creates an order that can trigger downstream integrations.
+Confirm that you have permission to place test orders and that the intended campaign is connected. Never submit against the starter demo.
+
+A NEXT test card skips payment and automatic shipping. Test orders stay out of standard store reports by default. Connected apps can still receive events. You can [delete test orders later](/docs/testing#cleaning-up).
 
 | Card number | Expiry | CVV | What it does |
 | --- | --- | --- | --- |

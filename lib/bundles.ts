@@ -1,4 +1,5 @@
 import { source } from '@/lib/source';
+import { getLLMBody } from '@/lib/get-llm-text';
 import { toPlainMarkdown } from '@/lib/plain-text';
 import {
   capabilityMap,
@@ -92,7 +93,7 @@ export async function buildBundle(id: string): Promise<string> {
       const slug = url.replace(`${DEVELOPER_SITE}/docs`, '').split('/').filter(Boolean);
       const page = source.getPage(slug);
       if (!page) continue;
-      const processed = await page.data.getText('processed');
+      const processed = await getLLMBody(page);
       pages.push(`# ${page.data.title} (${url})`, '', absolutize(toPlainMarkdown(processed)), '');
     }
   }

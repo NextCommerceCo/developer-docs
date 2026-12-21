@@ -26,7 +26,7 @@ On the Admin API, you can skip card tokenization during early integration work b
 
 ## Testing Checkout and Campaign Funnels
 
-To QA a campaign funnel (landing → checkout → upsell → receipt) end to end, add your development domain (e.g. `localhost`) as a *development* domain in the Campaigns App so requests are authorized, then pay with a test card at checkout. The [Campaigns getting-started guide](/docs/campaigns) walks through this, including placing a complete test order.
+NEXT allows `localhost` and `127.0.0.1` on any port and excludes those visits from campaign analytics. For a hosted preview, register its exact hostname as **Development** under **Domains** in Campaigns. Vendor pixels can still fire. Follow the [campaign checkout test](/docs/campaigns#4-place-a-test-order) and compare the [stored order](/docs/campaigns/api/orders/orderRetrieve) with the final receipt.
 
 Upsell and post-purchase flows work the same way: the test card carries through the whole funnel, so every accept/decline path can be exercised without a real charge.
 

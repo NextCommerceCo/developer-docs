@@ -6,6 +6,7 @@
     "pages": [
         "---Guides---",
         "index",
+        "../agent-setup/index",
         "templates",
         "page-kit",
         "hosting",

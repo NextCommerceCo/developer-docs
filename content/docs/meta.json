@@ -7,7 +7,6 @@
     "apps",
     "webhooks",
     "skills",
-    "agent-setup",
     "testing"
   ]
 }

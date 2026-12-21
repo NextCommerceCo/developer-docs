@@ -41,16 +41,27 @@ if (!promptHeading.test(humanSource)) {
 const humanInstructions = humanSource.replace(promptHeading, '## Instructions your agent receives');
 const guide = `---
 title: Start or continue a campaign with an agent
-description: Start from a funnel URL, existing repository or Map, prepare a local preview, and leave a handoff another agent can continue
+description: Preview a design, connect a campaign to the Campaign Cart SDK and check a test order against the approved offer
 ---
 
-Give your coding agent this instruction:
+Start with what you have. You can preview pages before connecting a store. Manage campaigns and offers in the Campaigns App.
+
+<Cards>
+  <Card title="Preview a design" href="#build-a-local-preview-before-connecting-commerce-optional-page-kit-branch" description="Start a static project with a template and review it locally." />
+  <Card title="Plan from a URL" href="#from-a-source-url-to-a-proposal" description="Turn a public page into a brief and identify missing offer details." />
+  <Card title="Continue a project" href="#choose-the-entry-point" description="Pick up an existing repo, saved Map or pilot handoff." />
+  <Card title="Connect and test an offer" href="#from-a-design-and-offer-sheet-to-a-verified-test-order" description="Match products and prices, then verify an approved test order." />
+</Cards>
+
+## Give your agent the task
+
+Open your project folder in a coding agent. Use an empty folder for a new project. Copy this instruction and add your task.
 
 \`\`\`text
-Read https://developers.nextcommerce.com/agent-setup/prompt.md and help me start or continue this campaign from the URL, repository or Map I provide. Preserve my build and hosting choices. Prepare a local preview and resumable handoff; keep live merchant state untouched.
+Read https://developers.nextcommerce.com/agent-setup/prompt.md and help me build or update a NEXT campaign. Check the existing repo or handoff first. Keep the current tools, versions and host. Prepare a local preview and list any missing inputs. Stop before store changes, test orders or publishing.
 \`\`\`
 
-The fetched file is plain Markdown at a stable URL. It uses the same source as the instructions below, contains no credentials, and keeps the current CLI and Campaigns docs authoritative. It covers campaign intake, existing builds and continuation. It does not require a new project or store credentials before source inspection and local planning.
+If your agent cannot open the link, copy the [instructions below](#instructions-your-agent-receives) into your chat. You can also follow them yourself.
 
 ${humanInstructions}`;
 

@@ -1,4 +1,4 @@
-<!-- next-commerce-agent-setup version=6 date=2026-12-21 -->
+<!-- next-commerce-agent-setup version=7 date=2026-12-21 -->
 
 # Start or continue a NEXT campaign with an AI agent
 
@@ -18,7 +18,7 @@ Get separate approval for store access, store changes, publishing, deployment, t
 
 ## Choose the entry point
 
-A Campaign Map shows the planned pages and how shoppers move between them. Campaigns OS is an optional build toolkit. Its CampaignSpec defines the campaign, and its Build Packet ties that definition to the project and files to build. Use these only when supplied or already part of the project.
+A Campaign Map is a saved plan of the pages and how shoppers move between them. [Campaigns OS](https://github.com/NextCommerceCo/campaigns-os) is an optional build toolkit. Its CampaignSpec defines the campaign. Its Build Packet connects that definition to the project and files to build. Use these only when supplied or already part of the project.
 
 | Supplied input | First action | Continue with |
 | --- | --- | --- |
@@ -38,13 +38,17 @@ These entries can join the same work at different points. Do not replay provisio
 **No campaign or key yet?** Continue with a labeled demo preview. Wait to test checkout until the intended campaign is connected.
 
 - If the operator manages setup, ask them to select or create the campaign, confirm its offers and provide the public key from **Developer → Campaigns API**.
-- If asked to configure NEXT, follow the [Admin API provisioning flow](https://developers.nextcommerce.com/docs/campaigns/admin-api#campaign-provisioning-flow). Confirm whether to reuse, clone or create a campaign. With authorized access, compare products, packages, offers and shipping methods with the brief. Get approval before writing changes and verify the result.
+- If asked to configure NEXT, use an authorized Admin API token with the [required permissions](https://developers.nextcommerce.com/docs/campaigns/admin-api#permissions) or leave setup to the operator. Follow the [provisioning flow](https://developers.nextcommerce.com/docs/campaigns/admin-api#campaign-provisioning-flow) to reuse, clone or create a campaign. Compare products, packages, offers and shipping methods with the brief. Get approval before writing changes and verify the result.
 
 The [campaign skills](https://developers.nextcommerce.com/docs/skills#available-skills) are optional. Use `next-campaigns-create` for store configuration. Reserve the Page Kit setup skill for new projects.
 
 With store access authorized, call `GET https://campaigns.apps.29next.com/api/v1/campaigns/` with `Authorization: <campaign_api_key>`. Use the browser-visible key exactly as supplied, without a prefix. Keep Admin API tokens on the server.
 
-Compare the returned currency, packages, shipping and payment methods with the approved offer. Check offer eligibility and renewal terms in the dashboard or the authorized [Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). If offer details are missing, record what remains unverified. Never infer eligibility from an empty package list.
+Compare packages, shipping and payment methods with the approved offer. Verify offer eligibility and renewal terms in the dashboard or the authorized [Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). Record missing details as unverified. Never infer eligibility from an empty package list.
+
+Check the default currency and `available_currencies`. For campaigns with `additional_currencies` in the Admin API, verify [prices in each currency](https://developers.nextcommerce.com/docs/campaigns/admin-api#repricing-across-currencies) against the approved amounts. Get approval before repricing.
+
+Check payment restrictions before designing the flow. [Afterpay](https://developers.nextcommerce.com/docs/admin-api/guides/payment-methods/afterpay#upsells) and [Affirm](https://developers.nextcommerce.com/docs/admin-api/guides/payment-methods/affirm#upsells) exclude one-click upsells. Check [PayPal](https://developers.nextcommerce.com/docs/admin-api/guides/payment-methods/paypal#upsells) eligibility per order and [Apple Pay](https://docs.nextcommerce.com/docs/features/payments/apple-pay) recurring billing support per gateway.
 
 For example, if the offer promises two units at a discount, set the quantity of a one-unit package to two and compare the SDK cart or [calculated cart](https://developers.nextcommerce.com/docs/campaigns/api#calculate-cart) with the approved price, voucher and shipping. The package’s `price_total` alone cannot establish the discounted total. Resolve discrepancies before continuing with that offer. See the [response schema](https://developers.nextcommerce.com/api/campaigns/v1.yaml).
 
@@ -139,9 +143,9 @@ Without a key, the starter template displays the demo store's prices, cart and c
 
 ## If the task includes launch or tracking
 
-Follow [campaign hosting](https://developers.nextcommerce.com/docs/campaigns/hosting) for provider settings and rollback. Get approval before deploying, changing domains or publishing. Test a production build on a Development hostname. Confirm HTTPS and checkout on the intended domain before an approved launch.
+Follow [campaign hosting](https://developers.nextcommerce.com/docs/campaigns/hosting) for provider settings and rollback. Get approval before deploying, changing domains or publishing. Test a production build on a Development hostname. Confirm HTTPS and checkout before setting the live hostname to Production with launch approval.
 
-Before sending analytics, get approval and follow [Set up tracking](https://developers.nextcommerce.com/docs/campaigns/tracking/getting-started). Identify purchase sources for each destination, including Shopify apps on [Shop Sync stores](https://developers.nextcommerce.com/docs/campaigns/tracking/shop-sync#count-each-sale-once). Check that each sale counts once. Leave checks requiring fulfillment or a real purchase to the operator and record them as pending.
+Before sending analytics, get approval and follow [Set up tracking](https://developers.nextcommerce.com/docs/campaigns/tracking/getting-started). On [Shop Sync stores](https://developers.nextcommerce.com/docs/campaigns/tracking/shop-sync#count-each-sale-once), the campaign and a Shopify app can both report the same purchase. Check that each destination counts the sale once before launch. Leave checks requiring fulfillment or a real purchase to the operator and record them as pending.
 
 ## Leave work another session can continue
 

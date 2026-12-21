@@ -151,6 +151,7 @@ if (setupPrompt !== null) {
     '/docs/campaigns/tracking/getting-started',
     '/docs/campaigns/tracking/shop-sync#count-each-sale-once',
     'supports_post_purchase_upsells',
+    '/docs/campaigns/admin-api#repricing-across-currencies',
     '/recipes/language-and-currency/',
     '/docs/admin-api/reference/subscriptions/subscriptionsList',
     '/docs/testing#testing-subscriptions-and-renewals',

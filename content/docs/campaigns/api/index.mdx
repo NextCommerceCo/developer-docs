@@ -219,7 +219,7 @@ Pass `payment_failed_url` to keep decline handling consistent when the `Referer`
 </Callout>
 ### Adding Upsells
 
-[Retrieve the order](/docs/campaigns/api/orders/orderRetrieve) before offering a post-purchase upsell. Check `supports_post_purchase_upsells` for that order. [Afterpay](/docs/admin-api/guides/payment-methods/afterpay#upsells) does not support one-click upsells. For [PayPal](/docs/admin-api/guides/payment-methods/paypal#upsells), eligibility depends on the order.
+[Retrieve the order](/docs/campaigns/api/orders/orderRetrieve) before offering a post-purchase upsell. Check `supports_post_purchase_upsells` for that order. [Afterpay](/docs/admin-api/guides/payment-methods/afterpay#upsells) and [Affirm](/docs/admin-api/guides/payment-methods/affirm#upsells) do not support one-click upsells. For [PayPal](/docs/admin-api/guides/payment-methods/paypal#upsells), eligibility depends on the order.
 
 ```javascript title="Retrieve Order Details"
 const refId = '<YOUR ORDER REF ID>'

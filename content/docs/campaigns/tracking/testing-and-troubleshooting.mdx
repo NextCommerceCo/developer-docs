@@ -15,13 +15,13 @@ This page is for campaigns on Campaign Cart SDK 0.5.2 or later. The starter temp
 
 ## Before you test
 
-- **Test on a deployed production build.** Build with `npm run build`. The development server (`npm run dev`) leaves tracking out.
+- **Test a production build on a preview hostname.** Deploy the output of `npm run build` to a [Development hostname](/docs/campaigns/hosting#verify-the-preview). The starter templates leave tracking out of `npm run dev`.
 - **Use a new private window for each test.** It starts a clean visit, with no ad details left over from an earlier test.
-- **Pay with a [test card](/docs/testing).** No money moves.
+- **Use a [test card](/docs/testing)** on the connected campaign with approval to place a test order. No money moves.
 - **Do not use `?ignore=true`.** It turns tracking off for that browser tab. On SDK 0.5.2 and later, set `ignore=false` in the URL to resume tracking. On 0.4.x, start a fresh private session.
 
-<Callout type="warn" title="Test orders reach your ad platforms">
-A test order reports a real-looking purchase to every platform you have turned on. A domain set to **Development** does not stop this; it only keeps the visit out of NEXT's own campaign analytics. Expect your test orders in your ad platform reports.
+<Callout type="warn" title="Test orders can reach ad platforms">
+**Development** excludes visits from NEXT campaign analytics. Third-party pixels can still send events that count as conversions. Confirm which platforms can receive test data before opening the preview.
 </Callout>
 
 Store apps handle test orders in their own way:
@@ -31,7 +31,7 @@ Store apps handle test orders in their own way:
 | Meta Pixel | Skipped unless **Enable Sending Test Data** is on |
 | Everflow | Skipped unless **Enable S2S Postback for test orders** is on |
 | Klaviyo | Skipped unless **Enable Sending Test Data to Klaviyo** is on |
-| Shop Sync | Sent to Shopify only when you request fulfillment on the order |
+| Shop Sync | Reaches Shopify only on a fulfillment request. Leave [verification after fulfillment](/docs/campaigns/tracking/shop-sync#verify-a-synced-order) to the store operator |
 
 ## Run a test order
 
@@ -41,11 +41,11 @@ Store apps handle test orders in their own way:
 https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=tracking-test&gclid=TEST&fbclid=TEST
 ```
 
-2. Go to checkout. Your platforms should show a page view and a checkout-started event.
+2. Go to checkout. Check for page views and checkout events in the destinations configured to receive them.
 3. Enter your details and pay with a test card.
-4. Check each configured purchase destination for one purchase with the order number. See [when to expect a purchase](#when-to-expect-a-purchase).
+4. Check for one purchase in each destination that accepts test orders. See [when to expect a purchase](#when-to-expect-a-purchase). [Triple Whale](/docs/campaigns/tracking/triple-whale#verify-it-works) excludes Shopify test orders from attribution reports.
 5. Reload the page. No second purchase should appear.
-6. Accept an upsell if you have one. The upsell is reported on the page after it.
+6. If the [order supports upsells](/docs/campaigns/api#adding-upsells) and the test includes one, accept it and check the event on the next page.
 7. Open the order in your store dashboard. Its attribution should show the test details from your link.
 
 Each platform guide has a **Verify it works** section that says where to look in that platform.
@@ -81,7 +81,7 @@ The two numbers should be close. If a platform shows noticeably more or fewer pu
 | Checkout events arrive but no page views or purchases, on SDK 0.4.x | `analytics.mode` in `assets/config.js` is not `'auto'` | Set it to `'auto'`. SDK 0.5.2 and later ignore this setting |
 | One event never reaches one platform | The event is on that platform's block list: `blockedEvents` in `assets/config.js` for GTM, Meta and RudderStack, or a setting such as `ga4_blocked_events` in `_data/campaigns.json` for the others | Remove it from the list. The platform's guide shows where its list is, for example [Google Tag Manager](/docs/campaigns/tracking/google-tag-manager#keep-an-event-out-of-gtm), [Meta](/docs/campaigns/tracking/meta#count-each-purchase-once) or [Google Analytics 4](/docs/campaigns/tracking/google-analytics-4#what-gets-tracked) |
 | A store app does nothing on the campaign | Most tracking apps only add their scripts to your Storefront. A few, such as the Meta Pixel app's purchase, also cover campaign orders | Set the platform up with its guide in this section. See the [overview](/docs/campaigns/tracking#how-tracking-works) for the apps that cover campaign orders |
-| The checkout itself fails to load the cart | The campaign's domain is not in **Allowed Domains** | Add it in the Campaigns app under **Settings**, then **Allowed Domains** |
+| The checkout fails to load the cart | The hostname is missing from [Domains](/docs/campaigns#domains) | In Campaigns, open **Domains → Add Domain**. Register the exact preview hostname as **Development** |
 
 ### Purchases are missing
 
@@ -89,8 +89,8 @@ The two numbers should be close. If a platform shows noticeably more or fewer pu
 | --- | --- | --- |
 | No purchase after a test order, on SDK 0.4.x | The shopper never reached the page after payment | Continue to the upsell or receipt page |
 | No purchase after a test order, on SDK 0.5.2 and later | The shopper paid away from the page, for example with PayPal, and has not come back to the campaign, or left the checkout before the purchase was sent | Open the upsell or receipt URL with the paid order reference. See [purchase timing](#when-to-expect-a-purchase) |
-| No purchase when you reopen an order's page | Each order is reported once | Expected. Place a new test order |
-| NEXT campaign analytics shows no sessions | The domain is set to **Development** | Set it to **Production** |
+| No purchase when you reopen an order's page | Each order is reported once | Expected. Confirm approval before placing another test order |
+| NEXT campaign analytics shows no sessions | The domain is set to **Development** | Expected for previews. Set the live hostname to **Production** at [launch](/docs/campaigns/hosting#launch-and-recover) |
 
 ### Things are counted twice
 

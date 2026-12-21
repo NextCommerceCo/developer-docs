@@ -20,8 +20,8 @@ To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com
 ### 1. Prerequisites
 
 - **Node.js 18+** for Page Kit alone. If the project also uses Campaigns OS, follow the runtime requirements in its pinned version of `node_modules/@nextcommerce/campaigns-os/docs/runtime-readiness.md`.
-- To connect commerce: a **Next Commerce store** with a campaign created in the Campaigns App
-- To connect commerce: your **Campaign API key**: select **Developer** in the campaign header to open the Developer workspace, then copy the key from the **Campaigns API** section
+- To connect checkout, select or create a campaign in your **Next Commerce store**. You can also [configure a campaign through the Admin API](/docs/campaigns/admin-api#campaign-provisioning-flow).
+- Get the **Campaign API key** from **Developer → Campaigns API** in the campaign header. Keep Admin API tokens on the server.
 
 ### 2. Initialize a new project
 
@@ -71,7 +71,7 @@ A NEXT test card skips payment and automatic shipping. Test orders stay out of s
 
 | Card number | Expiry | CVV | What it does |
 | --- | --- | --- | --- |
-| `6011 1111 1111 1117` | Any future date | Any | Test payment success flow without transaction |
+| `6011 1111 1111 1117` | Any future date | Any | Test a successful checkout without charging a card |
 
 [Retrieve the order](/docs/campaigns/api/orders/orderRetrieve) using the receipt’s `ref_id` and the same campaign key. Confirm `is_test` and compare the items, quantities, discounts, shipping and final total with the approved offer and receipt. [Testing](/docs/testing) covers 3DS, declines, subscriptions and cleanup.
 

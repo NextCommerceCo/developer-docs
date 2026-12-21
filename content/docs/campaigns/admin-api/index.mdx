@@ -30,11 +30,14 @@ Campaign endpoints need API version `2024-04-01` or later.
 
 ## Campaign Provisioning Flow
 
+Check for an existing campaign before creating one. To reuse a configuration, [clone the campaign](#clone-a-campaign) and review the copied settings. The optional [campaign creation skill](/docs/skills#available-skills) can prepare a plan for review.
+
 1. Get the gateway group `id` and its payment methods from [gatewayGroupsList](/docs/admin-api/reference/payments/gatewayGroupsList).
 2. Create the campaign with [campaignsCreate](/docs/admin-api/reference/campaigns/campaignsCreate).
 3. Add a package for each sellable item with [campaignsPackagesCreate](/docs/admin-api/reference/campaigns/campaignsPackagesCreate).
-4. Add offers with [campaignsOffersCreate](/docs/admin-api/reference/campaigns/campaignsOffersCreate).
-5. Configure your funnel pages with the `api_key` from the create response.
+4. For physical products, [configure shipping methods](#add-shipping-methods-to-a-campaign) using the store's shipping codes.
+5. Add offers with [campaignsOffersCreate](/docs/admin-api/reference/campaigns/campaignsOffersCreate).
+6. Verify the settings, then configure your funnel pages with the `api_key` from the create response.
 
 ### Create a Campaign
 

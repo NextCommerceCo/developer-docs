@@ -54,8 +54,9 @@ bundles:
   - id: campaigns
     title: Campaigns
     intro: >-
-      Campaign funnels: the Campaigns API, Campaign Page Kit, starter templates, and the
-      Admin API surface for campaigns and offers. Campaign orders are store orders.
+      Build and test campaign funnels with Page Kit and the Campaign Cart API.
+      Configure campaigns and offers through the Admin API, deploy a preview,
+      verify tracking and launch on your own domain. Campaign orders are store orders.
     capabilities: [campaigns]
   - id: storefront
     title: Storefront
@@ -286,6 +287,10 @@ capabilities:
       - /docs/campaigns/templates
       - /docs/campaigns/api
       - /docs/campaigns/admin-api
+      - /docs/campaigns/hosting
+      - /docs/campaigns/hosting/cloudflare-workers
+      - /docs/campaigns/hosting/netlify
+      - /docs/campaigns/hosting/vercel
       - /docs/campaigns/tracking
       - /docs/campaigns/tracking/getting-started
       - /docs/campaigns/tracking/google-tag-manager

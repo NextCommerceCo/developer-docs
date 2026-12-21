@@ -3,7 +3,7 @@
  * Run after `npm run build`; exits 1 on the first failing group.
  */
 
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { load as loadYaml } from 'js-yaml';
@@ -144,6 +144,16 @@ if (setupPrompt !== null) {
     'GET https://campaigns.apps.29next.com/api/v1/orders/<ref_id>/',
     'data-next-defer',
     'data-next-upsell-context',
+    '/llms/campaigns.txt',
+    '/docs/campaigns/admin-api#campaign-provisioning-flow',
+    '/docs/skills#available-skills',
+    '/docs/campaigns/hosting',
+    '/docs/campaigns/tracking/getting-started',
+    '/docs/campaigns/tracking/shop-sync#count-each-sale-once',
+    'supports_post_purchase_upsells',
+    '/recipes/language-and-currency/',
+    '/docs/admin-api/reference/subscriptions/subscriptionsList',
+    '/docs/testing#testing-subscriptions-and-renewals',
     'does not automatically send [test orders]',
     'order, customer and transaction reports by default',
     'Approval to place a test order does not authorize deletion',
@@ -239,6 +249,18 @@ if (capabilityMap) {
     if (text === null) continue;
     if (b.capabilities.includes('campaigns')) {
       check(text.includes('## Leave work another session can continue'), `llms/${b.id}.txt omits the campaign continuation procedure`);
+      // A link in Getting Started is not a substitute for a guide's full page.
+      const campaigns = capabilityMap.capabilities.find(c => c.id === 'campaigns');
+      const pages = new Set([...text.matchAll(/^# .+ \((https:\/\/[^)\s]+)\)$/gm)].map(match => match[1]));
+      for (const section of ['hosting', 'tracking']) {
+        for (const file of readdirSync(join(ROOT, 'content', 'docs', 'campaigns', section))) {
+          if (!/\.mdx?$/.test(file)) continue;
+          const slug = file.replace(/\.mdx?$/, '');
+          const url = `https://developers.nextcommerce.com/docs/campaigns/${section}${slug === 'index' ? '' : '/' + slug}`;
+          check(campaigns?.developer_docs.includes(url), `Campaigns capability omits ${url}`);
+          check(pages.has(url), `llms/${b.id}.txt omits the page for ${url}`);
+        }
+      }
     }
     const bytes = Buffer.byteLength(text, 'utf8');
     check(bytes <= BUNDLE_BUDGET_BYTES, `llms/${b.id}.txt is ${bytes} bytes, over the ${BUNDLE_BUDGET_BYTES} byte budget`);

@@ -16,14 +16,19 @@ If the repository is missing from the import list, open **Settings → Applicati
 
 ## Verify the preview
 
-1. Open the host’s preview for the reviewed commit. In Campaigns App → Settings → Allowed Domains, register the **exact hostname** as **Development**. For a changing preview URL, register the new hostname or use a stable branch hostname.
+Deploy the production build to a preview hostname. A **Development** hostname keeps visits out of NEXT campaign analytics. Third-party pixels can still send events, so confirm which destinations can receive test data before opening the preview.
+
+1. Copy the preview hostname for the reviewed commit. In Campaigns, open **Domains → Add Domain**, enter the exact hostname and set **Environment** to **Development**. If the hostname changes with each deployment, register the new hostname or use a stable branch hostname.
 2. Open the campaign path, such as `/spring-offer/landing/`. The host’s visit link may open `/` and return a 404 because Page Kit puts the pages under the campaign folder. Verify styles, images, package prices and navigation through checkout. Paste a representative old ad URL with test click parameters and confirm the intended landing page receives them. If the original hostname serves the storefront, configure the redirect there.
-3. Run approved checkout-path tests against the preview. Confirm test orders in the dashboard and coordinate fulfillment cleanup. Development domains exclude NEXT analytics visits, but vendor pixels can still fire. See [tracking QA](/docs/campaigns/tracking/testing-and-troubleshooting) and [test orders](/docs/testing).
+3. Run approved [checkout tests](/docs/testing) and confirm test orders in the dashboard. Leave fulfillment to the store operator.
+4. If the campaign uses tracking, [verify the events](/docs/campaigns/tracking/testing-and-troubleshooting) in the approved destinations.
 
 Record the tested commit and preview URL for release approval.
 
 ## Launch and recover
 
-For Git-connected hosts with automatic publishing enabled, merging to the production branch publishes the build. Have the domain owner confirm the campaign hostname before changing DNS. Check HTTPS and the same landing and checkout paths on that hostname. Get payment-method confirmation for this store. With launch approval, mark the live hostname **Production** in Allowed Domains and send traffic to the verified address. See [campaign domains](/docs/campaigns#domains).
+For Git-connected hosts with automatic publishing enabled, merging to the production branch publishes the build. Confirm the live hostname with the domain owner before changing DNS. Register a new hostname under [Domains](/docs/campaigns#domains) as **Development** while you check HTTPS, the landing page and checkout. Confirm payment methods with the store operator.
 
-If checkout breaks, pause traffic, restore a known-good deployment and verify the public URL. A host rollback restores page files. Review any changed prices or offers separately in Campaigns App.
+With launch approval, set the live hostname to **Production** in Campaigns and direct traffic to the verified address. Leave preview hostnames set to **Development**.
+
+If checkout breaks, pause traffic, restore a known-good deployment and verify the public URL. A host rollback restores page files. Review any changed prices or offers separately in Campaigns.

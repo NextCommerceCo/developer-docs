@@ -40,7 +40,7 @@ For a tool not listed here, ask one question: does it listen for Shopify orders,
 
 ## Count each sale once
 
-For each platform, choose one thing to report the purchase.
+For each destination, check which campaign scripts, NEXT apps and Shopify apps report purchases. Choose one source per destination. The [Meta pixel and NEXT app](/docs/campaigns/tracking/meta#count-each-purchase-once) can work together when they use the same event ID.
 
 | Platform | Report the purchase from | Turn off |
 | --- | --- | --- |
@@ -63,7 +63,13 @@ To stop the campaign reporting purchases to a platform, add its line to your cam
 | Google Analytics 4 | `"ga4_blocked_events": "dl_purchase, dl_upsell_purchase"` |
 | TikTok | `"tiktok_blocked_events": "dl_purchase, dl_upsell_purchase"` |
 
-Before you launch, place one order, send it for fulfillment, and check each platform shows it once. Repeat this check whenever you install a new Shopify app that tracks orders, because it may start reporting campaign sales too.
+## Verify a synced order
+
+A checkout test alone cannot confirm delivery to Shopify. **Do not request fulfillment during a checkout test.** A manual request can send even a [test order](https://docs.nextcommerce.com/docs/manage/orders/test-orders#test-order-concepts) to a fulfillment location.
+
+Ask the store operator to check an order already sent for fulfillment. Match the order tagged `NEXT` in Shopify to the sale and confirm that each destination counts it once. [Triple Whale](/docs/campaigns/tracking/triple-whale#verify-it-works) requires a real order to verify attribution.
+
+If no suitable order is available, record which destinations still need verification. Repeat this check when you add a Shopify app that tracks orders.
 
 ## Put a click ID on the Shopify order
 

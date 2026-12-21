@@ -74,14 +74,17 @@ The sale appears in Triple Whale after the order syncs to Shopify, not at the mo
 ## Verify it works
 
 <Callout type="warn" title="Test orders do not show in Triple Whale reports">
-Triple Whale leaves Shopify test orders out of its Summary and Attribution reports. A test order can reach Shopify and still never appear in Triple Whale, even when everything is set up correctly. To check attribution, place a small real order.
+Triple Whale excludes Shopify test orders from its Summary and Attribution reports. You can check the pixel on a preview. The store operator can verify attribution with a real order that synced to Shopify.
 </Callout>
 
 1. Open your campaign in a new private window, with test details on the link, for example `?utm_source=tw-test&utm_campaign=tw-test`.
 2. In the browser console, run `TriplePixel('State')`. It should return `"Ready"`.
-3. Type an email into the checkout and place a small real order with a card. This is a real charge, not a test card payment, so use a low-priced product and refund the order afterwards. Do not use an express button such as Apple Pay, Google Pay or PayPal for this check, because the order then uses your wallet's email and you cannot compare it against one you typed.
-4. Check the order reached Shopify with the `NEXT` tag, and that the email on the Shopify order is exactly the one you typed.
-5. In Triple Whale, open the order's customer journey and check that it shows your campaign visit and your test source.
+
+Use an existing sale with a known traffic source when possible. If a separate purchase is needed, have the store operator approve the charge, fulfillment and refund plan first.
+
+1. For a new purchase, have the operator use the link above, select a low-priced product, enter an email and pay by card. Express payments can use the wallet's email instead.
+2. After [Shop Sync copies the order](/docs/campaigns/tracking/shop-sync#verify-a-synced-order), check for the `NEXT` tag and the same email in Shopify.
+3. In Triple Whale, open the order's customer journey and check the campaign visit and traffic source. For a separate purchase, have the operator follow the agreed refund plan.
 
 | What you see in Triple Whale | What it means |
 | --- | --- |

@@ -9,13 +9,13 @@ audience: [developer]
 1. In the Netlify team that will own the campaign, open **Projects → Add new project**. On **Let’s create your new project**, choose **GitHub** under **Import a Git repository**, authorize Netlify to access the campaign repository, then select it.
 2. Choose the branch to publish. Leave **Base directory** blank if the Page Kit build runs at the repository root. For a standalone project in a subfolder, enter that folder’s path.
 3. Set **Build command** to `npm run build`, or to `npm run build && cp _redirects _site/_redirects` if the campaign uses [redirect rules](#connect-the-live-hostname), and **Publish directory** to `_site`. Netlify resolves the publish directory relative to the base directory. If the repository contains a `netlify.toml`, check its build settings first. They override matching dashboard values.
-4. Select **Publish**. When the deployment succeeds, open the campaign’s landing path on the assigned hostname and check that its images and checkout link load.
+4. Select **Publish**. When the deployment succeeds, follow the [preview checks](/docs/campaigns/hosting#verify-the-preview) for the assigned hostname.
 
 See [Netlify’s Git import walkthrough](https://docs.netlify.com/start/quickstarts/deploy-from-repository/) and [build settings](https://docs.netlify.com/build/configure-builds/overview/).
 
 ## Review a branch preview
 
-Open a pull request targeting the production branch. Follow the Netlify Deploy Preview link for that PR. Copy the hostname and complete the [preview checks](/docs/campaigns/hosting#verify-the-preview).
+Open a pull request targeting the production branch. Copy the hostname from the Netlify Deploy Preview link for that PR and complete the [preview checks](/docs/campaigns/hosting#verify-the-preview).
 
 ## Connect the live hostname
 

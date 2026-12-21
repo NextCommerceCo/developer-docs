@@ -9,8 +9,8 @@ Campaigns are custom checkout funnels (landing, checkout, upsell, and receipt pa
 
 Campaign orders are regular store orders. They appear in the store's Orders list, the Admin API, and webhooks.
 
-<Callout type="info" title="Build or update a campaign with an agent">
-Start with the [campaign agent guide](/docs/agent-setup). Bring a design, offer sheet, URL, repo or saved Map. You can preview pages without store access and keep your existing build tools and host.
+<Callout type="info" title="Working with a coding agent?">
+See [Create with Agents](/docs/agent-setup) for what to provide when building campaign pages, updating an existing funnel or testing checkout.
 </Callout>
 
 To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com/NextCommerceCo/campaign-page-kit)**: a CLI that creates an SDK-ready starter, runs a hot-reload dev server, and builds a static site for any static host.
@@ -20,8 +20,8 @@ To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com
 ### 1. Prerequisites
 
 - **Node.js 18+** for Page Kit alone. If the project also uses Campaigns OS, follow the runtime requirements in its pinned version of `node_modules/@nextcommerce/campaigns-os/docs/runtime-readiness.md`.
-- To connect commerce: a **Next Commerce store** with a campaign created in the Campaigns App
-- To connect commerce: your **Campaign API key**: select **Developer** in the campaign header to open the Developer workspace, then copy the key from the **Campaigns API** section
+- To connect checkout, select or create a campaign in your **Next Commerce store**. You can also [configure a campaign through the Admin API](/docs/campaigns/admin-api#campaign-provisioning-flow).
+- Get the **Campaign API key** from **Developer → Campaigns API** in the campaign header. Keep Admin API tokens on the server.
 
 ### 2. Initialize a new project
 
@@ -65,11 +65,13 @@ Checkout still depends on the right campaign binding, packages, offers, and allo
 
 ### 4. Place a test order
 
-Confirm that you have permission to place test orders and that the intended campaign is connected. Never submit against the starter demo. A test card skips the real payment but creates an order that can trigger downstream integrations.
+Confirm that you have permission to place test orders and that the intended campaign is connected. Never submit against the starter demo.
+
+A NEXT test card skips payment and automatic shipping. Test orders stay out of standard store reports by default. Connected apps can still receive events. You can [delete test orders later](/docs/testing#cleaning-up).
 
 | Card number | Expiry | CVV | What it does |
 | --- | --- | --- | --- |
-| `6011 1111 1111 1117` | Any future date | Any | Test payment success flow without transaction |
+| `6011 1111 1111 1117` | Any future date | Any | Test a successful checkout without charging a card |
 
 [Retrieve the order](/docs/campaigns/api/orders/orderRetrieve) using the receipt’s `ref_id` and the same campaign key. Confirm `is_test` and compare the items, quantities, discounts, shipping and final total with the approved offer and receipt. [Testing](/docs/testing) covers 3DS, declines, subscriptions and cleanup.
 

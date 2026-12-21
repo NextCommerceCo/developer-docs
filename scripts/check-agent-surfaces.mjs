@@ -3,7 +3,7 @@
  * Run after `npm run build`; exits 1 on the first failing group.
  */
 
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { load as loadYaml } from 'js-yaml';
@@ -123,7 +123,7 @@ if (capabilityMap) {
   }
 }
 
-// Agent setup: raw Markdown and human guide are generated from one source.
+// The human guide links to the full procedure served to coding agents.
 const setupSource = read(join(ROOT, 'content', 'agent-setup.md'));
 check(setupSource !== null, 'content/agent-setup.md does not exist');
 const setupPrompt = read(join(OUT, 'agent-setup', 'prompt.md'));
@@ -144,6 +144,20 @@ if (setupPrompt !== null) {
     'GET https://campaigns.apps.29next.com/api/v1/orders/<ref_id>/',
     'data-next-defer',
     'data-next-upsell-context',
+    '/llms/campaigns.txt',
+    '/docs/campaigns/admin-api#campaign-provisioning-flow',
+    '/docs/skills#available-skills',
+    '/docs/campaigns/hosting',
+    '/docs/campaigns/tracking/getting-started',
+    '/docs/campaigns/tracking/shop-sync#count-each-sale-once',
+    'supports_post_purchase_upsells',
+    '/docs/campaigns/admin-api#repricing-across-currencies',
+    '/recipes/language-and-currency/',
+    '/docs/admin-api/reference/subscriptions/subscriptionsList',
+    '/docs/testing#testing-subscriptions-and-renewals',
+    'does not automatically send [test orders]',
+    'order, customer and transaction reports by default',
+    'Approval to place a test order does not authorize deletion',
     'is_test',
     'total_incl_tax',
     'demo campaign',
@@ -170,14 +184,26 @@ if (setupPrompt !== null) {
 const setupGuide = read(join(OUT, 'docs', 'agent-setup.html')) ?? read(join(OUT, 'docs', 'agent-setup', 'index.html'));
 check(setupGuide !== null, 'out/docs/agent-setup.html does not exist');
 if (setupGuide !== null) {
-  check(setupGuide.includes('Read https://developers.nextcommerce.com/agent-setup/prompt.md'), 'agent setup guide is missing the one-line instruction');
+  const promptURL = 'https://developers.nextcommerce.com/agent-setup/prompt.md';
+  check(setupGuide.includes(`Read ${promptURL}`), 'agent setup guide is missing the starter prompt');
+  check(setupGuide.includes(`href="${promptURL}"`), 'agent setup guide needs a direct link to the full instructions');
   const sidebar = setupGuide.match(/<aside\b[^>]*id="nd-sidebar"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';
-  check(sidebar.includes('href="/docs/agent-setup"') && sidebar.includes('href="/docs/campaigns/templates"'),
-    'agent guide should stay in the Campaigns sidebar');
-  const intro = setupGuide.split('id="give-your-agent-the-task"')[0];
-  const destinations = [...intro.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
-  check(new Set(destinations).size >= 4, 'campaign guide should offer the four starting tasks');
-  for (const id of destinations) check(setupGuide.includes(`id="${id}"`), `missing campaign task destination #${id}`);
+  check(sidebar.includes('href="/docs/agent-setup"') && sidebar.includes('Create with Agents') && sidebar.includes('href="/docs/campaigns/templates"'),
+    'Create with Agents should stay in the Campaigns sidebar');
+  check(setupGuide.includes('href="/docs/campaigns#1-prerequisites"') && setupGuide.includes('href="/docs/campaigns/api/orders/orderRetrieve"'),
+    'the guide should link to campaign setup and order verification');
+  check(setupGuide.includes('href="/docs/testing#test-cards"') && setupGuide.includes('href="/docs/testing#cleaning-up"'),
+    'the guide should link to NEXT test cards and explain cleanup');
+  check(!setupGuide.includes('## Leave work another session can continue') && !setupGuide.includes('campaigns-os next --packet'),
+    'the human guide should not embed the full technical prompt');
+}
+if (setupPrompt !== null) {
+  for (const path of ['llms-full.txt', 'llms/campaigns.txt']) {
+    const text = read(join(OUT, path)) ?? '';
+    check(text.includes(setupPrompt.trim()), `${path} is missing the full campaign instructions`);
+    check(text.includes('Read https://developers.nextcommerce.com/agent-setup/prompt.md') && !text.includes('[&_pre]:whitespace-pre-wrap'),
+      `${path} should include the starter example without its layout styles`);
+  }
 }
 
 const evaluationPrompt = read(join(OUT, 'evaluate', 'prompt.md'));
@@ -224,6 +250,18 @@ if (capabilityMap) {
     if (text === null) continue;
     if (b.capabilities.includes('campaigns')) {
       check(text.includes('## Leave work another session can continue'), `llms/${b.id}.txt omits the campaign continuation procedure`);
+      // A link in Getting Started is not a substitute for a guide's full page.
+      const campaigns = capabilityMap.capabilities.find(c => c.id === 'campaigns');
+      const pages = new Set([...text.matchAll(/^# .+ \((https:\/\/[^)\s]+)\)$/gm)].map(match => match[1]));
+      for (const section of ['hosting', 'tracking']) {
+        for (const file of readdirSync(join(ROOT, 'content', 'docs', 'campaigns', section))) {
+          if (!/\.mdx?$/.test(file)) continue;
+          const slug = file.replace(/\.mdx?$/, '');
+          const url = `https://developers.nextcommerce.com/docs/campaigns/${section}${slug === 'index' ? '' : '/' + slug}`;
+          check(campaigns?.developer_docs.includes(url), `Campaigns capability omits ${url}`);
+          check(pages.has(url), `llms/${b.id}.txt omits the page for ${url}`);
+        }
+      }
     }
     const bytes = Buffer.byteLength(text, 'utf8');
     check(bytes <= BUNDLE_BUDGET_BYTES, `llms/${b.id}.txt is ${bytes} bytes, over the ${BUNDLE_BUDGET_BYTES} byte budget`);

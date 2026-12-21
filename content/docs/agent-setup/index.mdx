@@ -1,0 +1,46 @@
+---
+title: Create with Agents
+description: Use a coding agent to build, update and test NEXT campaign funnels.
+audience: [merchant, developer]
+---
+
+With NEXT Campaigns, you can tailor landing pages, checkout and post-purchase offers to a specific audience or promotion. Campaign orders appear alongside storefront orders in your NEXT store.
+
+You decide which products to sell, how much to charge and when discounts apply. A coding agent can build or update the pages, connect them to your campaign with the [Campaign Cart SDK](/docs/campaigns#cart-sdk) and verify the totals at checkout.
+
+## What to provide
+
+| Task | What to share with the agent |
+| --- | --- |
+| Build a funnel | Describe the pages, products, prices and shipping options. You can share a brief, design, reference URL or diagram of the checkout flow. |
+| Update a funnel | Share the existing project. Specify which pages or offers to change and what should stay the same. |
+| Test checkout | Identify the campaign, the purchase options to test and the expected total for each. |
+
+## Get started
+
+Open your project folder in a coding agent such as Codex or Claude Code. For a new campaign, you can start in an empty folder. Paste the following prompt and describe your task.
+
+<div className="[&_pre]:w-full [&_pre]:whitespace-pre-wrap [&_code]:[overflow-wrap:anywhere]">
+
+```text
+Read https://developers.nextcommerce.com/agent-setup/prompt.md
+
+Use these instructions for my NEXT campaign. Review any existing project files and ask me for missing campaign details.
+
+Ask before accessing or changing my store, placing test orders, sending analytics, deploying or publishing.
+```
+
+</div>
+
+If your agent can't open the link, paste the [full instructions](https://developers.nextcommerce.com/agent-setup/prompt.md) into the chat.
+
+## Preview and test
+
+The agent can run a local preview with demo data before you connect your store. Review the copy, layout and navigation between pages.
+
+To verify checkout, [connect your campaign](/docs/campaigns#1-prerequisites) using its Campaign API key.
+
+1. **Check pricing and shipping.** Have the agent compare the cart with your pricing and shipping rules. For a quantity discount, check that it applies at the minimum quantity and disappears below it.
+2. **Create a test order.** Authorize the agent to place an order with a [NEXT test card](/docs/testing#test-cards). Compare the receipt and the [order in NEXT](/docs/campaigns/api/orders/orderRetrieve) with the expected items, discounts, shipping, tax and total.
+
+**Test orders** don't charge a card or ship automatically. NEXT excludes them from your store's order, customer and transaction reports by default. You can [delete test orders later](/docs/testing#cleaning-up).

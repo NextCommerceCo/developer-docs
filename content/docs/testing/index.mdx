@@ -5,7 +5,7 @@ description: Test checkout, orders, subscriptions, and webhooks on a live store 
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-You can test every order flow on Next Commerce — checkout, upsells, subscriptions, webhooks — **on a live store, without moving real money and without changing any payment settings**. Test cards create tagged Test Orders that never touch a payment gateway, and Test Orders can be deleted when you're done.
+You can test checkout, upsells, subscriptions and webhooks on a live NEXT store without changing payment settings. Test cards create **Test Orders** without charging a customer. You can delete them after testing.
 
 <Callout type="info" title="No separate sandbox needed">
 There is no separate sandbox environment to provision. Test cards work on live stores and live integrations, so you QA against the exact configuration that will serve real customers.
@@ -13,14 +13,16 @@ There is no separate sandbox environment to provision. Test cards work on live s
 
 ## Test Cards
 
-Use these card numbers in any checkout — storefront, campaign funnel, or API-driven — to create Test Orders with no attached transactions:
+Use these cards at checkout on a storefront, in a campaign or through the API.
 
 | Test Card Number | Expiration | CVV | Use Case |
 | ---- | ---- | ---- | ---- |
-| 6011111111111117 | Any Future Date | Any | Test payment success flow without transaction. |
-| 6011000990139424 | Any Future Date | Any | Test 3DS payment flow without transaction. |
+| 6011111111111117 | Any Future Date | Any | Test a successful checkout without charging a card. |
+| 6011000990139424 | Any Future Date | Any | Test the 3DS flow without charging a card. |
 
-Orders created this way are tagged as **Test Orders** in the dashboard, skip the gateway entirely, and are safe to create on stores with live traffic.
+NEXT does not automatically send test orders for shipping. By default, your store's order, customer and transaction reports exclude them.
+
+You can test checkout on a live store. A manual fulfillment request can still send the order for shipping, and [connected apps and ad pixels](/docs/campaigns/tracking/testing-and-troubleshooting) may still receive events.
 
 On the Admin API, you can skip card tokenization during early integration work by using the `test_card` and `test_3ds_card` tokens directly — see the [Testing Guide](/docs/admin-api/guides/testing-guide) for the token flow.
 
@@ -28,11 +30,11 @@ On the Admin API, you can skip card tokenization during early integration work b
 
 NEXT allows `localhost` and `127.0.0.1` on any port and excludes those visits from campaign analytics. For a hosted preview, register its exact hostname as **Development** under **Domains** in Campaigns. Vendor pixels can still fire. Follow the [campaign checkout test](/docs/campaigns#4-place-a-test-order) and compare the [stored order](/docs/campaigns/api/orders/orderRetrieve) with the final receipt.
 
-Upsell and post-purchase flows work the same way: the test card carries through the whole funnel, so every accept/decline path can be exercised without a real charge.
+For [post-purchase upsells](/docs/campaigns/api#adding-upsells), check `supports_post_purchase_upsells` on the test order. When it's true, test accepting and declining the upsell on separate orders. A successful test card checkout verifies only the card flow.
 
 ## Testing Full Transaction Flows
 
-Test cards create orders with **no** transactions. If your integration needs realistic transaction objects — captures, declines, refunds — set up the **Test Gateway** (Settings > Payments > Add Gateway), which behaves like a real gateway and produces Test transactions, including a dedicated declined-payment card.
+NEXT test cards skip the payment gateway. To test gateway behavior, including declines, captures and refunds, use the **Test Gateway** under **Settings → Payments → Add Gateway**.
 
 <Callout type="warn">
 Adding the Test Gateway to your default gateway group can affect live order flows. On stores with live traffic, prefer test cards, or target the Test Gateway by ID through the API. See [Test Gateway setup](/docs/admin-api/guides/testing-guide).
@@ -40,10 +42,13 @@ Adding the Test Gateway to your default gateway group can affect live order flow
 
 ## Testing Subscriptions and Renewals
 
-You don't have to wait calendar time to test a renewal:
+For a recurring purchase, confirm that checkout created the expected subscription. In the dashboard, open the subscription linked to the test order. With `subscriptions:read` access, you can also filter [Subscriptions List](/docs/admin-api/reference/subscriptions/subscriptionsList) by `order_number` and `is_test=true`. Compare the products, quantities, recurring price, currency, interval and next renewal date with the agreed terms.
 
-- Create a test subscription through the [Test Gateway](/docs/admin-api/guides/testing-guide) (Test Gateway subscriptions can create renewal orders; test-card subscriptions cannot).
-- Trigger a renewal on demand with the [subscriptionsRenewCreate](/docs/admin-api/reference/subscriptions/subscriptionsRenewCreate) endpoint, or set `next_renewal_date` to a past date and the renewal processes within about 30 minutes. Both are covered in [Subscription Management](/docs/admin-api/guides/subscription-management).
+**Renewals are a separate test.** Scheduled renewals skip test subscriptions, even if you move the next renewal date into the past.
+
+1. To test a renewal transaction, use an active test subscription configured with the [Test Gateway](/docs/admin-api/guides/testing-guide#test-gateway). Verify the subscription ID and confirm that `is_test` is `true` before proceeding.
+2. With approval to create a renewal order and `subscriptions:write` access, call [subscriptionsRenewCreate](/docs/admin-api/reference/subscriptions/subscriptionsRenewCreate) once.
+3. Check the [subscription details](/docs/admin-api/reference/subscriptions/subscriptionsRetrieve) for the new order and the [transactions](/docs/admin-api/reference/subscriptions/subscriptionsTransactionsList) for the expected test amount, currency and status.
 
 ## Testing Webhooks
 
@@ -51,4 +56,6 @@ Webhook payloads mirror Admin API serializers, so the data your receiver gets ma
 
 ## Cleaning Up
 
-Test Orders are identifiable and deletable, so QA runs don't pollute reporting. Filter for Test Orders in the dashboard to review or remove them once you're done.
+You can [delete test orders](https://docs.nextcommerce.com/docs/manage/orders/test-orders#deleting-test-orders) after you've checked the results. In the dashboard, go to **Orders → Actions → Delete Test Orders**.
+
+This removes **all test orders in the store**, even if you've filtered the list. Review the count and confirm that nobody needs those records before proceeding.

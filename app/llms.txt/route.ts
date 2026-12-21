@@ -75,7 +75,7 @@ function header(): string {
     `- [Campaigns API spec, v1](${SITE}/api/campaigns/v1.yaml): raw OpenAPI`,
     `- [Webhooks](${SITE}/docs/webhooks)`,
     `- [Skills](${SITE}/docs/skills): AI agent skills for the platform`,
-    `- [Create with Agents](${SITE}/docs/agent-setup): give a coding agent a campaign offer, preview the pages and check the checkout total`,
+    `- [Create with Agents](${SITE}/docs/agent-setup): use a coding agent to build campaign pages, update an existing funnel or test checkout`,
     `- [Campaign agent quickstart prompt](${SITE}/agent-setup/prompt.md): stable plain-Markdown worked route for campaign intake, SDK 0.5 wiring, order read-back verification, and continuation`,
     `- [Prospect evaluation prompt](${SITE}/evaluate/prompt.md): source-grounded instructions for evaluating platform capabilities, fit, gaps, and a first pilot`,
     `- [Testing](${SITE}/docs/testing)`,

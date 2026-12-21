@@ -179,8 +179,8 @@ if (setupGuide !== null) {
   const sidebar = setupGuide.match(/<aside\b[^>]*id="nd-sidebar"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';
   check(sidebar.includes('href="/docs/agent-setup"') && sidebar.includes('Create with Agents') && sidebar.includes('href="/docs/campaigns/templates"'),
     'Create with Agents should stay in the Campaigns sidebar');
-  check(setupGuide.includes('id="ask-for-a-preview"') && setupGuide.includes('id="check-the-offer"'),
-    'the guide should cover preview and offer review');
+  check(setupGuide.includes('href="/docs/campaigns#1-prerequisites"') && setupGuide.includes('href="/docs/campaigns/api/orders/orderRetrieve"'),
+    'the guide should link to campaign setup and order verification');
   check(setupGuide.includes('href="/docs/testing#test-cards"') && setupGuide.includes('href="/docs/testing#cleaning-up"'),
     'the guide should link to NEXT test cards and explain cleanup');
   check(!setupGuide.includes('## Leave work another session can continue') && !setupGuide.includes('campaigns-os next --packet'),

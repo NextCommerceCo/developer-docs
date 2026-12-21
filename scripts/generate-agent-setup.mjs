@@ -44,13 +44,24 @@ title: Start or continue a campaign with an agent
 description: Preview a design, connect a campaign to the Campaign Cart SDK and check a test order against the approved offer
 ---
 
-Open your project in a coding agent. For a new project, start in an empty folder. Copy this instruction and add your task.
+Start with what you have. You can preview pages before connecting a store. Manage campaigns and offers in the Campaigns App.
+
+<Cards>
+  <Card title="Preview a design" href="#build-a-local-preview-before-connecting-commerce-optional-page-kit-branch" description="Start a static project with a template and review it locally." />
+  <Card title="Plan from a URL" href="#from-a-source-url-to-a-proposal" description="Turn a public page into a brief and identify missing offer details." />
+  <Card title="Continue a project" href="#choose-the-entry-point" description="Pick up an existing repo, saved Map or pilot handoff." />
+  <Card title="Connect and test an offer" href="#from-a-design-and-offer-sheet-to-a-verified-test-order" description="Match products and prices, then verify an approved test order." />
+</Cards>
+
+## Give your agent the task
+
+Open your project folder in a coding agent. Use an empty folder for a new project. Copy this instruction and add your task.
 
 \`\`\`text
 Read https://developers.nextcommerce.com/agent-setup/prompt.md and help me build or update a NEXT campaign. Check the existing repo or handoff first. Keep the current tools, versions and host. Prepare a local preview and list any missing inputs. Stop before store changes, test orders or publishing.
 \`\`\`
 
-You can also follow the steps below or paste them into an agent that cannot open the link. A design, offer sheet, existing repo, URL or saved Map is enough to start.
+If your agent cannot open the link, copy the [instructions below](#instructions-your-agent-receives) into your chat. You can also follow them yourself.
 
 ${humanInstructions}`;
 

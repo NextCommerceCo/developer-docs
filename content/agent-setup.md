@@ -1,4 +1,4 @@
-<!-- next-commerce-agent-setup version=4 date=2026-12-20 -->
+<!-- next-commerce-agent-setup version=4 date=2026-12-21 -->
 
 # Start or continue a NEXT campaign with an AI agent
 
@@ -23,7 +23,7 @@ Get separate approval for store access, store changes, publishing, deployment, t
 | Existing or cloned campaign repo | Read its instructions, configuration and retained evidence | Replace only the requested bindings and check the affected journeys |
 | Existing external build | Inspect its source, build and deployment conventions | Add or update the SDK in place |
 | Saved Map | Confirm the saved revision, page flow, intended campaign and public route | Use the plan with the current project. A Map alone does not require installing Campaigns OS. |
-| Existing Campaigns OS project or Build Packet | Read its pinned instructions, CampaignSpec and last handoff | Follow the [project workflow](https://github.com/NextCommerceCo/campaigns-os/blob/main/AGENTS.md) at its installed version. Use `next` to resume. In CampaignSpec v5, `select` chooses before payment, `checkout_step` collects a form step, and `checkout` takes payment. |
+| Existing Campaigns OS project or Build Packet | Check the toolkit version, CampaignSpec and last handoff | Use the pinned workflow under “Inspect an existing or cloned build” below. Resume only with a packet for this campaign and revision. |
 
 These entries can join the same work at different points. Do not replay provisioning or scaffolding because a new session starts.
 
@@ -67,11 +67,17 @@ Use the receipt’s `ref_id` and the same Campaign API key to [retrieve the orde
 
 When the user supplies only a public funnel or store URL without an approved offer sheet or campaign key, read public HTML or user-provided source without submitting forms or using cart or checkout endpoints. Record source URLs and capture dates. Describe the observed products, variants, prices and currency, offer wording, page structure and navigation; mark checkout rules, shipping, subscriptions and post-purchase behavior unknown when the source does not establish them. A displayed price is not proof of a NEXT package or offer.
 
-In the project’s README or handoff, record the proposed pages, products, prices, offers, shipping and outstanding decisions about domains, payment and analytics. For a project using Campaigns OS, follow its [Campaign Build Brief](https://github.com/NextCommerceCo/campaigns-os/blob/main/docs/campaign-build-brief.md) format (`campaigns-os-build-brief/v1`). Leave missing IDs and bindings unresolved.
+In the project’s README or handoff, record the proposed pages, products, prices, offers, shipping and outstanding decisions about domains, payment and analytics. For a project using Campaigns OS, follow the project’s pinned `node_modules/@nextcommerce/campaigns-os/docs/campaign-build-brief.md` for the `campaigns-os-build-brief/v1` format. Leave missing IDs and bindings unresolved.
 
 ## Inspect an existing or cloned build
 
-Read the repository’s brief and existing records before inferring intent from code. If the project already pins Campaigns OS, you can run its optional [standardization report](https://github.com/NextCommerceCo/campaigns-os/blob/main/docs/campaign-standardization-report.md) from the project root.
+Read the repository’s brief and existing records before inferring intent from code.
+
+**Existing Campaigns OS projects only.** Compare the project’s pin with the installed version. Read `node_modules/@nextcommerce/campaigns-os/AGENTS.md` and use the `docs/` files in that same package for the references below. If a file is missing, use the matching release tag or pinned commit. If the toolkit is missing or the versions disagree, flag the mismatch and leave the installation unchanged.
+
+If the installed version matches and the packet belongs to this campaign and revision, run `npx --no-install campaigns-os next --packet <packet-path> --json` from the project root, replacing `<packet-path>` with the existing file’s path. In CampaignSpec v5, `select` chooses before payment, `checkout_step` collects a form step, and `checkout` takes payment.
+
+For an optional inspection from the project root, see `docs/campaign-standardization-report.md` in that same pinned installation.
 
 ```bash
 npx --no-install campaigns-os standardize --target /path/to/existing-campaign --no-doctor --json
@@ -79,7 +85,7 @@ npx --no-install campaigns-os standardize --target /path/to/existing-campaign --
 
 The report inspects source without modifying the target and does not migrate the project, prove checkout or certify a launch. If the application is not recognized, record that and inspect its own integration rather than changing frameworks to satisfy the detector.
 
-For a clone, record the source commit and list the bindings to replace: campaign and store identity, packages, offers, domains, analytics IDs, URLs and custom business logic. Prior QA applies to the source campaign; new bindings need their own order read-back proof via Steps 4–5 above. For a maintenance task on a Build Packet repo, compare the requested change with the existing brief, spec and commerce configuration, following the [reconciliation and handoff procedure](https://github.com/NextCommerceCo/campaigns-os/blob/main/docs/build-packet.md) where it applies.
+For a clone, record the source commit and list the bindings to replace: campaign and store identity, packages, offers, domains, analytics IDs, URLs and custom business logic. Prior QA applies to the source campaign; new bindings need their own order read-back proof via Steps 4–5 above. For a maintenance task on a Build Packet repo, compare the requested change with the existing brief, spec and commerce configuration, following the reconciliation and handoff procedure in the pinned toolkit’s `docs/build-packet.md`.
 
 ## Build a local preview before connecting commerce (optional Page Kit branch)
 
@@ -98,7 +104,7 @@ npx campaign-init --non-interactive --json \
   --template <selected-template> \
   --slug <selected-route-slug> \
   --name "<selected-campaign-name>" \
-  --ai-context <claude|codex|cursor|copilot|none>
+  --ai-context <claude|codex|cursor|copilot|none> --keep-ai-context
 npm run build
 ```
 
@@ -110,7 +116,7 @@ npm run build
 | GitHub Copilot | `copilot` |
 | Other agents | `none` |
 
-Let the CLI handle conflicts. If it fails, keep the error for the next session. A successful build writes `_site/`. Check both the source and the rendered pages, including loading states. Replace demo logos, ratings, package references, shipping options and vouchers. Set `show_rating: false` if no approved rating exists. See [next-campaigns-setup](https://github.com/NextCommerceCo/skills/tree/main/next-campaigns-setup) for Page Kit configuration.
+Choose the agent you are using, or `none` to skip writing an agent file. `--keep-ai-context` preserves an existing file. Let the CLI handle conflicts. If it fails, keep the error for the next session. A successful build writes `_site/`. Check both the source and the rendered pages, including loading states. Replace demo logos, ratings, package references, shipping options and vouchers. Set `show_rating: false` if no approved rating exists.
 
 A scaffold made without a campaign key runs against the starter templates' demo campaign: the prices, cart and checkout it shows are the demo store's. Use it to review layout and flow, place no orders against it, and record in the handoff that the preview is demo-bound; it is not evidence about the merchant's campaign. Bind the real campaign with `npm run config` before any check that is meant to count, which needs the authorization steps above. The preview shows the stock template, not a rebuild of the source funnel.
 

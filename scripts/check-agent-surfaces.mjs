@@ -42,6 +42,8 @@ if (llms !== null) {
     check(llms.includes(needle), `llms.txt is missing ${JSON.stringify(needle)}`);
   }
   const pageSections = llms.slice(llms.indexOf('\n## Overview\n')).split(/^## /m).slice(1);
+  check(pageSections.find(section => section.startsWith('Campaigns\n'))?.includes('/docs/agent-setup)'),
+    'llms.txt should list the guide under Campaigns');
   for (const section of pageSections) {
     const lines = section.split('\n').filter((line) => line.startsWith('- ['));
     const sorted = [...lines].sort((a, b) => a.localeCompare(b));
@@ -135,6 +137,8 @@ if (setupPrompt !== null) {
     '## Before writing',
     '## Choose the entry point',
     '## Leave work another session can continue',
+    'node_modules/@nextcommerce/campaigns-os/AGENTS.md',
+    'npx --no-install campaigns-os next --packet',
     'npx --no-install campaigns-os standardize --target',
     'GET https://campaigns.apps.29next.com/api/v1/campaigns/',
     'GET https://campaigns.apps.29next.com/api/v1/orders/<ref_id>/',
@@ -157,6 +161,8 @@ if (setupPrompt !== null) {
   }
   check(!setupPrompt.includes('--api-key'), 'agent setup prompt asks for an API key during bootstrap');
   check(!setupPrompt.includes('npx skills add'), 'agent setup prompt duplicates the optional skill-install workflow');
+  check(!/campaigns-os\/(?:blob|tree)\/main\//.test(setupPrompt), 'pilot guidance must match the installed toolkit');
+  check(!setupPrompt.includes('next-campaigns-setup'), 'agent setup should keep one Page Kit workflow');
   check(!setupPrompt.includes('--template apollo'), 'agent setup prompt silently chooses the Apollo template');
   check(!setupPrompt.includes('agent-starter'), 'agent setup prompt silently chooses a project identity');
 }
@@ -164,6 +170,13 @@ const setupGuide = read(join(OUT, 'docs', 'agent-setup.html')) ?? read(join(OUT,
 check(setupGuide !== null, 'out/docs/agent-setup.html does not exist');
 if (setupGuide !== null) {
   check(setupGuide.includes('Read https://developers.nextcommerce.com/agent-setup/prompt.md'), 'agent setup guide is missing the one-line instruction');
+  const sidebar = setupGuide.match(/<aside\b[^>]*id="nd-sidebar"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';
+  check(sidebar.includes('href="/docs/agent-setup"') && sidebar.includes('href="/docs/campaigns/templates"'),
+    'agent guide should stay in the Campaigns sidebar');
+  const intro = setupGuide.split('id="give-your-agent-the-task"')[0];
+  const destinations = [...intro.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  check(new Set(destinations).size >= 4, 'campaign guide should offer the four starting tasks');
+  for (const id of destinations) check(setupGuide.includes(`id="${id}"`), `missing campaign task destination #${id}`);
 }
 
 const evaluationPrompt = read(join(OUT, 'evaluate', 'prompt.md'));

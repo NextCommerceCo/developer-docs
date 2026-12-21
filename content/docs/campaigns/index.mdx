@@ -19,7 +19,7 @@ To scaffold a project yourself, use the **[Campaign Page Kit](https://github.com
 
 ### 1. Prerequisites
 
-- **Node.js 18+** for Page Kit alone. If using Campaigns OS too, follow its [runtime guidance](https://github.com/NextCommerceCo/campaigns-os/blob/main/docs/runtime-readiness.md); Node.js 22 is a common supported choice.
+- **Node.js 18+** for Page Kit alone. If the project also uses Campaigns OS, follow the runtime requirements in its pinned version of `node_modules/@nextcommerce/campaigns-os/docs/runtime-readiness.md`.
 - To connect commerce: a **Next Commerce store** with a campaign created in the Campaigns App
 - To connect commerce: your **Campaign API key**: select **Developer** in the campaign header to open the Developer workspace, then copy the key from the **Campaigns API** section
 
@@ -278,7 +278,9 @@ Do not use `?ignore=true` when you are checking that a purchase is reported. See
 
 ## Non-interactive setup (agents, CI)
 
-`campaign-init` runs without prompts when you pass every value as a flag. This example uses `apollo`, a single-step checkout; pick the family from the [template catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/templates.json). `CAMPAIGN_API_KEY` is the campaign's browser-visible Campaign Cart key, never an Admin API token.
+`campaign-init` runs without prompts when you pass every value as a flag. This example uses `apollo` for a single-step checkout. Pick the family from the [template catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/templates.json). `CAMPAIGN_API_KEY` is the campaign's browser-visible Campaign Cart key, never an Admin API token.
+
+Set the shell variable `AI_CONTEXT` to `claude`, `codex`, `cursor` or `copilot` for your agent. Leave it unset to skip writing an agent file. `--keep-ai-context` preserves an existing file.
 
 ```bash
 npx campaign-init --non-interactive \
@@ -286,7 +288,7 @@ npx campaign-init --non-interactive \
     --slug my-campaign \
     --name "My Campaign" \
     --api-key "${CAMPAIGN_API_KEY:?set CAMPAIGN_API_KEY first}" \
-    --ai-context claude
+    --ai-context "${AI_CONTEXT:-none}" --keep-ai-context
 ```
 
 Add `--json` for machine-readable stdout. See the [page-kit CLI reference](https://github.com/NextCommerceCo/campaign-page-kit#non-interactive-agents-ci-scripts) for the full flag list and exit codes.

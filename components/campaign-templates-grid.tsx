@@ -17,26 +17,10 @@ const BASE = 'https://nextcommerce-campaign-templates.netlify.app';
 
 const TEMPLATES: CampaignTemplate[] = [
   {
-    name: 'olympus',
-    slug: 'olympus',
-    description:
-      'Default pick. Single-step single-product checkout — lowest-friction conversion, used in most campaigns.',
-    link: `${BASE}/olympus/checkout/`,
-    page_links: [
-      { label: 'Presell', url: `${BASE}/olympus/presell/` },
-      { label: 'Landing', url: `${BASE}/olympus/landing/` },
-      { label: 'Checkout', url: `${BASE}/olympus/checkout/` },
-      { label: 'Upsell — stepper', url: `${BASE}/olympus/upsell-bundle-stepper/` },
-      { label: 'pills', url: `${BASE}/olympus/upsell-bundle-tier-pills/` },
-      { label: 'cards', url: `${BASE}/olympus/upsell-bundle-tier-cards/` },
-      { label: 'Receipt', url: `${BASE}/olympus/receipt/` },
-    ],
-  },
-  {
     name: 'apollo',
     slug: 'apollo',
     description:
-      'Single-step checkout with a direct-response layout, include-driven bundle selector with interchangeable card styles, and optional checkout reveal.',
+      'Start here for a single-step checkout with tiered bundle cards. You can show the form after the shopper chooses a bundle.',
     link: `${BASE}/apollo/checkout/`,
     page_links: [
       { label: 'Presell', url: `${BASE}/apollo/presell/` },
@@ -49,26 +33,25 @@ const TEMPLATES: CampaignTemplate[] = [
     ],
   },
   {
-    name: 'olympus-mv-single-step',
-    slug: 'olympus-mv-single-step',
-    description: 'Products with variants (size, flavor, color) on a single-step checkout.',
-    link: `${BASE}/olympus-mv-single-step/checkout/`,
+    name: 'olympus',
+    slug: 'olympus',
+    description: 'Single-step checkout with the classic Olympus cards for choosing a quantity tier.',
+    link: `${BASE}/olympus/checkout/`,
     page_links: [
-      { label: 'Presell', url: `${BASE}/olympus-mv-single-step/presell/` },
-      { label: 'Landing', url: `${BASE}/olympus-mv-single-step/landing/` },
-      { label: 'Checkout', url: `${BASE}/olympus-mv-single-step/checkout/` },
-      { label: 'Upsell — MV', url: `${BASE}/olympus-mv-single-step/upsell-mv/` },
-      { label: 'Upsell — stepper', url: `${BASE}/olympus-mv-single-step/upsell-bundle-stepper/` },
-      { label: 'pills', url: `${BASE}/olympus-mv-single-step/upsell-bundle-tier-pills/` },
-      { label: 'cards', url: `${BASE}/olympus-mv-single-step/upsell-bundle-tier-cards/` },
-      { label: 'Receipt', url: `${BASE}/olympus-mv-single-step/receipt/` },
+      { label: 'Presell', url: `${BASE}/olympus/presell/` },
+      { label: 'Landing', url: `${BASE}/olympus/landing/` },
+      { label: 'Checkout', url: `${BASE}/olympus/checkout/` },
+      { label: 'Upsell — stepper', url: `${BASE}/olympus/upsell-bundle-stepper/` },
+      { label: 'pills', url: `${BASE}/olympus/upsell-bundle-tier-pills/` },
+      { label: 'cards', url: `${BASE}/olympus/upsell-bundle-tier-cards/` },
+      { label: 'Receipt', url: `${BASE}/olympus/receipt/` },
     ],
   },
   {
     name: 'apollo-mv-single-step',
     slug: 'apollo-mv-single-step',
     description:
-      'Apollo layout for products with variants — configurable multi-variant bundle slots on a single-step checkout.',
+      'Use Apollo MV for products with variants. Shoppers can choose a size or color for each item in a bundle during checkout.',
     link: `${BASE}/apollo-mv-single-step/checkout/`,
     page_links: [
       { label: 'Presell', url: `${BASE}/apollo-mv-single-step/presell/` },
@@ -82,9 +65,25 @@ const TEMPLATES: CampaignTemplate[] = [
     ],
   },
   {
+    name: 'olympus-mv-single-step',
+    slug: 'olympus-mv-single-step',
+    description: 'Single-step checkout with dropdowns for choosing a variant for each item.',
+    link: `${BASE}/olympus-mv-single-step/checkout/`,
+    page_links: [
+      { label: 'Presell', url: `${BASE}/olympus-mv-single-step/presell/` },
+      { label: 'Landing', url: `${BASE}/olympus-mv-single-step/landing/` },
+      { label: 'Checkout', url: `${BASE}/olympus-mv-single-step/checkout/` },
+      { label: 'Upsell — MV', url: `${BASE}/olympus-mv-single-step/upsell-mv/` },
+      { label: 'Upsell — stepper', url: `${BASE}/olympus-mv-single-step/upsell-bundle-stepper/` },
+      { label: 'pills', url: `${BASE}/olympus-mv-single-step/upsell-bundle-tier-pills/` },
+      { label: 'cards', url: `${BASE}/olympus-mv-single-step/upsell-bundle-tier-cards/` },
+      { label: 'Receipt', url: `${BASE}/olympus-mv-single-step/receipt/` },
+    ],
+  },
+  {
     name: 'olympus-mv-two-step',
     slug: 'olympus-mv-two-step',
-    description: 'Variant-heavy products where selection deserves its own page before checkout.',
+    description: 'Shoppers select variants on a separate page before checkout.',
     link: `${BASE}/olympus-mv-two-step/select/`,
     page_links: [
       { label: 'Presell', url: `${BASE}/olympus-mv-two-step/presell/` },
@@ -101,7 +100,7 @@ const TEMPLATES: CampaignTemplate[] = [
   {
     name: 'demeter',
     slug: 'demeter',
-    description: 'Single-step checkout with an alternative visual style to Olympus.',
+    description: 'Single-step checkout with stacked bundle cards alongside the order summary.',
     link: `${BASE}/demeter/checkout/`,
     page_links: [
       { label: 'Presell', url: `${BASE}/demeter/presell/` },
@@ -116,7 +115,7 @@ const TEMPLATES: CampaignTemplate[] = [
   {
     name: 'shop-single-step',
     slug: 'shop-single-step',
-    description: 'Shopify-style single-step layout — familiar ecommerce feel.',
+    description: 'Store-style checkout with contact, shipping and payment details on one page.',
     link: `${BASE}/shop-single-step/checkout/?forcePackageId=1:1`,
     page_links: [
       { label: 'Presell', url: `${BASE}/shop-single-step/presell/` },
@@ -131,8 +130,7 @@ const TEMPLATES: CampaignTemplate[] = [
   {
     name: 'shop-three-step',
     slug: 'shop-three-step',
-    description:
-      'Shopify-style split flow (information → shipping → billing). Use when split-step converts better on your audience.',
+    description: 'Store-style checkout with separate pages for customer information, shipping and billing.',
     link: `${BASE}/shop-three-step/information/?forcePackageId=1:1`,
     page_links: [
       { label: 'Presell', url: `${BASE}/shop-three-step/presell/` },

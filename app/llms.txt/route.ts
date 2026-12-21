@@ -39,6 +39,8 @@ function groupTitle(key: string): string {
 }
 
 function groupKey(url: string): string {
+  // The campaign guide retains its public URL outside /docs/campaigns/.
+  if (url === '/docs/agent-setup') return 'campaigns';
   const rest = url.replace(/^\/docs\/?/, '');
   const first = rest.split('/')[0];
   return first || 'index';

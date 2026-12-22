@@ -165,7 +165,10 @@ if (setupPrompt !== null) {
     'select',
     'checkout_step',
     '| New project, empty folder |',
-    'assets/config.js',
+    'window.nextConfig.apiKey',
+    'src/<selected-route-slug>/assets/config.js',
+    '/docs/features/payments#gateway-group-orchestration',
+    '/docs/features/payments/gateways/test-gateway#test-transactions',
     'npx campaign-init --help',
     'npx campaign-init --non-interactive --json',
     '--template <selected-template>',
@@ -175,7 +178,10 @@ if (setupPrompt !== null) {
   ]) {
     check(setupPrompt.includes(needle), `agent setup prompt is missing ${JSON.stringify(needle)}`);
   }
-  check(setupPrompt.indexOf('## Start a new Page Kit project') < setupPrompt.indexOf('### 2. Connect the pages'),
+  const promptLines = setupPrompt.split('\n');
+  const startProject = promptLines.indexOf('## Start a new Page Kit project');
+  const connectPages = promptLines.indexOf('### 2. Connect the pages');
+  check(startProject >= 0 && connectPages > startProject,
     'agent setup prompt should cover new projects before connecting pages');
   check(!setupPrompt.includes('--api-key'), 'agent setup prompt asks for an API key during bootstrap');
   check(!/\bGET\s+\/api\//.test(setupPrompt), 'Campaigns API calls in the agent prompt must include the API host');

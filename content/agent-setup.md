@@ -65,7 +65,7 @@ Choose the agent you are using, or `none` to skip writing an agent file. `--keep
 
 Without a key, the starter template displays the demo store's prices, cart and checkout. Use it only to review layout and navigation. Label the stock preview in the handoff and place no orders on it.
 
-To connect the intended campaign, get approval and set the top-level `apiKey` in `src/<selected-route-slug>/assets/config.js` to its public key. `npm run config` makes the same change through interactive prompts. Without an interactive terminal, it can exit successfully and leave the demo key in place. Rebuild, then call the campaign endpoint in Step 1 below with the key from that file. Confirm that `name` and `currency` match the intended campaign before testing checkout.
+With approval, set `window.nextConfig.apiKey` in `src/<selected-route-slug>/assets/config.js` to the public Campaign API key. Use `npm run config` only in an interactive terminal. Otherwise it can exit successfully and leave the demo key in place. Run `npm run build` again and verify the preview loads the updated configuration. Use that key in Step 1.
 
 ## From a design and offer sheet to a verified test order
 
@@ -80,6 +80,8 @@ The [campaign skills](https://developers.nextcommerce.com/docs/skills#available-
 
 With store access authorized, call `GET https://campaigns.apps.29next.com/api/v1/campaigns/` with `Authorization: <campaign_api_key>`. Use the browser-visible key exactly as supplied, without a prefix. Keep Admin API tokens on the server.
 
+Verify `name` and `currency` and compare `id` with the approved campaign ID when available. If the details conflict or the target is ambiguous, stop and confirm the campaign with the operator before testing checkout.
+
 Compare packages, shipping and payment methods with the approved offer. Verify offer eligibility and renewal terms in the dashboard or the authorized [Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). Record missing details as unverified. Never infer eligibility from an empty package list.
 
 Check the default currency and `available_currencies`. For campaigns with `additional_currencies` in the Admin API, verify [prices in each currency](https://developers.nextcommerce.com/docs/campaigns/admin-api#repricing-across-currencies) against the approved amounts. Get approval before repricing.
@@ -90,7 +92,7 @@ For example, if the offer promises two units at a discount, set the quantity of 
 
 ### 2. Connect the pages
 
-Load the SDK with the campaign key. Page Kit starter templates run SDK 0.5 with the older 0.4 attribute names, which 0.5 still reads. Keep the names the template uses unless the task is a migration.
+Load the SDK with the campaign key. Check the project's pinned SDK version. Current Page Kit templates use SDK 0.5 with legacy `data-next-bundle-selector` markup. Keep those selectors unless the task is a migration.
 
 In new 0.5 markup, a selector option specifies package and quantity with `data-next-items` (for example, `1x2` for two of package 1). A standalone add-item action uses `data-next-package-id`. Follow the [loader](https://cart-sdk.nextcommerce.com/latest/attribute-reference/setup/loader-script/), [landing](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/), [checkout](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/) and [receipt](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) guides. To migrate older markup, use the [migration guide](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/).
 
@@ -147,6 +149,11 @@ The report inspects source without modifying the target and does not migrate the
 For a clone, record the source commit and list the bindings to replace: campaign and store identity, packages, offers, domains, analytics IDs, URLs and custom business logic. Prior QA applies to the source campaign; new bindings need their own order read-back proof via Steps 4–5 above. For a maintenance task on a Build Packet repo, compare the requested change with the existing brief, spec and commerce configuration, following the reconciliation and handoff procedure in the pinned toolkit’s `docs/build-packet.md`.
 
 ## If the task includes launch or tracking
+
+A test order can succeed without a live gateway. Before launch, have the operator check the campaign's [Payment Gateway Group](https://docs.nextcommerce.com/docs/features/payments#gateway-group-orchestration) in **Settings → Payments**, or the store default if none is selected. Hold launch until the operator confirms both conditions.
+
+- Active live gateways cover the accepted card types and currencies.
+- The [Test Gateway](https://docs.nextcommerce.com/docs/features/payments/gateways/test-gateway#test-transactions) is removed or inactive.
 
 Follow [campaign hosting](https://developers.nextcommerce.com/docs/campaigns/hosting) for provider settings and rollback. Get approval before deploying, changing domains or publishing. Test a production build on a Development hostname. Confirm HTTPS and checkout before setting the live hostname to Production with launch approval.
 

@@ -48,7 +48,7 @@ The `--ai-context` step writes your assistant's context file: `CLAUDE.md`, `AGEN
 </Callout>
 
 <Callout type="info">
-Without an API key, the scaffold runs against the starter templates' demo campaign and store. Run `npm run config` to connect your campaign before testing.
+If you skip the Campaign API key, the starter uses a demo campaign. To connect your campaign later, run `npm run config` interactively or set `window.nextConfig.apiKey` in `src/<slug>/assets/config.js` for non-interactive builds. [Verify the connection](/docs/campaigns/page-kit#connect-an-existing-project) before testing checkout.
 </Callout>
 
 ### 3. Start the dev server

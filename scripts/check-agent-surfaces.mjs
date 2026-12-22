@@ -169,6 +169,7 @@ if (setupPrompt !== null) {
     'src/<selected-route-slug>/assets/config.js',
     '/docs/features/payments#gateway-group-orchestration',
     '/docs/features/payments/gateways/test-gateway#test-transactions',
+    '/docs/features/payments/paypal#configure-paypal',
     'npx campaign-init --help',
     'npx campaign-init --non-interactive --json',
     '--template <selected-template>',

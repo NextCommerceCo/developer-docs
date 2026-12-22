@@ -72,7 +72,7 @@ npx campaign-init
 8. Optionally installs an **AI context doc** for your editor or agent
 
 <Callout type="info">
-Get your Campaign API key from the Campaigns App in your store. You can skip it during init and run `npm run config` later. Until then the scaffold runs against the starter templates' demo campaign, so the prices and checkout you see are the demo store's.
+Get the public Campaign API key from **Developer → Campaigns API** in your campaign. If you skip this step, the starter uses the demo store's prices and checkout. [Connect your campaign](#connect-an-existing-project) before placing any test orders.
 </Callout>
 
 ### 4. Start the dev server
@@ -102,6 +102,15 @@ npm run dev                            # interactive picker, port 3000
 npm run dev my-campaign                # specific campaign, default port
 npm run dev -c my-campaign -p 8080     # specific campaign and port
 ```
+
+## Connect an existing project
+
+Use the public Campaign API key. Keep Admin API tokens on the server.
+
+- **Interactive terminal** — Run `npm run config`, select the campaign and enter the key.
+- **Agents and CI** — Set `window.nextConfig.apiKey` in `src/<slug>/assets/config.js` directly. Without an interactive terminal, `npm run config` can exit successfully and leave the demo key in place.
+
+Rebuild with `npm run build` and confirm the preview loads the updated configuration. With store access authorized, [retrieve the campaign](/docs/campaigns/api/campaigns/campaignRetrieve) using that key. Check the name, currency and campaign ID if available. Resolve any mismatch before testing checkout.
 
 ## Non-interactive setup (agents, CI)
 
@@ -167,7 +176,7 @@ An explicit `--ai-context` tool can overwrite an existing file without prompting
 | `npm run dev` | Start dev server with interactive campaign picker |
 | `npm run build` | Build all campaigns to `_site/` |
 | `npm run clone` | Clone an existing local campaign to a new slug |
-| `npm run config` | Set the API key for an existing local campaign |
+| `npm run config` | Set the Campaign API key interactively |
 | `npm run compress` | Compress all images in a campaign directory |
 | `npm run compress:preview` | Preview compression savings without modifying files |
 | `npm run migrate` | Migrate `campaigns.json` from old array format to key-based format |
@@ -387,7 +396,7 @@ src/
     └── presell.html
 ```
 
-Then run `npm run config` to set the API key.
+Then [connect your campaign](#connect-an-existing-project).
 
 ## Compressing images
 

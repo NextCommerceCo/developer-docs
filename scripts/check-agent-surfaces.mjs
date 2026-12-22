@@ -164,6 +164,8 @@ if (setupPrompt !== null) {
     'campaigns-os-build-brief/v1',
     'select',
     'checkout_step',
+    '| New project, empty folder |',
+    'assets/config.js',
     'npx campaign-init --help',
     'npx campaign-init --non-interactive --json',
     '--template <selected-template>',
@@ -173,6 +175,8 @@ if (setupPrompt !== null) {
   ]) {
     check(setupPrompt.includes(needle), `agent setup prompt is missing ${JSON.stringify(needle)}`);
   }
+  check(setupPrompt.indexOf('## Start a new Page Kit project') < setupPrompt.indexOf('### 2. Connect the pages'),
+    'agent setup prompt should cover new projects before connecting pages');
   check(!setupPrompt.includes('--api-key'), 'agent setup prompt asks for an API key during bootstrap');
   check(!/\bGET\s+\/api\//.test(setupPrompt), 'Campaigns API calls in the agent prompt must include the API host');
   check(!setupPrompt.includes('npx skills add'), 'agent setup prompt duplicates the optional skill-install workflow');

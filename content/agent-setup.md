@@ -1,4 +1,4 @@
-<!-- next-commerce-agent-setup version=7 date=2026-12-21 -->
+<!-- next-commerce-agent-setup version=8 date=2026-12-22 -->
 
 # Start or continue a NEXT campaign with an AI agent
 
@@ -22,6 +22,7 @@ A Campaign Map is a saved plan of the pages and how shoppers move between them. 
 
 | Supplied input | First action | Continue with |
 | --- | --- | --- |
+| New project, empty folder | Ask what to build and whether a design, offer or template is already chosen | Follow “Start a new Page Kit project” below, then connect and test the pages |
 | Design and approved offer | Identify the target campaign, or start a local preview if it is missing | Follow the worked example below to connect and test the pages |
 | Funnel/store URL with no approved offer yet | Read the source and distinguish observed facts from proposed behavior | A build brief, commerce dependency plan and local preview |
 | Existing or cloned campaign repo | Read its instructions, configuration and retained evidence | Replace only the requested bindings and check the affected journeys |
@@ -30,6 +31,41 @@ A Campaign Map is a saved plan of the pages and how shoppers move between them. 
 | Existing Campaigns OS project or Build Packet | Check the toolkit version, CampaignSpec and last handoff | Use the pinned workflow under “Inspect an existing or cloned build” below. Resume only with a packet for this campaign and revision. |
 
 These entries can join the same work at different points. Do not replay provisioning or scaffolding because a new session starts.
+
+## Start a new Page Kit project
+
+Use Campaign Page Kit when starting a new static starter-template project; skip this section when wiring an existing repo or custom frontend. Read the [Page Kit guide](https://developers.nextcommerce.com/docs/campaigns/page-kit?ref=agent-setup). In an empty task directory:
+
+```bash
+npm init -y
+npm install next-campaign-page-kit
+npx campaign-init --help
+```
+
+Choose a family from the [template catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/templates.json) and [commerce surface catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/docs/commerce-surface-catalog.json): preserve a template the user already chose, otherwise recommend one for the product, variant and page requirements and record why. For a non-interactive run, replace the placeholders with the selected values:
+
+```bash
+npx campaign-init --non-interactive --json \
+  --template <selected-template> \
+  --slug <selected-route-slug> \
+  --name "<selected-campaign-name>" \
+  --ai-context <claude|codex|cursor|copilot|none> --keep-ai-context
+npm run build
+```
+
+| Tool | `--ai-context` value |
+| --- | --- |
+| Claude Code | `claude` |
+| OpenAI Codex | `codex` |
+| Cursor | `cursor` |
+| GitHub Copilot | `copilot` |
+| Other agents | `none` |
+
+Choose the agent you are using, or `none` to skip writing an agent file. `--keep-ai-context` preserves an existing file. Let the CLI handle conflicts. If it fails, keep the error for the next session. A successful build writes `_site/`. Check both the source and the rendered pages, including loading states. Replace demo logos, ratings, review totals, customer counts, package references, shipping options and vouchers. Set `show_rating: false` if no approved rating exists.
+
+Without a key, the starter template displays the demo store's prices, cart and checkout. Use it only to review layout and navigation. Label the stock preview in the handoff and place no orders on it.
+
+To connect the intended campaign, get approval and set the top-level `apiKey` in `src/<selected-route-slug>/assets/config.js` to its public key. `npm run config` makes the same change through interactive prompts. Without an interactive terminal, it can exit successfully and leave the demo key in place. Rebuild, then call the campaign endpoint in Step 1 below with the key from that file. Confirm that `name` and `currency` match the intended campaign before testing checkout.
 
 ## From a design and offer sheet to a verified test order
 
@@ -54,7 +90,9 @@ For example, if the offer promises two units at a discount, set the quantity of 
 
 ### 2. Connect the pages
 
-Load the SDK with the campaign key. In 0.5 markup, a selector option specifies package and quantity with `data-next-items` (for example, `1x2` for two of package 1). A standalone add-item action uses `data-next-package-id`. Follow the [loader](https://cart-sdk.nextcommerce.com/latest/attribute-reference/setup/loader-script/), [landing](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/), [checkout](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/) and [receipt](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) guides. For existing legacy markup, use the [migration guide](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/).
+Load the SDK with the campaign key. Page Kit starter templates run SDK 0.5 with the older 0.4 attribute names, which 0.5 still reads. Keep the names the template uses unless the task is a migration.
+
+In new 0.5 markup, a selector option specifies package and quantity with `data-next-items` (for example, `1x2` for two of package 1). A standalone add-item action uses `data-next-package-id`. Follow the [loader](https://cart-sdk.nextcommerce.com/latest/attribute-reference/setup/loader-script/), [landing](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/), [checkout](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/) and [receipt](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) guides. To migrate older markup, use the [migration guide](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/).
 
 For [upsells](https://cart-sdk.nextcommerce.com/latest/building-pages/upsell-page/), use `data-next-defer` on every 0.5 `data-next-selector`, even for one choice. For example, place the options inside `<div data-next-selector="offer" data-next-defer>` and put the accept and skip buttons outside with `data-next-selector-id="offer"`. Without an order reference, an unguarded selector can add its default option to the cart. On legacy `data-next-bundle-selector` markup, keep `data-next-upsell-context` on every upsell selector, including hidden ones.
 
@@ -107,39 +145,6 @@ npx --no-install campaigns-os standardize --target /path/to/existing-campaign --
 The report inspects source without modifying the target and does not migrate the project, prove checkout or certify a launch. If the application is not recognized, record that and inspect its own integration rather than changing frameworks to satisfy the detector.
 
 For a clone, record the source commit and list the bindings to replace: campaign and store identity, packages, offers, domains, analytics IDs, URLs and custom business logic. Prior QA applies to the source campaign; new bindings need their own order read-back proof via Steps 4–5 above. For a maintenance task on a Build Packet repo, compare the requested change with the existing brief, spec and commerce configuration, following the reconciliation and handoff procedure in the pinned toolkit’s `docs/build-packet.md`.
-
-## Build a local preview before connecting commerce (optional Page Kit branch)
-
-Use Campaign Page Kit when starting a new static starter-template project; skip this section when wiring an existing repo or custom frontend. Read the [Page Kit guide](https://developers.nextcommerce.com/docs/campaigns/page-kit?ref=agent-setup). In an empty task directory:
-
-```bash
-npm init -y
-npm install next-campaign-page-kit
-npx campaign-init --help
-```
-
-Choose a family from the [template catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/templates.json) and [commerce surface catalog](https://github.com/NextCommerceCo/campaign-cart-starter-templates/blob/main/docs/commerce-surface-catalog.json): preserve a template the user already chose, otherwise recommend one for the product, variant and page requirements and record why. For a non-interactive run, replace the placeholders with the selected values:
-
-```bash
-npx campaign-init --non-interactive --json \
-  --template <selected-template> \
-  --slug <selected-route-slug> \
-  --name "<selected-campaign-name>" \
-  --ai-context <claude|codex|cursor|copilot|none> --keep-ai-context
-npm run build
-```
-
-| Tool | `--ai-context` value |
-| --- | --- |
-| Claude Code | `claude` |
-| OpenAI Codex | `codex` |
-| Cursor | `cursor` |
-| GitHub Copilot | `copilot` |
-| Other agents | `none` |
-
-Choose the agent you are using, or `none` to skip writing an agent file. `--keep-ai-context` preserves an existing file. Let the CLI handle conflicts. If it fails, keep the error for the next session. A successful build writes `_site/`. Check both the source and the rendered pages, including loading states. Replace demo logos, ratings, package references, shipping options and vouchers. Set `show_rating: false` if no approved rating exists.
-
-Without a key, the starter template displays the demo store's prices, cart and checkout. Use it only to review layout and navigation. Label the stock preview in the handoff and place no orders on it. With approval, run `npm run config` to connect the intended campaign before verifying checkout.
 
 ## If the task includes launch or tracking
 

@@ -1,4 +1,4 @@
-<!-- next-commerce-agent-setup version=8 date=2026-12-22 -->
+<!-- next-commerce-agent-setup version=9 date=2026-12-22 -->
 
 # Start or continue a NEXT campaign with an AI agent
 
@@ -150,10 +150,11 @@ For a clone, record the source commit and list the bindings to replace: campaign
 
 ## If the task includes launch or tracking
 
-A test order can succeed without a live gateway. Before launch, have the operator find the **Payment Gateway Group** in the campaign's **Settings**, then review the gateways in that [group](https://docs.nextcommerce.com/docs/features/payments#gateway-group-orchestration) under the store's **Settings → Payments**. Hold launch until the operator confirms both conditions.
+A test order can succeed without a live gateway. Before launch, have the operator find the **Payment Gateway Group** in the campaign's **Settings**, then review the gateways in that [group](https://docs.nextcommerce.com/docs/features/payments#gateway-group-orchestration) under the store's **Settings → Payments**. Hold launch until the operator confirms each condition that applies.
 
-- Active live gateways cover the accepted card types, currencies and any other payment methods the campaign offers, such as PayPal.
+- Active live gateways cover the accepted card types and currencies, and any other gateway payment methods the campaign offers.
 - The [Test Gateway](https://docs.nextcommerce.com/docs/features/payments/gateways/test-gateway#test-transactions) is removed or inactive.
+- If the campaign offers PayPal, its **PayPal Account** setting uses a Live account. If the setting is blank, check the store's [default PayPal account](https://docs.nextcommerce.com/docs/features/payments/paypal#configure-paypal). PayPal accounts are separate from gateway groups.
 
 Follow [campaign hosting](https://developers.nextcommerce.com/docs/campaigns/hosting) for provider settings and rollback. Get approval before deploying, changing domains or publishing. Test a production build on a Development hostname. Confirm HTTPS and checkout before setting the live hostname to Production with launch approval.
 

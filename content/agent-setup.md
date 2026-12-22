@@ -92,7 +92,7 @@ For example, if the offer promises two units at a discount, set the quantity of 
 
 ### 2. Connect the pages
 
-Load the SDK with the campaign key. Check the project's pinned SDK version. Current Page Kit templates use SDK 0.5 with legacy `data-next-bundle-selector` markup. Keep those selectors unless the task is a migration.
+Load the SDK with the campaign key. Check the project's pinned SDK version. Current Page Kit templates use SDK 0.5 with older attribute names, such as `data-next-bundle-selector` and `data-next-bundle-items`. Keep all of the template's existing attribute names unless the task is a migration.
 
 In new 0.5 markup, a selector option specifies package and quantity with `data-next-items` (for example, `1x2` for two of package 1). A standalone add-item action uses `data-next-package-id`. Follow the [loader](https://cart-sdk.nextcommerce.com/latest/attribute-reference/setup/loader-script/), [landing](https://cart-sdk.nextcommerce.com/latest/building-pages/landing-and-presell/), [checkout](https://cart-sdk.nextcommerce.com/latest/building-pages/checkout-page/) and [receipt](https://cart-sdk.nextcommerce.com/latest/building-pages/receipt-page/) guides. To migrate older markup, use the [migration guide](https://cart-sdk.nextcommerce.com/latest/migrating-from-0-4/).
 
@@ -150,9 +150,9 @@ For a clone, record the source commit and list the bindings to replace: campaign
 
 ## If the task includes launch or tracking
 
-A test order can succeed without a live gateway. Before launch, have the operator check the campaign's [Payment Gateway Group](https://docs.nextcommerce.com/docs/features/payments#gateway-group-orchestration) in **Settings → Payments**, or the store default if none is selected. Hold launch until the operator confirms both conditions.
+A test order can succeed without a live gateway. Before launch, have the operator find the **Payment Gateway Group** in the campaign's **Settings**, then review the gateways in that [group](https://docs.nextcommerce.com/docs/features/payments#gateway-group-orchestration) under the store's **Settings → Payments**. Hold launch until the operator confirms both conditions.
 
-- Active live gateways cover the accepted card types and currencies.
+- Active live gateways cover the accepted card types, currencies and any other payment methods the campaign offers, such as PayPal.
 - The [Test Gateway](https://docs.nextcommerce.com/docs/features/payments/gateways/test-gateway#test-transactions) is removed or inactive.
 
 Follow [campaign hosting](https://developers.nextcommerce.com/docs/campaigns/hosting) for provider settings and rollback. Get approval before deploying, changing domains or publishing. Test a production build on a Development hostname. Confirm HTTPS and checkout before setting the live hostname to Production with launch approval.

@@ -106,7 +106,7 @@ A card is retained for future charges when a charge or a [verify](/docs/admin-ap
 - **Store the token from the order response.** After a successful order, save `transactions[].payment_details.card_token`, along with `bankcard_last_four` from the same object to show the customer which card it is. Also save `gateway.id` from that object if you want to [pin the gateway](#gateway-routing) on later charges.
 - **Handle 3DS.** A new order on a stored card follows the same [3DS rules](#3d-secure-3ds2) as the first one. On a 3DS2-enabled gateway, send `payment_return_url` and be ready to redirect the customer.
 - **Tokens belong to one customer.** A stored token can only be charged for the customer who owns it. Sending it on another customer's order returns `This saved card does not belong to the current user.`
-- **Retain without charging.** To store a card without charging it, send `POST /api/admin/transactions/verify/` with `card_token`, `currency`, and `user`. If the verification fails, the request returns an error and the card is not retained.
+- **Retain without charging.** To store a card without charging it, send `POST /api/admin/transactions/verify/` with `card_token`, `currency`, and `user`, then save the `card_token` from the response. If the verification fails, the request returns an error and the card is not retained.
 - **CVV is optional.** `recache_card_cvv` attaches a freshly collected CVV to the stored card before the charge. Leave it out if you did not collect one.
 
 The `test_card` token does not exercise this flow: the order response returns `test_card` again, and no card is stored. To test repeat charges, use the [Test Gateway](/docs/admin-api/guides/testing-guide#test-gateway).

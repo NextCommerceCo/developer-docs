@@ -1,6 +1,6 @@
 <!--
 title: 3. Upsell
-description: A post-purchase offer with colour, size and print pickers: the print goes with the line as properties and a voucher on the option prices it, added to the paid order with acceptUpsell or declined with skipUpsell.
+description: A post-purchase offer with color, size and print pickers: the print goes with the line as properties and a voucher on the option prices it, added to the paid order with acceptUpsell or declined with skipUpsell.
 order: 3
 -->
 <!DOCTYPE html>
@@ -77,10 +77,10 @@ order: 3
 
             <div class="opt">
               <p class="opt-head" id="color-label">
-                <span><span class="opt-name">Colour</span> <span class="opt-value" aria-live="polite" data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span></span>
+                <span><span class="opt-name">Color</span> <span class="opt-value" aria-live="polite" data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span></span>
               </p>
               <div role="group" aria-labelledby="color-label" aria-describedby="color-note" data-next-field="variants.color"></div>
-              <p class="opt-note" id="color-note">A crossed-out colour is sold out in this size.</p>
+              <p class="opt-note" id="color-note">A crossed-out color is sold out in this size.</p>
             </div>
 
             <div class="opt">
@@ -88,7 +88,7 @@ order: 3
                 <p id="size-label"><span class="opt-name">Size</span> <span class="opt-value" aria-live="polite" data-next-each="variants.size"><template><span data-next-show="selected" data-next-query="name"></span></template></span></p>
               </div>
               <div role="group" aria-labelledby="size-label" aria-describedby="size-note" data-next-field="variants.size"></div>
-              <p class="opt-note" id="size-note">A crossed-out size is sold out in this colour.</p>
+              <p class="opt-note" id="size-note">A crossed-out size is sold out in this color.</p>
             </div>
 
             <fieldset class="prints">

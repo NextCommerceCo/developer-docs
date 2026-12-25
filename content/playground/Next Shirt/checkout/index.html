@@ -29,8 +29,8 @@ order: 2
 
     <div class="notice-wrap after-ready" data-next-hide="cart.lines">
       <div class="notice">
-        <h1>Your bag is empty</h1>
-        <p class="lede">Pick a tee and a back print first, then come back to pay.</p>
+        <h1>Your order is empty</h1>
+        <p class="lede">Pick a print and your tees first, then come back to pay.</p>
         <a class="cta" href="/next-shirt/landing/">Back to the tee</a>
       </div>
     </div>
@@ -163,7 +163,10 @@ order: 2
       </main>
 
     <aside class="summary" data-next-show="cart.lines" aria-label="Order summary">
-      <h2>Order summary</h2>
+      <div class="summary-head">
+        <h2>Order summary</h2>
+        <a class="link" href="/next-shirt/landing/#buy">Edit order</a>
+      </div>
       <ul class="lines" data-next-each="cart.lines">
         <template>
         <li class="line">
@@ -232,7 +235,7 @@ order: 2
       <div class="exit" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-text">
         <p class="tag"><b>//</b> Before you go</p>
         <h2 id="exit-title">Take a code with you</h2>
-        <p id="exit-text">Code <code>43BG7CH7</code> takes a discount off every tee in your bag. The amount shows on the bag once the code is on it.</p>
+        <p id="exit-text">Code <code>43BG7CH7</code> takes a discount off every tee in your order. The amount shows in the total once the code is on it.</p>
         <button type="button" class="cta" data-exit-intent-action="apply-coupon" data-coupon-code="43BG7CH7">Apply code 43BG7CH7</button>
         <button type="button" class="ghost" data-exit-intent-action="close">No thanks</button>
       </div>

@@ -15,8 +15,21 @@
   const MAX_BYTES = 8 * 1024 * 1024;
   const TYPES = { 'image/png': 'PNG', 'image/jpeg': 'JPG', 'image/svg+xml': 'SVG', 'image/webp': 'WebP' };
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const MAX_QUANTITY = 10;
-  const TONES = ['grey', 'gray', 'white', 'black', 'green', 'light-blue', 'pink', 'purple', 'yellow', 'orange', 'red'];
+  const TONES = [
+    'gray',
+    'grey',
+    'white',
+    'black',
+    'green',
+    'blue',
+    'light-blue',
+    'pink',
+    'violet',
+    'purple',
+    'yellow',
+    'orange',
+    'red',
+  ];
 
   const store = {
     get(key) {
@@ -126,7 +139,7 @@
     document.body.append(svgEl('svg', { width: 0, height: 0, class: 'k', 'aria-hidden': 'true' }, side('back')));
   }
 
-  /** A small back view of the tee with the line's print, in the row's colour. */
+  /** A small back view of the tee with the line's print, in the row's color. */
   function drawPrint(holder, properties) {
     const code = properties.print_code;
     const key = `${code}|${properties.artwork_ref ?? ''}`;
@@ -150,6 +163,15 @@
     );
   }
 
+  /** Restarts a CSS animation keyed on an attribute. */
+  function replay(el, name) {
+    el.removeAttribute(name);
+    void el.getBoundingClientRect();
+    el.setAttribute(name, '');
+  }
+
+  let shownPrint;
+
   function showOnMockups(pick) {
     const design = designOf(pick.code);
     const src = pick.code === CUSTOM ? artworkUrl(pick.ref) : '';
@@ -161,6 +183,9 @@
       if (src) image.setAttribute('href', src);
       image.style.display = src ? '' : 'none';
     }
+    const key = `${pick.code}|${pick.ref ?? ''}`;
+    if (shownPrint && shownPrint !== key) for (const el of $$('.mock, .stage')) replay(el, 'data-inking');
+    shownPrint = key;
     for (const el of $$('[data-print-name]')) el.textContent = design ? design.name : 'Your artwork';
     for (const el of $$('[data-print-code]')) el.textContent = pick.code;
     for (const plate of $$('[data-print-pick]'))
@@ -199,6 +224,7 @@
         $('[data-print-filename]', root).textContent = custom.artwork;
       }
       showOnMockups(pick);
+      document.dispatchEvent(new Event('print:change'));
       store.set(key, pick);
       if (custom) store.set(`${key}:own`, custom);
       else store.drop(`${key}:own`);
@@ -259,75 +285,139 @@
     return { choose, current: () => pick };
   }
 
-  /* Bag: one cart group per package and print, so two prints of one tee stay two lines. */
+  /*
+   * Tees: every unit of the picked pack is a slot with its own color and size. The one print is written
+   * into each slot's property inputs. Slots belong to one pack size, so a tee's color and size are kept
+   * here and carried to the pack just picked: a tee keeps its choices when the pack grows or shrinks.
+   */
 
-  const groupOf = (packageId, properties = {}) =>
-    `print:${packageId}:${properties.print_code ?? ''}:${properties.artwork_ref ?? ''}`;
-  const same = (a = {}, b = {}) =>
-    JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+  function tees(config) {
+    const selectorEl = $('[data-next-selector]:has([data-next-slots])');
+    if (!selectorEl) return;
+    const selectorId = selectorEl.getAttribute('data-next-selector');
+    const CODES = ['color', 'size'];
+    const asked = new Map();
+    const kept = [];
+    let next;
+    let busy = false;
+    let carrying = false;
+    let shownOption;
+    let active = 0;
+    let clicked;
+    let queued = false;
 
-  function setLine(next, line, quantity) {
-    const id = groupOf(line.package_id, line.properties);
-    if (quantity <= 0) return next.actions.setGroup(id, null);
-    const properties = line.properties && Object.keys(line.properties).length ? { properties: line.properties } : {};
-    return next.actions.setGroup(id, { lines: [{ packageId: line.package_id, quantity, ...properties }] });
-  }
+    const valueOf = (row, code) => $(`[data-next-variant="${code}"] [data-next-selected]`, row);
 
-  function bindAdd(next, config) {
-    const status = $('[data-print-status]');
-    for (const button of $$('[data-print-add]')) {
-      button.disabled = false;
-      button.addEventListener('click', async () => {
-        if (button.getAttribute('aria-busy') === 'true') return;
-        button.setAttribute('aria-busy', 'true');
-        try {
-          const selector = await next.query(`selector.${button.dataset.printAdd}`);
-          const picked = selector?.lines?.[0];
-          if (!picked) return;
-          const properties = picked.properties ?? propertiesOf(config.current());
-          const inCart = next
-            .snapshot()
-            .cart.lines.find((l) => l.package_id === picked.package_id && same(l.properties, properties));
-          const quantity = (inCart?.quantity ?? 0) + 1;
-          if (quantity > MAX_QUANTITY) {
-            if (status) status.textContent = `The bag holds up to ${MAX_QUANTITY} of one tee and print.`;
-            return;
-          }
-          await setLine(next, { package_id: picked.package_id, properties }, quantity);
-          if (status) status.textContent = `Added: ${picked.variant_title ?? 'tee'} with ${properties.print}.`;
-        } finally {
-          button.removeAttribute('aria-busy');
+    const writePrint = (row, properties) => {
+      const key = `${properties.print_code}|${properties.artwork_ref ?? ''}`;
+      if (row.dataset.print === key) return;
+      row.dataset.print = key;
+      const inputs = $$('[data-next-field^="properties."]', row);
+      for (const input of inputs)
+        input.value = properties[input.getAttribute('data-next-field').slice('properties.'.length)] ?? '';
+      inputs[0]?.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    /** A tee's color or size carried to the pack just picked; one request at a time, three tries a value. */
+    const carry = (optionId, index, code, value) => {
+      const key = `${optionId}:${index}:${code}:${value}`;
+      const tries = asked.get(key) ?? 0;
+      if (busy || tries >= 3) return tries < 3;
+      asked.set(key, tries + 1);
+      busy = true;
+      next.actions
+        .selectVariant({ selector_id: selectorId, option_id: optionId, slot_index: index, code, value })
+        .finally(() => {
+          busy = false;
+          schedule();
+        });
+      return true;
+    };
+
+    const sync = () => {
+      const properties = propertiesOf(config.current());
+      const packs = $$('[data-next-option]', selectorEl);
+      const picked = packs.find((pack) => pack.hasAttribute('data-next-selected'));
+      const rows = picked ? $$('.slot', picked) : [];
+      const optionId = picked?.getAttribute('data-next-option');
+      if (optionId !== shownOption) {
+        if (shownOption) {
+          carrying = true;
+          replay(picked.parentElement, 'data-fresh');
         }
+        shownOption = optionId;
+        asked.clear();
+      }
+      let waiting = false;
+      rows.forEach((row, index) => {
+        if (next) writePrint(row, properties);
+        const tone = valueOf(row, 'color')?.getAttribute('data-next-value');
+        if (tone && row.dataset.tone !== tone) row.dataset.tone = tone;
+        drawPrint($('.slot-thumb', row), properties);
+        for (const code of CODES) {
+          const group = $(`[data-next-field="variants.${code}"]`, row);
+          const label = `Tee ${index + 1} ${code}`;
+          if (group && group.getAttribute('aria-label') !== label) group.setAttribute('aria-label', label);
+          const has = valueOf(row, code)?.dataset.nextValueRaw;
+          const want = kept[index]?.[code];
+          if (!has) waiting = true;
+          else if (next && carrying && want && want !== has) waiting = carry(optionId, index, code, want) || waiting;
+          else if (!carrying) (kept[index] ??= {})[code] = has;
+        }
+        row.toggleAttribute('data-active', index === Math.min(active, rows.length - 1));
+      });
+      if (carrying && next && !waiting && !busy) {
+        carrying = false;
+        schedule();
+      }
+      const shown = rows[Math.min(active, rows.length - 1)]?.dataset.tone;
+      if (shown && document.body.dataset.tone !== shown) document.body.dataset.tone = shown;
+      if (clicked && Date.now() - clicked.at < 1500 && document.activeElement === document.body)
+        $(`[data-next-variant="${clicked.code}"] [data-next-value="${clicked.value}"]`, rows[clicked.index])?.focus();
+    };
+
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        sync();
       });
     }
-  }
 
-  function bindBag(next) {
-    document.addEventListener('click', (e) => {
-      const button = e.target.closest('[data-line-step], [data-line-remove]');
-      const row = button?.closest('.line');
+    const noteRow = (e) => {
+      const row = e.target.closest?.('.slot');
       if (!row) return;
-      const line =
-        next.snapshot().cart.lines[[...row.parentElement.children].filter((el) => el.matches('.line')).indexOf(row)];
-      if (!line) return;
-      const quantity = button.hasAttribute('data-line-remove') ? 0 : line.quantity + Number(button.dataset.lineStep);
-      if (quantity > MAX_QUANTITY || (quantity < 1 && !button.hasAttribute('data-line-remove'))) return;
-      void setLine(next, line, quantity);
+      active = $$('.slot', row.parentElement).indexOf(row);
+      const button = e.type === 'click' && e.target.closest('[data-next-value]');
+      const code = button ? button.parentElement.getAttribute('data-next-variant') : '';
+      if (code) clicked = { index: active, code, value: button.getAttribute('data-next-value'), at: Date.now() };
+      schedule();
+    };
+    selectorEl.addEventListener('focusin', noteRow);
+    selectorEl.addEventListener('click', noteRow, true);
+    document.addEventListener('print:change', schedule);
+    new MutationObserver(schedule).observe(selectorEl, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['data-next-selected'],
     });
+    ready((sdk) => {
+      next = sdk;
+      schedule();
+    });
+    sync();
   }
 
-  /* Lines: the tee's colour and its print on every bag, summary and receipt row */
+  /* Lines: the tee's color and its print on every bag, summary and receipt row */
 
   function dressRow(row, properties) {
     const variant = $('.line-variant', row)?.textContent ?? '';
     const parts = variant.split('/').map((part) => slug(part.trim()));
     const tone = TONES.find((name) => parts.includes(name));
     if (tone && row.dataset.tone !== tone) row.dataset.tone = tone;
-    const quantity = Number($('[data-line-quantity]', row)?.textContent);
-    const less = $('[data-line-step="-1"]', row);
-    const more = $('[data-line-step="+1"]', row);
-    if (less && less.disabled !== quantity <= 1) less.disabled = quantity <= 1;
-    if (more && more.disabled !== quantity >= MAX_QUANTITY) more.disabled = quantity >= MAX_QUANTITY;
     const holder = $('.line-thumb', row);
     if (holder && properties?.print_code) drawPrint(holder, properties);
   }
@@ -440,9 +530,9 @@
       $('.exit-intent-popup button')?.focus();
     });
     next.on('promotion.clicked', (promotion) => {
-      const status = $('[data-print-status]') ?? $('[data-exit-status]');
+      const status = $('[data-exit-status]');
       if (promotion.type === 'exit_intent' && promotion.coupon_code && status)
-        status.textContent = `Code ${promotion.coupon_code} is saved: its discount shows on the bag.`;
+        status.textContent = `Code ${promotion.coupon_code} is saved: its discount shows in the total.`;
     });
     next.on('promotion.closed', (promotion) => {
       if (promotion.type !== 'exit_intent') return;
@@ -463,6 +553,8 @@
       $(plate.dataset.printGo || '#buy')?.scrollIntoView();
     });
 
+  if (config) tees(config);
+
   const cartLists = $$('[data-next-each="cart.lines"]');
   if (cartLists.length) dressLists(cartLists, (row) => rowProperties(row));
   const receipt = $('[data-next-each="order.lines"]');
@@ -470,8 +562,6 @@
   else claimOrder();
 
   ready((next) => {
-    if (config) bindAdd(next, config);
-    if (cartLists.length) bindBag(next);
     if ($('form[data-next-checkout]')) rememberCart(next);
     if (orderRef && config)
       next.on('upsell.accepted', () => {

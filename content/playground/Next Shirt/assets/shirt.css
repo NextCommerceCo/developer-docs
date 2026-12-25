@@ -11,9 +11,9 @@
   --field: #f1f1ec;
   --field-ink: #111112;
   --danger: #ff7b6e;
-  --c: #29292c;
-  --on: #f1f1ec;
-  --shade: brightness(0.78) contrast(3);
+  --c: #2fae4f;
+  --on: #141414;
+  --shade: none;
   --wrap: 1360px;
   --gutter: clamp(16px, 4vw, 44px);
   --sans:

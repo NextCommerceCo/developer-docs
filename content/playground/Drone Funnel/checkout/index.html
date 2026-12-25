@@ -8,23 +8,23 @@ order: 2
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <title>Checkout · Drone Hawk</title>
     <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
     <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.3/dist/loader.js" data-campaign="LLbBgtusfE2zopDcjnOY9NbrlN690zSjuedqQ04J"></script>
   </head>
   <body>
-    <header class="top">
+    <header class="top top--line">
       <a class="brand" href="/drone-funnel/landing/">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="3" /><circle cx="19" cy="6" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m7.5 8.5 9 7m0-7-9 7" /></svg>
         Drone Hawk
       </a>
       <nav aria-label="Funnel steps">
         <ol class="steps">
-          <li><span class="n">1</span>Landing</li>
-          <li aria-current="step"><span class="n">2</span>Checkout</li>
-          <li><span class="n">3</span>Upsell</li>
-          <li><span class="n">4</span>Thank you</li>
+          <li><span class="n">01</span><span class="t">Landing</span></li>
+          <li aria-current="step"><span class="n">02</span><span class="t">Checkout</span></li>
+          <li><span class="n">03</span><span class="t">Upsell</span></li>
+          <li><span class="n">04</span><span class="t">Thank you</span></li>
         </ol>
       </nav>
     </header>
@@ -39,7 +39,7 @@ order: 2
 
     <div class="page page--checkout" data-next-show="cart.lines">
       <main>
-        <p class="eyebrow">Checkout</p>
+        <p class="eyebrow"><b>02</b> Checkout</p>
         <h1>Almost airborne</h1>
 
         <form class="form" data-next-checkout data-next-go="/drone-funnel/upsell/">
@@ -49,7 +49,7 @@ order: 2
           </div>
 
           <section>
-            <h2>Contact</h2>
+            <h2><span class="sec-n" aria-hidden="true">01</span>Contact</h2>
             <div class="row">
               <div class="form-group">
                 <label for="co-email">Email</label>
@@ -79,7 +79,7 @@ order: 2
           </section>
 
           <section>
-            <h2>Shipping address</h2>
+            <h2><span class="sec-n" aria-hidden="true">02</span>Shipping address</h2>
             <div data-next-address="shipping"></div>
           </section>
 
@@ -92,7 +92,7 @@ order: 2
           </section>
 
           <section>
-            <h2>Shipping method</h2>
+            <h2><span class="sec-n" aria-hidden="true">03</span>Shipping method</h2>
             <div class="stack" role="group" aria-label="Shipping method">
             <button type="button" class="card card--ship" data-next-action="setShipping" data-next-shipping-id="1">
               <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
@@ -118,7 +118,7 @@ order: 2
           </section>
 
           <section>
-            <h2>Payment</h2>
+            <h2><span class="sec-n" aria-hidden="true">04</span>Payment</h2>
             <div data-next-payment class="methods">
             <div class="method">
               <label class="method-head">

@@ -119,7 +119,7 @@
     return el;
   };
   const TEE = { width: 864, height: 1152 };
-  const PRINT_AREA = { x: 318, y: 275, width: 236, height: 315 };
+  const PRINT_AREA = { x: 292, y: 290, width: 280, height: 373 };
 
   /** The recoloured tee drawings, for pages whose markup does not carry them. */
   function teeSymbols() {
@@ -157,7 +157,7 @@
       : svgEl('image', { class: 'mock-art', href: src, ...PRINT_AREA, preserveAspectRatio: 'xMidYMid meet' });
     holder.append(
       svgEl('svg', { class: 'print-thumb', viewBox: '22 153 820 848', 'aria-hidden': 'true' }, [
-        svgEl('use', { href: '#tee-back' }),
+        svgEl('use', { href: '#tee-back', ...TEE }),
         print,
       ]),
     );

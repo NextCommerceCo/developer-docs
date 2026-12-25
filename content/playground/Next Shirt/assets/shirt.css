@@ -8,7 +8,7 @@
   --muted: #a6a6a1;
   --acc: #d4ff3f;
   --on-acc: #0a0a0b;
-  --field: #f1f1ec;
+  --field: #d4d4cd;
   --field-ink: #111112;
   --danger: #ff7b6e;
   --c: #2fae4f;
@@ -2161,7 +2161,7 @@ select.next-address-control {
   max-width: calc(100% - 24px);
   margin: 0;
   overflow: hidden;
-  color: #55554f;
+  color: #484843;
   font: 600 11px/1.2 var(--sans);
   letter-spacing: 0;
   text-overflow: ellipsis;
@@ -2172,8 +2172,8 @@ select.next-address-control {
 .next-address-control:placeholder-shown + .next-address-label {
   display: none;
 }
-input::placeholder {
-  color: #5c5c56;
+body input::placeholder {
+  color: #484843;
   opacity: 1;
 }
 input:focus-visible,

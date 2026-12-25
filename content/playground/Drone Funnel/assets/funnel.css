@@ -10,10 +10,10 @@
   --accent-soft: #ff8a5c;
   --on-accent: #0b0806;
   --tint: rgb(255 90 31 / 0.1);
-  --field: #f4f1eb;
+  --field: #d6d2c9;
   --field-ink: #151413;
-  --field-muted: #5d5a54;
-  --field-line: #cfcac1;
+  --field-muted: #4a4741;
+  --field-line: #b4afa5;
   --danger: #ffa193;
   --danger-strong: #d92d20;
   --danger-tint: #2b1512;
@@ -1370,7 +1370,7 @@ select.next-address-control {
 .next-address-control:placeholder-shown + .next-address-label {
   display: none;
 }
-input::placeholder {
+body input::placeholder {
   color: var(--field-muted);
   opacity: 1;
 }

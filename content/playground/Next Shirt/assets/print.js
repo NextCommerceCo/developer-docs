@@ -415,8 +415,8 @@
 
   function dressRow(row, properties) {
     const variant = $('.line-variant', row)?.textContent ?? '';
-    const parts = variant.split('/').map((part) => slug(part.trim()));
-    const tone = TONES.find((name) => parts.includes(name));
+    const words = `-${slug(variant)}-`;
+    const tone = [...TONES].sort((a, b) => b.length - a.length).find((name) => words.includes(`-${name}-`));
     if (tone && row.dataset.tone !== tone) row.dataset.tone = tone;
     const holder = $('.line-thumb', row);
     if (holder && properties?.print_code) drawPrint(holder, properties);

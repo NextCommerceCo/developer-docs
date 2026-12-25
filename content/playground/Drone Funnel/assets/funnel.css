@@ -1523,9 +1523,10 @@ input[type="radio"] {
   display: flex;
   align-items: center;
 }
-.card-field,
-#pay-expiry {
-  background: #ffffff;
+.card-field {
+  --next-card-background: var(--field);
+  --next-card-color: var(--field-ink);
+  --next-card-placeholder-color: var(--field-muted);
 }
 .alert {
   margin-top: 16px;

@@ -2137,6 +2137,9 @@ select,
 .card-field {
   display: flex;
   align-items: center;
+  --next-card-background: var(--field);
+  --next-card-color: var(--field-ink);
+  --next-card-placeholder-color: #484843;
 }
 .next-address-control {
   padding-top: 18px !important;

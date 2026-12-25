@@ -1,0 +1,98 @@
+<!--
+title: 4. Thank you
+description: The receipt: order number, lines with upsells marked, totals and the shipping address, read from order.*.
+order: 4
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Thank you · Drone Hawk</title>
+    <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.3/dist/loader.js" data-campaign="LLbBgtusfE2zopDcjnOY9NbrlN690zSjuedqQ04J"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/drone-funnel/landing/">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="3" /><circle cx="19" cy="6" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m7.5 8.5 9 7m0-7-9 7" /></svg>
+        Drone Hawk
+      </a>
+      <nav aria-label="Funnel steps">
+        <ol class="steps">
+          <li><span class="n">1</span>Landing</li>
+          <li><span class="n">2</span>Checkout</li>
+          <li><span class="n">3</span>Upsell</li>
+          <li aria-current="step"><span class="n">4</span>Thank you</li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="notice-wrap after-ready" data-next-hide="param.ref_id">
+      <div class="notice">
+        <h1>No order to show yet</h1>
+        <p class="lede">This page shows the order once the checkout has been paid.</p>
+        <a class="cta" href="/drone-funnel/landing/">Start at the landing page</a>
+      </div>
+    </div>
+
+    <main class="narrow" data-next-show="param.ref_id">
+      <p class="eyebrow">Order confirmed</p>
+      <h1>Thank you<span data-next-show="order.user.first_name">, <span data-next-query="order.user.first_name"></span></span></h1>
+      <p class="lede wait">
+        Order <strong data-next-query="order.number" data-next-empty="…"></strong> is on its way to being packed. A confirmation goes to
+        <strong data-next-query="order.user.email" data-next-empty="…"></strong>.
+      </p>
+
+      <section class="receipt" aria-label="Your order">
+        <h2>Your order</h2>
+        <ul class="lines" data-next-each="order.lines">
+          <template>
+            <li class="line">
+              <img data-next-query="image" alt="" width="48" height="48" />
+              <span>
+                <span data-next-query="product_title"></span>
+                <span class="line-qty">× <span data-next-query="quantity"></span></span>
+                <small data-next-show="upsell">Added after checkout</small>
+              </span>
+              <span class="line-price"><span data-next-query="total"></span></span>
+            </li>
+          </template>
+        </ul>
+        <div class="totals">
+          <div class="t-row">
+            <span>Shipping<span data-next-show="order.shipping_method.name"> · <span data-next-query="order.shipping_method.name"></span></span></span>
+            <span data-next-show="order.shipping_method.price > 0" data-next-query="order.shipping_method.price"></span>
+            <span data-next-hide="order.shipping_method.price > 0">Free</span>
+          </div>
+          <div class="t-row discount" data-next-show="order.total_discount > 0">
+            <span>Discount</span>
+            <span>−<span data-next-query="order.total_discount"></span></span>
+          </div>
+          <div class="t-row" data-next-show="order.tax > 0">
+            <span>Tax</span>
+            <span data-next-query="order.tax"></span>
+          </div>
+          <div class="t-row t-total">
+            <span>Total</span>
+            <span data-next-query="order.total" data-next-empty="…"></span>
+          </div>
+        </div>
+      </section>
+
+      <dl class="meta">
+        <div>
+          <dt>Ships to</dt>
+          <dd data-next-query="order.shipping_address" data-next-empty="…"></dd>
+        </div>
+        <div>
+          <dt>Confirmation sent to</dt>
+          <dd data-next-query="order.user.email" data-next-empty="…"></dd>
+        </div>
+      </dl>
+
+      <a class="ghost again" href="/drone-funnel/landing/?reset=1">Start again</a>
+    </main>
+  </body>
+</html>

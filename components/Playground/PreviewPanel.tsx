@@ -12,6 +12,7 @@ interface PreviewPanelProps {
   previewWidth: number | null;
   onPreviewWidthChange: (w: number | null) => void;
   onExpandToggle?: () => void;
+  onNavigate?: (url: URL) => void;
   expanded?: boolean;
   code?: string;
   layout?: string;
@@ -25,6 +26,7 @@ export function PreviewPanel({
   previewWidth,
   onPreviewWidthChange,
   onExpandToggle,
+  onNavigate,
   expanded,
 }: PreviewPanelProps) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -149,6 +151,12 @@ export function PreviewPanel({
               key={`${iframeSrc}#${reloadNonce}`}
               src={iframeSrc}
               title="Preview"
+              onLoad={(e) => {
+                try {
+                  const href = e.currentTarget.contentWindow?.location.href;
+                  if (href) onNavigate?.(new URL(href));
+                } catch {}
+              }}
               className="w-full h-full border-0 rounded"
               style={isDragging || resizing ? { pointerEvents: 'none' } : undefined}
             />

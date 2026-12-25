@@ -1,0 +1,223 @@
+<!--
+title: 2. Checkout
+description: One-page checkout: contact, address, shipping method, express buttons, payment, coupon and the order summary.
+order: 2
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Checkout · Drone Hawk</title>
+    <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.3/dist/loader.js" data-campaign="LLbBgtusfE2zopDcjnOY9NbrlN690zSjuedqQ04J"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/drone-funnel/landing/">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="3" /><circle cx="19" cy="6" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m7.5 8.5 9 7m0-7-9 7" /></svg>
+        Drone Hawk
+      </a>
+      <nav aria-label="Funnel steps">
+        <ol class="steps">
+          <li><span class="n">1</span>Landing</li>
+          <li aria-current="step"><span class="n">2</span>Checkout</li>
+          <li><span class="n">3</span>Upsell</li>
+          <li><span class="n">4</span>Thank you</li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="notice-wrap after-ready" data-next-hide="cart.lines">
+      <div class="notice">
+        <h1>Your cart is empty</h1>
+        <p class="lede">Pick a kit first, then come back to pay.</p>
+        <a class="cta" href="/drone-funnel/landing/">Back to the landing page</a>
+      </div>
+    </div>
+
+    <div class="page page--checkout" data-next-show="cart.lines">
+      <main>
+        <p class="eyebrow">Checkout</p>
+        <h1>Almost airborne</h1>
+
+        <form class="form" data-next-checkout data-next-go="/drone-funnel/upsell/">
+          <div data-next-express>
+            <p class="express-title">Express checkout</p>
+            <p class="divider">or fill in your details</p>
+          </div>
+
+          <section>
+            <h2>Contact</h2>
+            <div class="row">
+              <div class="form-group">
+                <label for="co-email">Email</label>
+                <input id="co-email" type="email" autocomplete="email" required data-next-field="email" />
+                <p class="field-error" data-next-query="checkout.errors.email"></p>
+              </div>
+            </div>
+            <div class="row row--split">
+              <div class="form-group">
+                <label for="co-first">First name</label>
+                <input id="co-first" autocomplete="given-name" required data-next-field="first_name" />
+                <p class="field-error" data-next-query="checkout.errors.first_name"></p>
+              </div>
+              <div class="form-group">
+                <label for="co-last">Last name</label>
+                <input id="co-last" autocomplete="family-name" required data-next-field="last_name" />
+                <p class="field-error" data-next-query="checkout.errors.last_name"></p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="co-phone">Phone (optional)</label>
+                <input id="co-phone" type="tel" autocomplete="tel" data-next-field="phone" />
+                <p class="field-error" data-next-query="checkout.errors.phone"></p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>Shipping address</h2>
+            <div data-next-address="shipping"></div>
+          </section>
+
+          <section>
+            <label class="check">
+              <input type="checkbox" data-next-field="billing_same_as_shipping" checked />
+              <span>Use shipping address as billing address</span>
+            </label>
+            <div class="billing-body" data-next-address="billing"></div>
+          </section>
+
+          <section>
+            <h2>Shipping method</h2>
+            <div class="stack" role="group" aria-label="Shipping method">
+            <button type="button" class="card card--ship" data-next-action="setShipping" data-next-shipping-id="1">
+              <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+              <span class="card-main">
+                <span class="card-title">Standard</span>
+                <span class="card-desc">Tracked delivery</span>
+              </span>
+              <span class="card-price">
+                <span class="price on" data-next-show="cart.shipping_method.id == 1" data-next-query="cart.shipping_method.price"></span>
+              </span>
+            </button>
+            <button type="button" class="card card--ship" data-next-action="setShipping" data-next-shipping-id="2">
+              <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+              <span class="card-main">
+                <span class="card-title">Express</span>
+                <span class="card-desc">Priority handling and delivery</span>
+              </span>
+              <span class="card-price">
+                <span class="price on" data-next-show="cart.shipping_method.id == 2" data-next-query="cart.shipping_method.price"></span>
+              </span>
+            </button>
+            </div>
+          </section>
+
+          <section>
+            <h2>Payment</h2>
+            <div data-next-payment class="methods">
+            <div class="method">
+              <label class="method-head">
+                <input type="radio" data-next-field="payment_method" value="card_token" checked />
+                Card
+                <span class="icons"><img src="/drone-funnel/assets/cards/visa.svg" alt="Visa" width="35" height="22" /><img src="/drone-funnel/assets/cards/mastercard.svg" alt="Mastercard" width="35" height="22" /><img src="/drone-funnel/assets/cards/american-express.svg" alt="American Express" width="35" height="22" /><img src="/drone-funnel/assets/cards/discover.svg" alt="Discover" width="35" height="22" /></span>
+              </label>
+              <div class="method-body" data-next-show="checkout.payment_method == card_token">
+                <div class="row">
+                  <div class="form-group">
+                    <span class="label" id="pay-number">Card number</span>
+                    <div data-next-field="card.number" class="card-field" role="group" aria-labelledby="pay-number"></div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group">
+                    <label for="pay-expiry">Expiry date</label>
+                    <input id="pay-expiry" data-next-field="card.expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" />
+                  </div>
+                  <div class="form-group">
+                    <span class="label" id="pay-cvv">Security code</span>
+                    <div data-next-field="card.cvv" class="card-field" role="group" aria-labelledby="pay-cvv"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="method">
+              <label class="method-head">
+                <input type="radio" data-next-field="payment_method" value="paypal" />
+                PayPal
+                <span class="icons"><img src="/drone-funnel/assets/cards/paypal.svg" alt="" width="35" height="22" /></span>
+              </label>
+              <p class="method-body" data-next-show="checkout.payment_method == paypal">
+                After you select Pay now, you finish the payment at PayPal.
+              </p>
+            </div>
+            </div>
+            <p class="alert" role="alert" data-next-query="checkout.errors.payment"></p>
+          </section>
+
+          <button type="submit" class="cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg> Pay now</button>
+          <p class="demo-note">This is a demo store: <a href="https://developers.nextcommerce.com/docs/testing">test cards</a> work, and no money moves.</p>
+        </form>
+      </main>
+
+    <aside class="summary" data-next-show="cart.lines" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <ul class="lines" data-next-each="cart.lines">
+        <template>
+          <li class="line">
+            <img data-next-query="image" alt="" width="48" height="48" />
+            <span>
+              <span data-next-query="product_title"></span>
+              <span class="line-qty">× <span data-next-query="quantity"></span></span>
+            </span>
+            <span class="line-price">
+              <s data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+              <span data-next-query="total"></span>
+            </span>
+          </li>
+        </template>
+      </ul>
+
+      <form class="coupon" data-next-action="applyCoupon">
+        <input data-next-field="code" aria-label="Discount code" placeholder="Discount code" autocomplete="off" />
+        <button class="ghost">Apply</button>
+      </form>
+      <p class="field-error" role="alert" data-next-query="errors.code"></p>
+      <ul class="coupons" data-next-each="cart.coupons" aria-label="Applied codes">
+        <template>
+          <li><span data-next-query="value"></span> <button type="button" data-next-action="removeCoupon">Remove</button></li>
+        </template>
+      </ul>
+
+      <div class="totals">
+        <div class="t-row">
+          <span>Subtotal</span>
+          <span data-next-query="cart.subtotal"></span>
+        </div>
+        <div class="discounts" data-next-each="cart.discounts">
+          <template>
+            <div class="t-row discount">
+              <span data-next-query="name"></span>
+              <span>−<span data-next-query="amount"></span></span>
+            </div>
+          </template>
+        </div>
+        <div class="t-row">
+          <span>Shipping</span>
+          <span data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
+          <span data-next-show="cart.shipping_method.price == 0">Free</span>
+        </div>
+        <div class="t-row t-total">
+          <span>Total</span>
+          <span data-next-query="cart.total" data-next-empty="…"></span>
+        </div>
+      </div>
+      <p class="t-note">Charged in the currency shown.</p>
+    </aside>
+    </div>
+  </body>
+</html>

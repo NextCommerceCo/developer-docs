@@ -22,6 +22,7 @@ export function buildPreviewUrl(
   userHtml: string,
   config: Config,
   fullPage = false,
+  orderRef: string | null = null,
 ): string {
   const slashIdx = exampleId.indexOf('/');
   const category = slashIdx === -1 ? '' : exampleId.slice(0, slashIdx);
@@ -35,6 +36,7 @@ export function buildPreviewUrl(
   // index.html — `next dev` serves public/ files at their exact path only, so a
   // bare directory URL 404s. A verbatim document has no `code` override.
   if (fullPage) {
+    if (orderRef) params.set('ref_id', orderRef);
     return `/preview/${slugCategory(category)}/${name}/index.html?${params}`;
   }
 
@@ -45,6 +47,16 @@ export function buildPreviewUrl(
   if (userHtml !== exampleCode) params.set('code', encodeCode(userHtml));
 
   return `${path}?${params}`;
+}
+
+/** The example a preview URL shows, for a full-site page the visitor navigated to. */
+export function exampleIdOfPreview(pathname: string, ids: string[]): string | undefined {
+  const page = pathname.match(/^\/preview\/([^/]+)\/([^/]+)\/index\.html$/);
+  if (!page) return undefined;
+  return ids.find((id) => {
+    const slash = id.indexOf('/');
+    return slugCategory(id.slice(0, slash)) === page[1] && id.slice(slash + 1) === page[2];
+  });
 }
 
 export function encodeCode(code: string): string {

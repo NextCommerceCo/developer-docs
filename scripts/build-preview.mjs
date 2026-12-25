@@ -272,14 +272,14 @@ function buildSite(catDir, category) {
   for (const file of textFiles) {
     const raw = readFileSync(file, 'utf-8');
     let out = raw;
-    // 1. inter-page links `/<base>/<page>/` → `/preview/<slug>/<page>/index.html`
+    // `/<base>/...` → `/preview/<slug>/...`, then page links `…/<page>/` → `…/<page>/index.html`.
+    // Rebased once, so a base equal to its slug is not prefixed twice.
+    out = out.split(fromPrefix).join(toPrefix);
     for (const page of pages) {
       out = out
-        .split(`${fromPrefix}/${page}/`)
+        .split(`${toPrefix}/${page}/`)
         .join(`${toPrefix}/${page}/index.html`);
     }
-    // 2. everything else `/<base>/...` → `/preview/<slug>/...` (assets)
-    out = out.split(fromPrefix).join(toPrefix);
     if (out !== raw) writeFileSync(file, out);
   }
 

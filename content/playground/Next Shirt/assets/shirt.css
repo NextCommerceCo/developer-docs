@@ -3003,3 +3003,38 @@ input[type="radio"] {
 .pack[data-next-selected] .pack-total {
   display: block;
 }
+
+/* Address suggestions: the SDK draws the list under the address field */
+body .pac-container-nextcommerce {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+body .pac-container-nextcommerce::before {
+  border-bottom-color: var(--line-strong);
+  color: var(--muted);
+  letter-spacing: 0.14em;
+}
+body .pac-item-nextcommerce {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 0 !important;
+  background: transparent;
+}
+body .pac-item-nextcommerce .pac-item-query {
+  color: var(--ink);
+}
+body .pac-item-nextcommerce:hover,
+body .pac-item-nextcommerce--active {
+  background: var(--acc);
+}
+body .pac-item-nextcommerce:hover .pac-item-query,
+body .pac-item-nextcommerce--active .pac-item-query {
+  color: var(--on-acc);
+}
+body .pac-container-nextcommerce .pac-close-button {
+  color: var(--muted) !important;
+}

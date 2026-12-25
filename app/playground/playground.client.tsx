@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PlaygroundExample } from '@/lib/playground';
-import { ConfigModal } from '@/components/Playground/ConfigModal';
 import { Sidebar } from '@/components/Playground/Sidebar';
 import { TopBar } from '@/components/Playground/TopBar';
 import { EditorPanel } from '@/components/Playground/EditorPanel';
@@ -14,6 +13,7 @@ import {
 import { useDarkMode } from '@/hooks/useDarkMode';
 import { usePlaygroundState } from '@/hooks/usePlaygroundState';
 import { usePreviewUpdater } from '@/hooks/usePreviewUpdater';
+import { CONFIG_STORAGE_KEY } from '@/lib/playground/constants';
 import type { Config } from '@/lib/playground/types';
 
 export function PlaygroundClient({
@@ -93,19 +93,25 @@ export function PlaygroundClient({
     } else {
       url.searchParams.delete('code');
     }
-    if (state.config.sdkHost) url.searchParams.set('sdkHost', state.config.sdkHost);
-    if (state.config.sdkVersion) url.searchParams.set('sdkVersion', state.config.sdkVersion);
+    if (state.config.debug) url.searchParams.set('debug', '1');
+    else url.searchParams.delete('debug');
     navigator.clipboard.writeText(url.toString()).then(() => {
       actions.setCopied(true);
       setTimeout(() => actions.setCopied(false), 2000);
     });
   }, [state, actions]);
 
-  // Handle config save
-  const handleSaveConfig = useCallback(
-    (newConfig: Config) => {
-      actions.setConfig(newConfig);
-      localStorage.setItem('next-playground-config', JSON.stringify(newConfig));
+  const handleDebugChange = useCallback(
+    (debug: boolean) => {
+      const config: Config = { debug };
+      actions.setConfig(config);
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
+      // A `debug` param in the address bar would win over the saved choice on reload.
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('debug')) {
+        url.searchParams.delete('debug');
+        window.history.replaceState({}, '', url.toString());
+      }
     },
     [actions],
   );
@@ -143,7 +149,8 @@ export function PlaygroundClient({
         onMenuOpen={() => setMobileSidebarOpen(true)}
         onReset={() => handleSelectExample(state.currentExample)}
         onShare={handleShare}
-        onConfigOpen={() => actions.setShowConfig(true)}
+        debug={state.config.debug}
+        onDebugChange={handleDebugChange}
         copied={state.copied}
       />
 
@@ -194,21 +201,11 @@ export function PlaygroundClient({
             onPreviewWidthChange={actions.setPreviewWidth}
             onExpandToggle={() => actions.setPreviewExpanded(!state.previewExpanded)}
             expanded={state.previewExpanded}
-            config={state.config}
             code={state.code}
             layout={state.layout}
           />
         </div>
       </div>
-
-      {/* Config modal */}
-      {state.showConfig && (
-        <ConfigModal
-          config={state.config}
-          onSave={handleSaveConfig}
-          onClose={() => actions.setShowConfig(false)}
-        />
-      )}
     </div>
   );
 }

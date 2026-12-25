@@ -217,9 +217,9 @@
       if (bound) Object.values(fields)[0]?.dispatchEvent(new Event('change', { bubbles: true }));
       const radio = $(`input[data-print-radio][value="${pick.code}"]`, root);
       if (radio) radio.checked = true;
-      own.hidden = !custom;
-      fileBox.hidden = !custom;
-      if (custom) {
+      if (own) own.hidden = !custom;
+      if (fileBox) fileBox.hidden = !custom;
+      if (custom && own) {
         $('[data-print-own-img]', root).src = artworkUrl(custom.ref);
         $('[data-print-filename]', root).textContent = custom.artwork;
       }
@@ -258,20 +258,20 @@
         file.value = '';
       } else if (e.target.matches('input[type="radio"][data-print-radio]')) choose(e.target.value);
     });
-    $('[data-print-replace]', root).addEventListener('click', () => file.click());
-    $('[data-print-remove]', root).addEventListener('click', () => {
+    $('[data-print-replace]', root)?.addEventListener('click', () => file.click());
+    $('[data-print-remove]', root)?.addEventListener('click', () => {
       custom = null;
       if (pick.code === CUSTOM) pick = { code: DESIGNS[0].code };
       render();
       file.focus();
     });
     for (const type of ['dragenter', 'dragover'])
-      drop.addEventListener(type, (e) => {
+      drop?.addEventListener(type, (e) => {
         e.preventDefault();
         drop.toggleAttribute('data-over', true);
       });
     for (const type of ['dragleave', 'drop'])
-      drop.addEventListener(type, (e) => {
+      drop?.addEventListener(type, (e) => {
         e.preventDefault();
         drop.toggleAttribute('data-over', false);
         if (type === 'drop') void take(e.dataTransfer?.files[0]);
@@ -372,6 +372,8 @@
       }
       const shown = rows[Math.min(active, rows.length - 1)]?.dataset.tone;
       if (shown && document.body.dataset.tone !== shown) document.body.dataset.tone = shown;
+      const shot = $('.offer-shot');
+      if (shown && shot && shot.dataset.tone !== shown) shot.dataset.tone = shown;
       if (clicked && Date.now() - clicked.at < 1500 && document.activeElement === document.body)
         $(`[data-next-variant="${clicked.code}"] [data-next-value="${clicked.value}"]`, rows[clicked.index])?.focus();
     };
@@ -567,7 +569,10 @@
       next.on('upsell.accepted', () => {
         const kept = claimOrder();
         const properties = propertiesOf(config.current());
-        store.set(`ns:prints:${orderRef}`, [...kept, printed({ quantity: 1, properties }, true)]);
+        const added = $$('[data-next-option][data-next-selected] .slot').map(() =>
+          printed({ quantity: 1, properties }, true),
+        );
+        store.set(`ns:prints:${orderRef}`, [...kept, ...added]);
       });
     exitOffer(next);
   });

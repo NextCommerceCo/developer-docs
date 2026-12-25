@@ -2500,8 +2500,11 @@ input[type="radio"] {
   gap: 22px;
   padding: 24px;
 }
-.offer-body h2 {
+.offer-body h2:not(.step-head) {
   font-size: 32px;
+}
+.offer-body .step-head {
+  font-size: 12px;
 }
 .offer-code {
   display: flex;
@@ -2985,4 +2988,18 @@ input[type="radio"] {
     top: 60px;
     align-self: start;
   }
+}
+
+/* Upsell: more tees of the order's print */
+.packs-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pack-total {
+  display: none;
+  grid-row: 4;
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+.pack[data-next-selected] .pack-total {
+  display: block;
 }

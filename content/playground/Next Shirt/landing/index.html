@@ -15,7 +15,7 @@ order: 1
   </head>
   <body>
     <header class="top">
-      <a class="brand" href="/next-shirt/landing/">Next Shirt</a>
+      <a class="brand" href="/next-shirt/landing/" aria-label="Next Shirt"><i>Next</i><b>Shirt</b></a>
       <nav aria-label="Funnel steps">
         <ol class="steps">
           <li aria-current="step"><span class="n">01</span><span class="t">Landing</span></li>
@@ -27,74 +27,132 @@ order: 1
     </header>
 
     <main>
-      <div class="pdp" data-next-selector="shirt" data-next-defer>
-        <div class="gallery" role="region" aria-label="Product photos" tabindex="0">
-          <figure class="shot shot--main">
-            <img data-next-query="lines.0.image" alt="Next T-Shirt in the colour you picked" width="800" height="800" fetchpriority="high" />
-            <figcaption data-next-query="lines.0.variant_title"></figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="/next-shirt/assets/img/gallery-1.webp" alt="" width="960" height="1200" />
-          </figure>
-          <figure class="shot">
-            <img src="/next-shirt/assets/img/gallery-2.webp" alt="" width="960" height="1200" loading="lazy" />
-          </figure>
+      <div class="shop">
+        <div class="pdp" data-next-selector="shirt" data-next-defer>
+          <div class="stage">
+            <div class="stage-art">
+              <img class="stage-photo" src="/next-shirt/assets/img/hero.webp" alt="A model in a relaxed cotton T-shirt looks back over her shoulder in front of a sand-coloured studio backdrop" width="853" height="1280" fetchpriority="high" />
+              <svg class="stage-word" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="392" font-size="544" textLength="1000" lengthAdjust="spacingAndGlyphs">SHIRT</text></svg>
+              <img class="stage-cut" src="/next-shirt/assets/img/hero-cut.webp" alt="" width="853" height="1280" />
+            </div>
+            <p class="stage-label stage-label--a" aria-hidden="true">N&ordm; 01<span>The everyday tee</span></p>
+            <p class="stage-label stage-label--b" aria-hidden="true">240 gsm<span>Cotton jersey</span></p>
+            <a class="stamp" href="#ladder" data-next-show="selector.ladder.options.two.discount_percentage > 0">
+              <span>2 shirts</span>
+              <b data-next-query="selector.ladder.options.two.discount_percentage"></b>
+              <span>off each</span>
+            </a>
+            <figure class="pick">
+              <img data-next-query="lines.0.image" alt="Next T-Shirt in the colour you picked" width="800" height="800" />
+              <figcaption data-next-query="lines.0.variant_title"></figcaption>
+            </figure>
+            <div class="stage-copy">
+              <p class="display">One shirt. <em>Ten colours.</em></p>
+              <ul class="dots" aria-hidden="true">
+                <li data-tone="grey"></li><li data-tone="white"></li><li data-tone="black"></li><li data-tone="green"></li><li data-tone="light-blue"></li><li data-tone="pink"></li><li data-tone="purple"></li><li data-tone="yellow"></li><li data-tone="orange"></li><li data-tone="red"></li>
+              </ul>
+              <a class="cta cta--ink stage-cta" href="#buy">Choose colour and size</a>
+            </div>
+          </div>
+
+          <section class="buy" id="buy" data-next-option="tee" data-next-items="23" data-next-selected aria-labelledby="pdp-title">
+            <div class="buy-head">
+              <p class="eyebrow">Everyday essentials</p>
+              <h1 id="pdp-title" class="keep" data-next-query="lines.0.product_title" data-next-empty="Next T-Shirt">Next T-Shirt</h1>
+              <p class="pdp-price">
+                <span data-next-query="price" data-next-empty="…"></span>
+                <s data-next-show="total_discount > 0" data-next-query="original_price"></s>
+              </p>
+              <p class="lede">A heavyweight cotton jersey tee, cut straight and washed before it ships, so it keeps its shape.</p>
+            </div>
+
+            <div class="opt">
+              <p class="opt-head" id="color-label">
+                <span class="opt-name">Colour</span>
+                <span class="opt-value" aria-live="polite" data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span>
+              </p>
+              <div role="group" aria-labelledby="color-label" aria-describedby="color-note" data-next-field="variants.color"></div>
+              <p class="opt-note" id="color-note">A crossed-out colour is sold out in this size.</p>
+            </div>
+
+            <div class="opt">
+              <div class="opt-head">
+                <p id="size-label">
+                  <span class="opt-name">Size</span>
+                  <span class="opt-value" aria-live="polite" data-next-each="variants.size"><template><span data-next-show="selected" data-next-query="name"></span></template></span>
+                </p>
+                <button type="button" class="link" popovertarget="size-guide">Size guide</button>
+              </div>
+              <div role="group" aria-labelledby="size-label" aria-describedby="size-note" data-next-field="variants.size"></div>
+              <p class="opt-note" id="size-note">A crossed-out size is sold out in this colour.</p>
+            </div>
+
+            <div class="add">
+              <button type="button" class="cta cta--ink" data-next-for="lines.0" data-next-action="addItem">Add to bag</button>
+              <p class="in-bag" role="status" data-next-show="cart.lines">
+                <span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                  <span><span data-next-query="cart.quantity"></span> in your bag</span>
+                </span>
+                <a href="#bag">View bag</a>
+                <a href="/next-shirt/checkout/">Checkout</a>
+              </p>
+            </div>
+          </section>
         </div>
 
-        <section class="buy" data-next-option="tee" data-next-items="23" data-next-selected aria-labelledby="pdp-title">
-          <div>
-            <p class="eyebrow">Everyday essentials</p>
-            <h1 id="pdp-title" class="keep" data-next-query="lines.0.product_title" data-next-empty="Next T-Shirt">Next T-Shirt</h1>
-            <p class="pdp-price">
-              <span data-next-query="price" data-next-empty="…"></span>
-              <s data-next-show="total_discount > 0" data-next-query="original_price"></s>
-            </p>
-          </div>
-          <p class="lede">A heavyweight cotton jersey tee, cut straight and washed before it ships, so it keeps its shape. Ten colours, ten sizes.</p>
+        <aside class="ladder" id="ladder" aria-labelledby="ladder-title" data-next-show="selector.ladder.options.two.total_discount > 0">
+          <h2 id="ladder-title">Add more, <em>pay less for each</em></h2>
+          <ol class="tiers" data-next-selector="ladder" data-next-defer>
+            <li class="tier" data-next-option="one" data-next-items="23" data-next-selected>
+              <span class="tier-n">1</span>
+              <span class="tier-u">shirt</span>
+              <span class="tier-price"><span data-next-query="price" data-next-empty="…"></span> each</span>
+              <span class="tier-save" data-next-show="discount_percentage > 0">Save <span data-next-query="discount_percentage"></span></span>
+              <span class="tier-here" data-next-show="cart.quantity > 0 && cart.quantity < 2">Your bag</span>
+            </li>
+            <li class="tier" data-next-option="two" data-next-items="23x2">
+              <span class="tier-n">2</span>
+              <span class="tier-u">shirts</span>
+              <span class="tier-price"><span data-next-query="price" data-next-empty="…"></span> each</span>
+              <span class="tier-save" data-next-show="discount_percentage > 0">Save <span data-next-query="discount_percentage"></span></span>
+              <span class="tier-here" data-next-show="cart.quantity > 1 && cart.quantity < 3">Your bag</span>
+            </li>
+            <li class="tier" data-next-option="three" data-next-items="23x3">
+              <span class="tier-n">3</span>
+              <span class="tier-u">shirts</span>
+              <span class="tier-price"><span data-next-query="price" data-next-empty="…"></span> each</span>
+              <span class="tier-save" data-next-show="discount_percentage > 0">Save <span data-next-query="discount_percentage"></span></span>
+              <span class="tier-here" data-next-show="cart.quantity > 2 && cart.quantity < 4">Your bag</span>
+            </li>
+            <li class="tier" data-next-option="four" data-next-items="23x4">
+              <span class="tier-n">4</span>
+              <span class="tier-u">shirts</span>
+              <span class="tier-price"><span data-next-query="price" data-next-empty="…"></span> each</span>
+              <span class="tier-save" data-next-show="discount_percentage > 0">Save <span data-next-query="discount_percentage"></span></span>
+              <span class="tier-here" data-next-show="cart.quantity >= 4">Your bag</span>
+            </li>
+          </ol>
+          <p class="nudge" role="status">
+            <span data-next-hide="cart.lines">Mix any colours and sizes: every shirt in the bag counts.</span>
+            <span data-next-show="cart.quantity > 0 && cart.quantity < 2">One more shirt brings each one down to <b data-next-query="selector.ladder.options.two.price"></b>.</span>
+            <span data-next-show="cart.quantity > 1 && cart.quantity < 3 && selector.ladder.options.two.price - selector.ladder.options.three.price > 0">One more shirt brings each one down to <b data-next-query="selector.ladder.options.three.price"></b>.</span>
+            <span data-next-show="cart.quantity > 2 && cart.quantity < 4 && selector.ladder.options.three.price - selector.ladder.options.four.price > 0">One more shirt brings each one down to <b data-next-query="selector.ladder.options.four.price"></b>.</span>
+            <span data-next-show="cart.total_discount > 0">You are saving <b data-next-query="cart.total_discount"></b> on this bag.</span>
+          </p>
+        </aside>
 
-          <div class="opt">
-            <p class="opt-head" id="color-label">
-              <span class="opt-name">Colour</span>
-              <span class="opt-value" aria-live="polite" data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span>
-            </p>
-            <div role="group" aria-labelledby="color-label" aria-describedby="color-note" data-next-field="variants.color"></div>
-            <p class="opt-note" id="color-note">A crossed-out colour is sold out in this size.</p>
-          </div>
-
-          <div class="opt">
-            <div class="opt-head">
-              <p id="size-label">
-                <span class="opt-name">Size</span>
-                <span class="opt-value" aria-live="polite" data-next-each="variants.size"><template><span data-next-show="selected" data-next-query="name"></span></template></span>
-              </p>
-              <button type="button" class="link" popovertarget="size-guide">Size guide</button>
-            </div>
-            <div role="group" aria-labelledby="size-label" aria-describedby="size-note" data-next-field="variants.size"></div>
-            <p class="opt-note" id="size-note">A crossed-out size is sold out in this colour.</p>
-          </div>
-
-          <div class="add">
-            <button type="button" class="cta cta--ink" data-next-for="lines.0" data-next-action="addItem">Add to bag</button>
-            <p class="in-bag" role="status" data-next-show="cart.lines">
-              <span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-                <span><span data-next-query="cart.quantity"></span> in your bag</span>
-              </span>
-              <a href="#bag">View bag</a>
-              <a href="/next-shirt/checkout/">Checkout</a>
-            </p>
-            <p class="assure">
-              <span>Secure checkout</span>
-              <span>30-day returns</span>
-              <span class="cards icons">
-                <img loading="lazy" src="/next-shirt/assets/cards/visa.svg" alt="Visa" width="35" height="22" />
-                <img loading="lazy" src="/next-shirt/assets/cards/mastercard.svg" alt="Mastercard" width="35" height="22" />
-                <img loading="lazy" src="/next-shirt/assets/cards/american-express.svg" alt="American Express" width="35" height="22" />
-                <img loading="lazy" src="/next-shirt/assets/cards/discover.svg" alt="Discover" width="35" height="22" />
-              </span>
-            </p>
-          </div>
-
+        <div class="extras">
+          <p class="assure">
+            <span>Secure checkout</span>
+            <span>30-day returns</span>
+            <span class="cards icons">
+              <img loading="lazy" src="/next-shirt/assets/cards/visa.svg" alt="Visa" width="35" height="22" />
+              <img loading="lazy" src="/next-shirt/assets/cards/mastercard.svg" alt="Mastercard" width="35" height="22" />
+              <img loading="lazy" src="/next-shirt/assets/cards/american-express.svg" alt="American Express" width="35" height="22" />
+              <img loading="lazy" src="/next-shirt/assets/cards/discover.svg" alt="Discover" width="35" height="22" />
+            </span>
+          </p>
           <div class="facts">
             <details name="facts">
               <summary>Fabric and care</summary>
@@ -113,7 +171,7 @@ order: 1
               <p>Shipping options and their prices show at checkout. Unworn shirts can be returned within 30 days.</p>
             </details>
           </div>
-        </section>
+        </div>
       </div>
 
       <div class="guide" id="size-guide" popover aria-labelledby="guide-title">
@@ -144,34 +202,121 @@ order: 1
         <p>Between two sizes? Take the larger one for a relaxed fit.</p>
       </div>
 
-      <section class="story" aria-labelledby="story-title">
-        <figure class="story-photo">
-          <img src="/next-shirt/assets/img/story.webp" alt="" width="800" height="1000" loading="lazy" />
+      <div class="ticker" aria-hidden="true">
+        <p><span>Ten colours</span><span>Ten sizes</span><span>One shirt</span><span>240 gsm cotton</span><span>Ten colours</span><span>Ten sizes</span><span>One shirt</span><span>240 gsm cotton</span></p>
+        <p><span>Ten colours</span><span>Ten sizes</span><span>One shirt</span><span>240 gsm cotton</span><span>Ten colours</span><span>Ten sizes</span><span>One shirt</span><span>240 gsm cotton</span></p>
+      </div>
+
+      <section class="range" aria-labelledby="range-title">
+        <div class="range-head">
+          <svg class="range-num" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="294" font-size="408" textLength="400" lengthAdjust="spacingAndGlyphs">10</text></svg>
+          <div>
+            <p class="eyebrow">The range</p>
+            <h2 id="range-title">Ten colours, <em>one cut</em></h2>
+            <p class="lede">Every colour is dyed on the same heavy jersey and cut on the same block, so a second shirt fits like the first.</p>
+          </div>
+        </div>
+        <ol class="tones">
+          <li data-tone="grey"><span class="tone-n">01</span><span class="tone-name">Grey</span></li>
+          <li data-tone="white"><span class="tone-n">02</span><span class="tone-name">White</span></li>
+          <li data-tone="black"><span class="tone-n">03</span><span class="tone-name">Black</span></li>
+          <li data-tone="green"><span class="tone-n">04</span><span class="tone-name">Green</span></li>
+          <li data-tone="light-blue"><span class="tone-n">05</span><span class="tone-name">Light Blue</span></li>
+          <li data-tone="pink"><span class="tone-n">06</span><span class="tone-name">Pink</span></li>
+          <li data-tone="purple"><span class="tone-n">07</span><span class="tone-name">Purple</span></li>
+          <li data-tone="yellow"><span class="tone-n">08</span><span class="tone-name">Yellow</span></li>
+          <li data-tone="orange"><span class="tone-n">09</span><span class="tone-name">Orange</span></li>
+          <li data-tone="red"><span class="tone-n">10</span><span class="tone-name">Red</span></li>
+        </ol>
+        <figure class="range-photo">
+          <img src="/next-shirt/assets/img/stack.webp" alt="A stack of folded cotton jersey in teal, green, pink, red, purple and orange" width="853" height="1066" loading="lazy" />
         </figure>
-        <div>
+        <a class="link range-link" href="#buy">Pick your colour</a>
+      </section>
+
+      <section class="multi" aria-labelledby="multi-title" data-next-show="selector.ladder.options.two.total_discount > 0">
+        <figure class="multi-photo">
+          <img src="/next-shirt/assets/img/portrait-sand.webp" alt="A man in a sand-coloured cotton T-shirt rests his crossed arms on his head" width="853" height="1066" loading="lazy" />
+        </figure>
+        <div class="multi-body">
+          <p class="eyebrow">Multi-buy</p>
+          <h2 id="multi-title">Wear one. <em>Stack more.</em></h2>
+          <p class="lede">The price of every shirt drops as the bag fills. Colours and sizes can be mixed.</p>
+          <dl class="steps-price">
+            <div>
+              <dt>1</dt>
+              <dd><span data-next-query="selector.ladder.options.one.price" data-next-empty="…"></span> each</dd>
+            </div>
+            <div>
+              <dt>2</dt>
+              <dd><span data-next-query="selector.ladder.options.two.price" data-next-empty="…"></span> each <small data-next-show="selector.ladder.options.two.discount_percentage > 0">Save <span data-next-query="selector.ladder.options.two.discount_percentage"></span></small></dd>
+            </div>
+            <div>
+              <dt>3</dt>
+              <dd><span data-next-query="selector.ladder.options.three.price" data-next-empty="…"></span> each <small data-next-show="selector.ladder.options.three.discount_percentage > 0">Save <span data-next-query="selector.ladder.options.three.discount_percentage"></span></small></dd>
+            </div>
+            <div>
+              <dt>4</dt>
+              <dd><span data-next-query="selector.ladder.options.four.price" data-next-empty="…"></span> each <small data-next-show="selector.ladder.options.four.discount_percentage > 0">Save <span data-next-query="selector.ladder.options.four.discount_percentage"></span></small></dd>
+            </div>
+          </dl>
+          <a class="cta cta--ink" href="#buy">Start with a colour</a>
+        </div>
+      </section>
+
+      <section class="looks" aria-labelledby="looks-title">
+        <div class="looks-head">
+          <p class="eyebrow">Worn</p>
+          <h2 id="looks-title">Cut straight, <em>worn loose</em></h2>
+        </div>
+        <figure class="look look--a">
+          <img src="/next-shirt/assets/img/studio-full.webp" alt="The T-shirt worn untucked with wide jeans and trainers" width="680" height="1280" loading="lazy" />
+          <figcaption>Straight hem, worn untucked</figcaption>
+        </figure>
+        <figure class="look look--b">
+          <img src="/next-shirt/assets/img/portrait-rust.webp" alt="A seated man in a rust-coloured T-shirt with wide sleeves" width="780" height="975" loading="lazy" />
+          <figcaption>Wide sleeve, dropped shoulder</figcaption>
+        </figure>
+        <figure class="look look--c">
+          <img src="/next-shirt/assets/img/detail-sleeve.webp" alt="The sleeve and shoulder seam of the T-shirt, seen from the side" width="495" height="660" loading="lazy" />
+          <figcaption>Shoulder seam</figcaption>
+        </figure>
+        <figure class="look look--d">
+          <img src="/next-shirt/assets/img/fabric.webp" alt="Folded undyed cotton fabric, close up" width="800" height="800" loading="lazy" />
+          <figcaption>Cotton, undyed</figcaption>
+        </figure>
+        <p class="looks-quote display">Heavy enough to hang straight. <em>Soft enough to forget.</em></p>
+      </section>
+
+      <section class="story" aria-labelledby="story-title">
+        <div class="story-head">
           <p class="eyebrow">The fabric</p>
           <h2 id="story-title">Heavy cotton, <em>made to be worn in</em></h2>
           <p class="lede">A dense jersey that hangs straight and softens with every wash. One shirt, cut the same way in every colour.</p>
+        </div>
+        <div class="anatomy">
+          <figure class="anatomy-photo">
+            <img src="/next-shirt/assets/img/tee-black.webp" alt="The T-shirt in black, seen from the front" width="793" height="940" loading="lazy" />
+            <span class="pin pin--1" aria-hidden="true">1</span>
+            <span class="pin pin--2" aria-hidden="true">2</span>
+            <span class="pin pin--3" aria-hidden="true">3</span>
+          </figure>
           <dl class="specs">
             <div>
-              <dt>240 gsm</dt>
-              <dd>Combed cotton jersey with a dry, structured hand</dd>
-            </div>
-            <div>
-              <dt>Ribbed collar</dt>
+              <dt><span class="spec-n" aria-hidden="true">1</span>Ribbed collar</dt>
               <dd>Double-stitched, so the neckline stays flat</dd>
             </div>
             <div>
-              <dt>Pre-washed</dt>
+              <dt><span class="spec-n" aria-hidden="true">2</span>240 gsm</dt>
+              <dd>Combed cotton jersey with a dry, structured hand</dd>
+            </div>
+            <div>
+              <dt><span class="spec-n" aria-hidden="true">3</span>Pre-washed</dt>
               <dd>Washed before it ships: the size you try is the size it stays</dd>
             </div>
           </dl>
         </div>
       </section>
-
-      <figure class="wide">
-        <img src="/next-shirt/assets/img/wide.webp" alt="" width="1280" height="549" loading="lazy" />
-      </figure>
 
       <section class="bag" id="bag" data-next-show="cart.lines" aria-labelledby="bag-title">
         <p class="eyebrow">Ready when you are</p>
@@ -188,6 +333,7 @@ order: 1
                 <span class="line-price">
                   <s data-next-show="total_discount > 0" data-next-query="subtotal"></s>
                   <span data-next-query="total"></span>
+                  <small data-next-show="total_discount > 0 && quantity > 1"><span data-next-query="price"></span> each</small>
                 </span>
                 <span class="line-tools">
                   <span class="qty" role="group" aria-label="Quantity">
@@ -220,6 +366,10 @@ order: 1
                 <span data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
                 <span data-next-show="cart.shipping_method.price == 0">Free</span>
               </div>
+              <div class="t-row saved" data-next-show="cart.total_discount > 0">
+                <span>You save</span>
+                <span data-next-query="cart.total_discount"></span>
+              </div>
               <div class="t-row t-total">
                 <span>Total</span>
                 <span data-next-query="cart.total" data-next-empty="…"></span>
@@ -228,6 +378,14 @@ order: 1
             <p class="t-note">Taxes are confirmed at checkout.</p>
             <a class="cta" href="/next-shirt/checkout/">Continue to checkout</a>
           </aside>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <svg class="closing-word" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="214" font-size="300" textLength="1000" lengthAdjust="spacingAndGlyphs">NEXT SHIRT</text></svg>
+        <div class="closing-body">
+          <h2 id="closing-title">Ten colours. Ten sizes. <em>Yours is in there.</em></h2>
+          <a class="cta" href="#buy">Choose colour and size</a>
         </div>
       </section>
 

@@ -15,7 +15,7 @@ order: 2
   </head>
   <body>
     <header class="top">
-      <a class="brand" href="/next-shirt/landing/">Next Shirt</a>
+      <a class="brand" href="/next-shirt/landing/" aria-label="Next Shirt"><i>Next</i><b>Shirt</b></a>
       <nav aria-label="Funnel steps">
         <ol class="steps">
           <li><span class="n">01</span><span class="t">Landing</span></li>
@@ -175,6 +175,7 @@ order: 2
             <span class="line-price">
               <s data-next-show="total_discount > 0" data-next-query="subtotal"></s>
               <span data-next-query="total"></span>
+              <small data-next-show="total_discount > 0 && quantity > 1"><span data-next-query="price"></span> each</small>
             </span>
           </li>
         </template>
@@ -185,6 +186,7 @@ order: 2
         <button class="ghost">Apply</button>
       </form>
       <p class="field-error" role="alert" data-next-query="errors.code"></p>
+      <p class="codes">Demo codes: <code>43BG7CH7</code> · <code>TG4CJTHD</code></p>
       <ul class="coupons" data-next-each="cart.coupons" aria-label="Applied codes">
         <template>
           <li><span data-next-query="value"></span> <button type="button" data-next-action="removeCoupon">Remove</button></li>
@@ -208,6 +210,10 @@ order: 2
           <span>Shipping</span>
           <span data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
           <span data-next-show="cart.shipping_method.price == 0">Free</span>
+        </div>
+        <div class="t-row saved" data-next-show="cart.total_discount > 0">
+          <span>You save</span>
+          <span data-next-query="cart.total_discount"></span>
         </div>
         <div class="t-row t-total">
           <span>Total</span>

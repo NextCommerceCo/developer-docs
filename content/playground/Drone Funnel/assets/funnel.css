@@ -262,40 +262,13 @@ h2 {
   object-fit: cover;
 }
 .photo {
-  display: flex;
-  align-items: flex-end;
+  display: block;
+  width: 100%;
+  height: 100%;
   min-height: 220px;
-  padding: 16px;
   border-radius: var(--r-lg);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-}
-.photo span {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.45);
-}
-.photo--coast {
-  background: linear-gradient(
-    160deg,
-    #f0b27a 0%,
-    #c9777a 38%,
-    #3f6f8f 72%,
-    #17414f 100%
-  );
-}
-.photo--pilot {
-  background: linear-gradient(200deg, #9fc7c1 0%, #5d8f7a 45%, #2f4a3a 100%);
-}
-.photo--ridge {
-  background: linear-gradient(
-    175deg,
-    #c8d6e5 0%,
-    #8ea3b8 40%,
-    #4b5a6b 75%,
-    #262d38 100%
-  );
+  background: var(--sunken);
+  object-fit: cover;
 }
 .story {
   display: grid;

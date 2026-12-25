@@ -1441,11 +1441,7 @@ input[type="radio"] {
 [data-next-express] .next-native-pay {
   overflow: hidden;
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45);
   color-scheme: light;
-}
-[data-next-express] .payment-btn.cc-apple-pay {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
 }
 [data-next-express] .payment-btn.cc-paypal {
   background: #ffc439;

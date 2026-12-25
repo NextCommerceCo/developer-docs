@@ -2282,7 +2282,7 @@ input[type="radio"] {
   width: 100%;
   height: 52px;
   padding: 0 16px;
-  border: 1px solid var(--line-strong);
+  border: 0;
   border-radius: 8px;
   background: #000000;
   color: #ffffff;
@@ -2291,11 +2291,9 @@ input[type="radio"] {
 [data-next-express] .next-native-pay {
   overflow: hidden;
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45);
   color-scheme: light;
 }
 [data-next-express] .payment-btn.cc-paypal {
-  border-color: #ffc439;
   background: #ffc439;
   color: #111111;
 }

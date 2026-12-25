@@ -1,0 +1,254 @@
+<!--
+title: 1. Landing
+description: A product page for one T-shirt in 10 colours and 10 sizes: one option with two variant pickers, and an Add to bag button for the picked variant.
+order: 1
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Next T-Shirt · Next Shirt</title>
+    <link rel="stylesheet" href="/next-shirt/assets/shirt.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.3/dist/loader.js" data-campaign="Lj41tZAXbaw9H6ZEruZ36w8ExL5sdhkCznBsS5mq"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/next-shirt/landing/">Next Shirt</a>
+      <nav aria-label="Funnel steps">
+        <ol class="steps">
+          <li aria-current="step"><span class="n">01</span><span class="t">Landing</span></li>
+          <li><span class="n">02</span><span class="t">Checkout</span></li>
+          <li><span class="n">03</span><span class="t">Upsell</span></li>
+          <li><span class="n">04</span><span class="t">Thank you</span></li>
+        </ol>
+      </nav>
+    </header>
+
+    <main>
+      <div class="pdp" data-next-selector="shirt" data-next-defer>
+        <div class="gallery" role="region" aria-label="Product photos" tabindex="0">
+          <figure class="shot shot--main">
+            <img data-next-query="lines.0.image" alt="Next T-Shirt in the colour you picked" width="800" height="800" fetchpriority="high" />
+            <figcaption data-next-query="lines.0.variant_title"></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/next-shirt/assets/img/gallery-1.webp" alt="" width="960" height="1200" />
+          </figure>
+          <figure class="shot">
+            <img src="/next-shirt/assets/img/gallery-2.webp" alt="" width="960" height="1200" loading="lazy" />
+          </figure>
+        </div>
+
+        <section class="buy" data-next-option="tee" data-next-items="24" data-next-selected aria-labelledby="pdp-title">
+          <div>
+            <p class="eyebrow">Everyday essentials</p>
+            <h1 id="pdp-title" class="keep" data-next-query="lines.0.product_title" data-next-empty="Next T-Shirt">Next T-Shirt</h1>
+            <p class="pdp-price">
+              <span data-next-query="price" data-next-empty="…"></span>
+              <s data-next-show="total_discount > 0" data-next-query="original_price"></s>
+            </p>
+          </div>
+          <p class="lede">A heavyweight cotton jersey tee, cut straight and washed before it ships, so it keeps its shape. Ten colours, ten sizes.</p>
+
+          <div class="opt">
+            <p class="opt-head" id="color-label">
+              <span class="opt-name">Colour</span>
+              <span class="opt-value" aria-live="polite" data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span>
+            </p>
+            <div role="group" aria-labelledby="color-label" aria-describedby="color-note" data-next-field="variants.color"></div>
+            <p class="opt-note" id="color-note">A crossed-out colour is sold out in this size.</p>
+          </div>
+
+          <div class="opt">
+            <div class="opt-head">
+              <p id="size-label">
+                <span class="opt-name">Size</span>
+                <span class="opt-value" aria-live="polite" data-next-each="variants.size"><template><span data-next-show="selected" data-next-query="name"></span></template></span>
+              </p>
+              <button type="button" class="link" popovertarget="size-guide">Size guide</button>
+            </div>
+            <div role="group" aria-labelledby="size-label" aria-describedby="size-note" data-next-field="variants.size"></div>
+            <p class="opt-note" id="size-note">A crossed-out size is sold out in this colour.</p>
+          </div>
+
+          <div class="add">
+            <button type="button" class="cta cta--ink" data-next-for="lines.0" data-next-action="addItem">Add to bag</button>
+            <p class="in-bag" role="status" data-next-show="cart.lines">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <span><span data-next-query="cart.quantity"></span> in your bag</span>
+              </span>
+              <a href="#bag">View bag</a>
+              <a href="/next-shirt/checkout/">Checkout</a>
+            </p>
+            <p class="assure">
+              <span>Secure checkout</span>
+              <span>30-day returns</span>
+              <span class="cards icons">
+                <img loading="lazy" src="/next-shirt/assets/cards/visa.svg" alt="Visa" width="35" height="22" />
+                <img loading="lazy" src="/next-shirt/assets/cards/mastercard.svg" alt="Mastercard" width="35" height="22" />
+                <img loading="lazy" src="/next-shirt/assets/cards/american-express.svg" alt="American Express" width="35" height="22" />
+                <img loading="lazy" src="/next-shirt/assets/cards/discover.svg" alt="Discover" width="35" height="22" />
+              </span>
+            </p>
+          </div>
+
+          <div class="facts">
+            <details name="facts">
+              <summary>Fabric and care</summary>
+              <ul>
+                <li>100% combed cotton jersey, 240 gsm</li>
+                <li>Machine wash at 30°C, inside out</li>
+                <li>Dry flat or on a hanger; do not tumble dry</li>
+              </ul>
+            </details>
+            <details name="facts">
+              <summary>Fit</summary>
+              <p>Straight through the body with a dropped shoulder. Between two sizes? Take the larger one for a relaxed fit, the smaller one for a closer fit.</p>
+            </details>
+            <details name="facts">
+              <summary>Shipping and returns</summary>
+              <p>Shipping options and their prices show at checkout. Unworn shirts can be returned within 30 days.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <div class="guide" id="size-guide" popover aria-labelledby="guide-title">
+        <div class="guide-head">
+          <h2 id="guide-title">Size guide</h2>
+          <button type="button" class="link" popovertarget="size-guide" popovertargetaction="hide">Close</button>
+        </div>
+        <p>Lay a T-shirt you like flat and measure it: chest from armpit to armpit, length from the top of the shoulder to the hem.</p>
+        <div class="guide-scroll" role="region" aria-label="Measurements by size" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Length</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">XXS</th><td>44 cm <small>17.3 in</small></td><td>64 cm <small>25.2 in</small></td></tr>
+              <tr><th scope="row">XS</th><td>47 cm <small>18.5 in</small></td><td>66 cm <small>26.0 in</small></td></tr>
+              <tr><th scope="row">S</th><td>50 cm <small>19.7 in</small></td><td>68 cm <small>26.8 in</small></td></tr>
+              <tr><th scope="row">M</th><td>53 cm <small>20.9 in</small></td><td>70 cm <small>27.6 in</small></td></tr>
+              <tr><th scope="row">L</th><td>56 cm <small>22.0 in</small></td><td>72 cm <small>28.3 in</small></td></tr>
+              <tr><th scope="row">XL</th><td>59 cm <small>23.2 in</small></td><td>74 cm <small>29.1 in</small></td></tr>
+              <tr><th scope="row">2XL</th><td>62 cm <small>24.4 in</small></td><td>76 cm <small>29.9 in</small></td></tr>
+              <tr><th scope="row">3XL</th><td>65 cm <small>25.6 in</small></td><td>78 cm <small>30.7 in</small></td></tr>
+              <tr><th scope="row">4XL</th><td>68 cm <small>26.8 in</small></td><td>80 cm <small>31.5 in</small></td></tr>
+              <tr><th scope="row">5XL</th><td>71 cm <small>28.0 in</small></td><td>82 cm <small>32.3 in</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Between two sizes? Take the larger one for a relaxed fit.</p>
+      </div>
+
+      <section class="story" aria-labelledby="story-title">
+        <figure class="story-photo">
+          <img src="/next-shirt/assets/img/story.webp" alt="" width="800" height="1000" loading="lazy" />
+        </figure>
+        <div>
+          <p class="eyebrow">The fabric</p>
+          <h2 id="story-title">Heavy cotton, <em>made to be worn in</em></h2>
+          <p class="lede">A dense jersey that hangs straight and softens with every wash. One shirt, cut the same way in every colour.</p>
+          <dl class="specs">
+            <div>
+              <dt>240 gsm</dt>
+              <dd>Combed cotton jersey with a dry, structured hand</dd>
+            </div>
+            <div>
+              <dt>Ribbed collar</dt>
+              <dd>Double-stitched, so the neckline stays flat</dd>
+            </div>
+            <div>
+              <dt>Pre-washed</dt>
+              <dd>Washed before it ships: the size you try is the size it stays</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <figure class="wide">
+        <img src="/next-shirt/assets/img/wide.webp" alt="" width="1280" height="549" loading="lazy" />
+      </figure>
+
+      <section class="bag" id="bag" data-next-show="cart.lines" aria-labelledby="bag-title">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 id="bag-title">Your bag</h2>
+        <div class="bag-grid">
+          <ul class="lines" data-next-each="cart.lines">
+            <template>
+              <li class="line line--bag">
+                <img data-next-query="image" alt="" width="72" height="72" />
+                <span>
+                  <span data-next-show="variant_title" data-next-query="variant_title"></span>
+                  <span data-next-hide="variant_title" data-next-query="product_title"></span>
+                </span>
+                <span class="line-price">
+                  <s data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+                  <span data-next-query="total"></span>
+                </span>
+                <span class="line-tools">
+                  <span class="qty" role="group" aria-label="Quantity">
+                    <button type="button" aria-label="One fewer" data-next-action="setQuantity" data-next-quantity="-1">−</button>
+                    <span data-next-query="quantity"></span>
+                    <button type="button" aria-label="One more" data-next-action="setQuantity" data-next-quantity="+1" data-next-max-quantity="10">+</button>
+                  </span>
+                  <button type="button" class="link" data-next-action="removeItem">Remove</button>
+                </span>
+              </li>
+            </template>
+          </ul>
+
+          <aside class="bag-total" aria-label="Order summary">
+            <div class="totals">
+              <div class="t-row">
+                <span>Subtotal</span>
+                <span data-next-query="cart.subtotal"></span>
+              </div>
+              <div class="discounts" data-next-each="cart.discounts">
+                <template>
+                  <div class="t-row discount">
+                    <span data-next-query="name"></span>
+                    <span>−<span data-next-query="amount"></span></span>
+                  </div>
+                </template>
+              </div>
+              <div class="t-row">
+                <span>Shipping</span>
+                <span data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
+                <span data-next-show="cart.shipping_method.price == 0">Free</span>
+              </div>
+              <div class="t-row t-total">
+                <span>Total</span>
+                <span data-next-query="cart.total" data-next-empty="…"></span>
+              </div>
+            </div>
+            <p class="t-note">Taxes are confirmed at checkout.</p>
+            <a class="cta" href="/next-shirt/checkout/">Continue to checkout</a>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>Next Shirt is a demo product</span>
+        <span>Photos: <a href="https://pixabay.com/">Pixabay</a></span>
+      </footer>
+
+      <div class="buybar" data-next-for="selector.shirt">
+        <a class="buybar-bag" href="/next-shirt/checkout/" data-next-show="cart.lines">
+          <span><span data-next-query="cart.quantity"></span> in your bag</span>
+          <span>Checkout →</span>
+        </a>
+        <div class="buybar-row">
+          <span class="buybar-pick">
+            <small data-next-query="lines.0.variant_title" data-next-empty="Next T-Shirt"></small>
+            <strong data-next-query="price" data-next-empty="…"></strong>
+          </span>
+          <button type="button" class="cta cta--ink" data-next-for="lines.0" data-next-action="addItem">Add to bag</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

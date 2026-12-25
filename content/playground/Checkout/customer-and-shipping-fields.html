@@ -6,352 +6,308 @@ layout: center
 -->
 
 <!--
-  HOW THIS WORKS:
-  ─────────────────────────────────────────────────────────────────────────────
-  CONTACT — written by hand
-    The page writes the first name, last name, email and phone. First name,
-    last name and email are required; the phone is optional unless its input
-    carries `required` or data-next-required="true". Headings, labels and
-    placeholders take the page's language from their data-next-i18n keys, so
-    they follow window.nextConfig.locale like the rest of the checkout.
-    The phone field shows the shipping country's flag and writes the number
-    in that country's format as it is typed; the order receives it as E.164.
-
-  SHIPPING ADDRESS — built by the SDK (data-next-address="shipping")
-    The empty <div> becomes the fields the selected country collects, in the
-    order that country writes them. It builds no field the page already has,
-    so the name and phone written above are left out and the block starts at
-    the country. Change the country to watch it rebuild: Japan leads with the
-    postcode, and a field the country does not collect is left out. City,
-    state and postcode stay hidden until the street address has a value.
-
-  BILLING ADDRESS  (data-next-address="billing")
-    A second block inside the different-billing-address section. It builds the
-    same fields as the shipping block, named billing-address1, billing-city
-    and so on, and asks for a name and phone of its own: the name on a bill
-    can differ from the one on the parcel. The checkbox named
-    use_shipping_address opens and closes the section. Checked means billing
-    matches shipping, and the SDK collapses it.
-
-  ADDRESS SUGGESTIONS  (addressConfig.enableAutocomplete)
-    Typing a street address offers whole addresses; picking one fills the
-    city, state, postcode and country. They attach to the address1 field by
-    name, so the block's fields get them with no extra markup.
-
-  SUBMIT
-    Continue validates every field and shows the SDK's messages under the
-    ones that fail. This page has no cart and no payment step, so a valid
-    form stops there and no order is created.
-
-  STYLING
-    The SDK ships no styling for the block. The <style> below has two parts:
-    the page (card, alert, headings, contact fields, checkbox, button), then the address block's
-    rules copied unchanged from the checkout guide's "Styling" section. The
-    contact fields follow the block's markup (a wrapper holding the input, then
-    its label) so both look the same.
-    Target a block field by name with [data-next-address-field="postal"],
-    never by row number: the rows differ per country.
-  ─────────────────────────────────────────────────────────────────────────────
+  form[data-next-checkout]          the checkout: checks each field as the shopper leaves it
+  data-next-field="email" …         a field the page writes; its message lands in the .form-group
+  data-next-address="shipping"      empty: the SDK draws the selected country's fields, in its order
+  data-next-field="billing_same_as_shipping" + data-next-address="billing"
+                                    the billing address, hidden while the box is ticked
+  data-next-i18n                    headings and labels in the page's language
+  Style a built field by name, [data-next-address-field="postal"], never by row: rows differ per country.
 -->
 
 <meta name="next-api-key" content="Lj41tZAXbaw9H6ZEruZ36w8ExL5sdhkCznBsS5mq" />
 <meta name="next-page-type" content="checkout" />
 
 <script>
-  // Merge into the config the playground preview already set, rather than
-  // replacing it.
   window.nextConfig = Object.assign(window.nextConfig || {}, {
     addressConfig: { enableAutocomplete: true },
   });
 </script>
 
 <style>
-  /* ── The page: card, headings, contact fields, button ────────────────── */
-  .checkout-demo {
+  .pg-contact {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --sunken: #f2efe9;
+    --line: #e3ded5;
+    --field-line: #8f887c;
+    --ink: #1b1917;
+    --muted: #5f5a52;
+    --accent: #2f4bd8;
+    --on-accent: #ffffff;
+    --tint: #e9edfc;
+    --danger: #b3261e;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+
     box-sizing: border-box;
     width: 100%;
     max-width: 560px;
-    margin: 24px 16px;
-    padding: 28px 24px;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-    color: #111827;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+    background: var(--bg);
+    color: var(--ink);
     color-scheme: light;
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font: 16px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
   }
-  .checkout-demo .alert {
-    margin-bottom: 24px;
-    padding: 12px 14px;
-    border: 1px solid #bfdbfe;
-    border-radius: 8px;
-    background: #eff6ff;
-    color: #1e3a8a;
-    font-size: 14px;
-    line-height: 1.5;
+  @media (prefers-color-scheme: dark) {
+    .pg-contact {
+      --bg: #171513;
+      --surface: #201d1a;
+      --sunken: #2a2622;
+      --line: #38332d;
+      --field-line: #7d766b;
+      --ink: #f5f1ea;
+      --muted: #b5aea3;
+      --accent: #9db1ff;
+      --on-accent: #12152b;
+      --tint: #262b47;
+      --danger: #ff9b91;
+      color-scheme: dark;
+    }
   }
-  .checkout-demo h2 {
-    margin: 0 0 16px;
-    font-size: 18px;
-    font-weight: 700;
+  @media (min-width: 620px) {
+    .pg-contact {
+      margin: 24px auto;
+      padding: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+    }
   }
-  .checkout-demo section + section {
-    margin-top: 28px;
-  }
-  /* The contact fields copy the address block's look, field for field. */
-  .checkout-demo .row {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .checkout-demo .field {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-  }
-  .checkout-demo .field input {
+  .pg-contact *,
+  .pg-contact *::before,
+  .pg-contact *::after {
     box-sizing: border-box;
-    width: 100%;
-    height: 48px;
-    padding: 18px 12px 4px;
-    border: 1px solid #c9ccd1;
-    border-radius: 8px;
-    background: #fff;
-    color: inherit;
-    font: inherit;
-    font-size: 15px;
-  }
-  .checkout-demo .field input:placeholder-shown {
-    padding: 12px;
-  }
-  .checkout-demo .field input::placeholder {
-    color: #6b7280;
-  }
-  .checkout-demo .field input:focus {
-    border-color: #2563eb;
-    outline: none;
-  }
-  .checkout-demo .field input.has-error {
-    border-color: #dc2626;
-  }
-  .checkout-demo .field label {
-    position: absolute;
-    top: 6px;
-    left: 13px;
-    color: #6b7280;
-    font-size: 11px;
-    pointer-events: none;
-  }
-  .checkout-demo .field input:placeholder-shown + label {
-    display: none;
-  }
-  .checkout-demo .field .next-error-label {
-    display: block;
-    margin-top: 4px;
-    color: #dc2626;
-    font-size: 12px;
-  }
-  /* Placeholder rows while an address block has no fields yet: before the SDK
-     has loaded, then while it fetches the country's layout. */
-  .checkout-demo [data-next-address]:empty {
-    position: relative;
-    min-height: 192px;
-    overflow: hidden;
-  }
-  /* Three field-sized bars: the first, and two copies of it as shadows. */
-  .checkout-demo [data-next-address]:empty::before {
-    content: '';
-    display: block;
-    height: 48px;
-    border-radius: 8px;
-    background: #e9ecef;
-    box-shadow: 0 64px #e9ecef, 0 128px #e9ecef;
-  }
-  .checkout-demo [data-next-address]:empty::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -55%;
-    width: 55%;
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.12) 35%,
-      rgba(255, 255, 255, 0.55) 50%,
-      rgba(255, 255, 255, 0.12) 65%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    animation: checkout-demo-shimmer 0.95s linear infinite;
-  }
-  @keyframes checkout-demo-shimmer {
-    0% {
-      left: -55%;
-    }
-    100% {
-      left: 100%;
-    }
-  }
-  /* Keeps the billing section shut before the SDK loads. The SDK then holds
-     it shut itself while the box is ticked. */
-  .checkout-demo .checkbox:has(:checked) + [data-next-component='different-billing-address'] {
-    height: 0;
-    overflow: hidden;
-  }
-  .checkout-demo .checkbox {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    font-size: 15px;
-  }
-  .checkout-demo button[type='submit'] {
-    width: 100%;
-    height: 48px;
-    margin-top: 12px;
-    border: 0;
-    border-radius: 8px;
-    background: #2563eb;
-    color: #fff;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  /* The suggestion list is appended to <body>, outside the form. */
-  .pac-container-nextcommerce {
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
 
-  /* ── The address block: the stylesheet from the checkout guide, as is ─── */
-  [data-next-address] .next-address-row {
+  .pg-contact .eyebrow {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pg-contact h1 {
+    margin: 0 0 8px;
+    font: 500 30px/1.15 var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .pg-contact .lede {
+    margin: 0;
+    color: var(--muted);
+  }
+  .pg-contact section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .pg-contact h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+  }
+
+  /* Fields the page writes, and the ones the SDK builds, share one look. */
+  .pg-contact .row,
+  .pg-contact .next-address-row {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 16px 12px;
     margin-bottom: 16px;
   }
-  [data-next-address] .next-address-field {
+  .pg-contact .form-group {
     position: relative;
-    flex: 1;
+    display: flex;
+    flex: 1 1 150px;
+    flex-direction: column;
     min-width: 0;
   }
-  [data-next-address-state='loading'] {
-    min-height: 256px;
+  .pg-contact .form-group > label,
+  .pg-contact .next-address-label {
+    order: 1;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 550;
   }
-  .next-address-control {
-    box-sizing: border-box;
+  .pg-contact .form-group > input,
+  .pg-contact .next-address-control {
+    order: 2;
     width: 100%;
     height: 48px;
-    padding: 18px 12px 4px;
-    border: 1px solid #c9ccd1;
-    border-radius: 8px;
-    background: #fff;
+    padding: 0 14px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--r-sm);
+    background: var(--surface);
     color: inherit;
     font: inherit;
-    font-size: 15px;
+    transition: border-color 150ms, box-shadow 150ms;
   }
-  select.next-address-control {
+  .pg-contact .next-address-control::placeholder {
+    color: transparent;
+  }
+  .pg-contact select.next-address-control {
     appearance: none;
-    padding-right: 36px;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='2 4.75 7 9.25 12 4.75'/%3E%3C/svg%3E")
-      no-repeat right 12px center / 14px;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%238f887c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='2 4.75 7 9.25 12 4.75'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px;
   }
-  .next-address-control:placeholder-shown {
-    padding: 12px;
+  .pg-contact .form-group > input:hover,
+  .pg-contact .next-address-control:hover {
+    border-color: var(--ink);
   }
-  .next-address-control::placeholder {
-    color: #6b7280;
-  }
-  .next-address-control:focus {
-    border-color: #2563eb;
+  .pg-contact .form-group > input:focus-visible,
+  .pg-contact .next-address-control:focus-visible {
+    border-color: var(--accent);
     outline: none;
+    box-shadow: 0 0 0 3px var(--tint), 0 0 0 1px var(--accent);
   }
-  .next-address-control.has-error {
-    border-color: #dc2626;
+  .pg-contact [data-next-invalid],
+  .pg-contact .has-error {
+    border-color: var(--danger) !important;
   }
-  .next-address-label {
+  .pg-contact .next-error-label {
+    order: 3;
+    margin-top: 6px;
+    color: var(--danger);
+    font-size: 14px;
+  }
+  .pg-contact .next-phone-flag {
     position: absolute;
-    top: 6px;
-    left: 13px;
-    color: #6b7280;
-    font-size: 11px;
-    pointer-events: none;
+    transform: translateY(-50%);
+    border-radius: 2px;
   }
-  .next-address-control:placeholder-shown + .next-address-label {
+
+  /* Rows that hold the place of an address until its fields are drawn. */
+  .pg-contact [data-next-address]:empty,
+  .pg-contact [data-next-address-state='loading'] {
+    min-height: 208px;
+    border-radius: var(--r-sm);
+    background:
+      linear-gradient(var(--sunken), var(--sunken)) 0 22px / 100% 48px no-repeat,
+      linear-gradient(var(--sunken), var(--sunken)) 0 108px / 100% 48px no-repeat,
+      linear-gradient(var(--sunken), var(--sunken)) 0 160px / 60% 48px no-repeat;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pg-contact [data-next-address]:empty,
+    .pg-contact [data-next-address-state='loading'] {
+      animation: pg-contact-pulse 1.4s ease-in-out infinite;
+    }
+  }
+  @keyframes pg-contact-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  .pg-contact .check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .pg-contact .check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  .pg-contact .check input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .pg-contact .billing-body {
+    margin-top: 20px;
+  }
+  .pg-contact .billing:has(.check input:checked) .billing-body {
     display: none;
   }
-  [data-next-address] .next-error-label {
-    display: block;
-    margin-top: 4px;
-    color: #6b7280;
-    font-size: 12px;
+
+  .pg-contact .cta {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 32px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: filter 150ms, transform 150ms;
   }
-  [data-next-address] .next-error-label {
-    color: #dc2626;
+  .pg-contact .cta:hover {
+    filter: brightness(1.08);
+  }
+  .pg-contact .cta:active {
+    transform: scale(0.99);
+  }
+  .pg-contact .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .pg-contact .cta[aria-busy='true'] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .pg-contact .assure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pg-contact * {
+      transition: none !important;
+    }
+  }
+
+  /* The address suggestions are appended to <body>, outside the form. */
+  .pac-container-nextcommerce {
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 </style>
 
-<form data-next-checkout="form" class="checkout-demo">
-  <div class="alert" role="note">
-    Contact fields, plus shipping and billing addresses the SDK builds for the
-    selected country.
-  </div>
+<form data-next-checkout class="pg-contact">
+  <p class="eyebrow">Checkout</p>
+  <h1>Where should we send it?</h1>
+  <p class="lede">The address fields follow the country you pick.</p>
+
   <section>
     <h2 data-next-i18n="checkout.contact.title">Contact</h2>
     <div class="row">
-      <div class="field">
-        <input
-          id="first_name"
-          autocomplete="given-name"
-          required
-          placeholder="First name"
-          data-next-checkout-field="first_name"
-          data-next-i18n="[placeholder]fields.first_name.label"
-        />
-        <label for="first_name" data-next-i18n="fields.first_name.label">
-          First name
-        </label>
-      </div>
-      <div class="field">
-        <input
-          id="last_name"
-          autocomplete="family-name"
-          required
-          placeholder="Last name"
-          data-next-checkout-field="last_name"
-          data-next-i18n="[placeholder]fields.last_name.label"
-        />
-        <label for="last_name" data-next-i18n="fields.last_name.label">
-          Last name
-        </label>
+      <div class="form-group">
+        <label for="pg-contact-email" data-next-i18n="fields.email.label">Email</label>
+        <input id="pg-contact-email" type="email" autocomplete="email" required data-next-field="email" />
       </div>
     </div>
     <div class="row">
-      <div class="field">
-        <input
-          id="email"
-          type="email"
-          autocomplete="email"
-          required
-          placeholder="Email"
-          data-next-checkout-field="email"
-          data-next-i18n="[placeholder]fields.email.label"
-        />
-        <label for="email" data-next-i18n="fields.email.label">Email</label>
+      <div class="form-group">
+        <label for="pg-contact-first" data-next-i18n="fields.first_name.label">First name</label>
+        <input id="pg-contact-first" autocomplete="given-name" required data-next-field="first_name" />
+      </div>
+      <div class="form-group">
+        <label for="pg-contact-last" data-next-i18n="fields.last_name.label">Last name</label>
+        <input id="pg-contact-last" autocomplete="family-name" required data-next-field="last_name" />
       </div>
     </div>
     <div class="row">
-      <div class="field">
-        <input
-          id="phone"
-          type="tel"
-          autocomplete="tel"
-          placeholder="Phone (optional)"
-          data-next-checkout-field="phone"
-          data-next-i18n="[placeholder]fields.phone_number.label_optional"
-        />
-        <label for="phone" data-next-i18n="fields.phone_number.label">
-          Phone
-        </label>
+      <div class="form-group">
+        <label for="pg-contact-phone" data-next-i18n="fields.phone_number.label_optional">Phone (optional)</label>
+        <input id="pg-contact-phone" type="tel" autocomplete="tel" data-next-field="phone" />
       </div>
     </div>
   </section>
@@ -361,18 +317,23 @@ layout: center
     <div data-next-address="shipping"></div>
   </section>
 
-  <section>
-    <label class="checkbox">
-      <input type="checkbox" name="use_shipping_address" checked />
-      <span data-next-i18n="checkout.billing.same_as_shipping">
-        Use shipping address as billing address
-      </span>
+  <section class="billing">
+    <label class="check">
+      <input type="checkbox" data-next-field="billing_same_as_shipping" checked />
+      <span data-next-i18n="checkout.billing.same_as_shipping">Use shipping address as billing address</span>
     </label>
-    <div data-next-component="different-billing-address">
+    <div class="billing-body">
       <h2 data-next-i18n="checkout.billing.title">Billing address</h2>
       <div data-next-address="billing"></div>
     </div>
   </section>
 
-  <button type="submit">Continue</button>
+  <button type="submit" class="cta">Continue</button>
+  <p class="assure">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+    Sent over an encrypted connection
+  </p>
 </form>

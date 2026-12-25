@@ -1,1052 +1,741 @@
 <!--
 title: Drone Bundle Set
-description: Two-step layout — pick a drone model, then customize with optional add-on bundles (extra battery, spare parts kit, 2-year guarantee). Drone selection uses Bundle Selector with swap mode; add-ons use Addon Toggle for independent cart control.
+description: Pick a drone kit, then add accessories. The kits are options of one data-next-selector, each add-on is a toggle with its own cart line, and the order summary lists cart.lines with its discounts and totals.
 order: 4
 layout: center
 -->
 
 <!--
-  HOW THIS WORKS:
-  ─────────────────────────────────────────────────────────────────────────────
-  STEP 1 — DRONE SELECTOR  (data-next-bundle-selector)
-    Three cards auto-rendered from data-next-bundles + data-next-bundle-template-id.
-    Selecting a card swaps the previous drone package out of the cart
-    (data-next-selection-mode="swap") so only one drone model is ever active.
+  1. THE KIT — data-next-selector="default"
+     One data-next-option per kit; data-next-items names its packages ("1, 2x2, 3" is package 1,
+     package 2 twice and package 3). The picked option is the cart: picking another swaps its lines.
+     Inside an option, total / subtotal / total_discount are the server's price for that option.
 
-    Bundles:
-      "drone-solo"    — Drone only                       (packageId: 1)
-      "drone-battery" — Drone + 1 Extra Battery          (packageId: 1, 2)
-      "drone-pro"     — Drone + 2 Batteries + Parts Kit  (packageId: 1, 2 x2, 3)
+  2. ADD-ONS — data-next-toggle-card
+     Each card adds or removes one package as a line of its own, in any combination.
+     data-next-is-upsell="true" marks the line as an upsell, and data-next-selected="true" adds it
+     on load. data-next-toggle-display="price" writes the package's price, data-next-toggle-image its image.
 
-  STEP 2 — ACCESSORY ADD-ONS  (data-next-package-toggle)
-    Three addon toggle cards. Each card independently adds/removes its
-    package — any combination can be active. Unaffected by the drone
-    bundle swap above.
+  3. ORDER SUMMARY — data-next-each="cart.lines"
+     One copy of the <template> per cart line, then cart.discounts and the cart's totals.
+     data-next-show="cart.lines" keeps the summary hidden while the cart is empty.
 
-    Cards:
-      Extra Battery Pack  (packageId: 2)   — off by default
-      Spare Parts Kit     (packageId: 3)   — off by default
-      2-Year Guarantee    (packageId: 8)   — pre-selected (data-next-selected="true")
-
-  SHIPPING INSURANCE  (data-next-package-toggle, single-element mode)
-    Pre-selected row below the add-ons. Adds packageId 9 to the cart by
-    default (data-next-selected="true"). Toggle removes it.
-
-  PRICING
-    data-next-bundle-display must sit inside a bundle card element — the
-    SDK writes prices into it after each price fetch. For add-on cards,
-    use data-next-toggle-display inside the toggle card template.
-    For a grand-total outside any card, use data-next-display with cart totals.
-
-  ORDER SUMMARY SIDEBAR  (data-next-cart-summary)
-    Hidden until the cart has items (data-next-show="cart.hasItems").
-    Renders live line items, offer discounts, voucher discounts, and totals.
-
-  SKELETON LOADING
-    body[data-next-sdk-loading="true"] is added by the SDK while it boots.
-    .real-content is hidden; .skeleton-page is shown via CSS.
-  ─────────────────────────────────────────────────────────────────────────────
+  The cart is saved as it changes, so the checkout button is a plain link.
 -->
 
 <meta name="next-api-key" content="LLbBgtusfE2zopDcjnOY9NbrlN690zSjuedqQ04J">
 
-<!-- ═══════════════════════════════════════════════════════ REAL CONTENT ══ -->
-<div class="drone-layout real-content">
+<style>
+  .pg-drone {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --sunken: #f2efe9;
+    --line: #e3ded5;
+    --field-line: #8f887c;
+    --ink: #1b1917;
+    --muted: #5f5a52;
+    --accent: #0e6f68;
+    --on-accent: #ffffff;
+    --tint: #e0f1ef;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 
-  <!-- ── LEFT COLUMN: main content ──────────────────────────────────────── -->
-  <div class="drone-main">
+    box-sizing: border-box;
+    display: grid;
+    gap: 32px;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 20px 0;
+    background: var(--bg);
+    color: var(--ink);
+    color-scheme: light;
+    font: 16px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pg-drone {
+      --bg: #171513;
+      --surface: #201d1a;
+      --sunken: #2a2622;
+      --line: #38332d;
+      --field-line: #7d766b;
+      --ink: #f5f1ea;
+      --muted: #b5aea3;
+      --accent: #6fdcd2;
+      --on-accent: #06211f;
+      --tint: #17322f;
+      color-scheme: dark;
+    }
+  }
+  @media (min-width: 900px) {
+    .pg-drone {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 48px;
+      align-items: start;
+      margin: 24px auto;
+      padding: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+    }
+  }
+  .pg-drone *,
+  .pg-drone *::before,
+  .pg-drone *::after {
+    box-sizing: border-box;
+  }
+  .pg-drone [hidden] {
+    display: none !important;
+  }
+  html:not([data-next-ready]) .pg-drone .money {
+    visibility: hidden;
+  }
 
-    <!-- Page header -->
-    <div class="drone-header">
-      <div class="drone-reviews">
-        <span class="stars" aria-label="4.8 out of 5 stars">
-          <span class="star star--full" aria-hidden="true">★</span>
-          <span class="star star--full" aria-hidden="true">★</span>
-          <span class="star star--full" aria-hidden="true">★</span>
-          <span class="star star--full" aria-hidden="true">★</span>
-          <span class="star star--full" aria-hidden="true">★</span>
-        </span>
-        <span class="review-score">4.8/5</span>
-        <span class="review-count">12,400+ verified flyers</span>
+  .pg-drone main {
+    min-width: 0;
+  }
+
+  /* Header */
+  .pg-drone .hero {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 24px;
+    border-radius: var(--r-md);
+    background: var(--sunken);
+    object-fit: cover;
+  }
+  .pg-drone .eyebrow {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pg-drone h1 {
+    margin: 0 0 8px;
+    font: 500 clamp(32px, 6vw, 42px) / 1.08 var(--serif);
+    letter-spacing: -0.015em;
+  }
+  .pg-drone .lede {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  /* Steps */
+  .pg-drone .step {
+    margin-top: 36px;
+  }
+  .pg-drone .step-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 14px;
+  }
+  .pg-drone h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+  }
+  .pg-drone .step-num {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .pg-drone .hint {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .pg-drone .stack {
+    display: grid;
+    gap: 12px;
+  }
+
+  /* Cards: a kit and an add-on share one shape. */
+  .pg-drone .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    align-items: start;
+    width: 100%;
+    padding: 18px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms, box-shadow 160ms, background-color 160ms;
+  }
+  .pg-drone .card:hover {
+    border-color: var(--field-line);
+  }
+  .pg-drone .card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .pg-drone .card[data-next-selected]:not([data-next-selected='false']),
+  .pg-drone .card.next-selected,
+  .pg-drone .card.next-in-cart {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    background: color-mix(in srgb, var(--tint) 45%, var(--surface));
+  }
+  .pg-drone .card[data-next-loading] .money,
+  .pg-drone .card.next-loading .money {
+    opacity: 0.45;
+  }
+
+  .pg-drone .mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border: 1.5px solid var(--field-line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: transparent;
+    transition: background-color 160ms, border-color 160ms;
+  }
+  .pg-drone .mark--box {
+    border-radius: 7px;
+  }
+  .pg-drone .card[data-next-selected]:not([data-next-selected='false']) .mark,
+  .pg-drone .card.next-selected .mark,
+  .pg-drone .card.next-in-cart .mark {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .pg-drone .card-main {
+    display: block;
+    min-width: 0;
+  }
+  .pg-drone .card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .pg-drone .pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .pg-drone .pill--quiet {
+    background: var(--sunken);
+    color: var(--muted);
+  }
+  .pg-drone .card-desc {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .pg-drone .includes {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .pg-drone .includes > span {
+    display: block;
+  }
+  .pg-drone .includes > span::before {
+    content: '•';
+    margin-right: 8px;
+    color: var(--muted);
+  }
+
+  .pg-drone .card-price {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pg-drone .price {
+    font-size: 18px;
+    font-weight: 650;
+  }
+  .pg-drone .was {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .pg-drone .was:empty {
+    display: none;
+  }
+  .pg-drone .save {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pg-drone .thumb {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-sm);
+    background: var(--sunken);
+    object-fit: cover;
+  }
+  .pg-drone .thumb:not([src]) {
+    visibility: hidden;
+  }
+  .pg-drone .card--addon {
+    grid-template-columns: 24px 44px minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 14px 16px;
+  }
+  .pg-drone .card--addon .mark {
+    margin-top: 0;
+  }
+  @media (max-width: 519px) {
+    .pg-drone .card {
+      grid-template-columns: 24px minmax(0, 1fr);
+    }
+    .pg-drone .card--addon {
+      grid-template-columns: 24px 44px minmax(0, 1fr);
+    }
+    .pg-drone .card-price {
+      display: flex;
+      flex-wrap: wrap;
+      grid-column: 2;
+      align-items: baseline;
+      gap: 2px 10px;
+      margin-top: 6px;
+    }
+    .pg-drone .card--addon .card-price {
+      grid-column: 3;
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 419px) {
+    .pg-drone main .buybar {
+      gap: 12px;
+    }
+    .pg-drone .buybar .cta {
+      font-size: 15px;
+      line-height: 1.2;
+      white-space: normal;
+    }
+  }
+  .pg-drone .insurance {
+    margin-top: 12px;
+  }
+
+  /* The buy bar: follows the screen on a phone, sits under the add-ons on a desktop. */
+  .pg-drone .buybar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px -20px 0;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .pg-drone .buybar-total {
+    display: grid;
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  .pg-drone .buybar-total small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .pg-drone .buybar-total strong {
+    font-size: 20px;
+    font-weight: 650;
+  }
+  .pg-drone .cta {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 12px;
+    border-radius: var(--r-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 16px;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter 160ms, transform 160ms;
+  }
+  .pg-drone .cta:hover {
+    filter: brightness(1.08);
+  }
+  .pg-drone .cta:active {
+    transform: scale(0.99);
+  }
+  .pg-drone .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .pg-drone .assure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 16px 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .pg-drone .assure span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pg-drone .assure .cards {
+    gap: 6px;
+    margin-left: auto;
+  }
+  .pg-drone .assure img {
+    display: block;
+    height: 22px;
+    border-radius: 4px;
+  }
+  @media (min-width: 900px) {
+    .pg-drone .buybar {
+      position: static;
+      margin: 28px 0 0;
+      padding: 0;
+      border: 0;
+    }
+    .pg-drone .assure {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Order summary */
+  .pg-drone .summary {
+    padding: 24px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  @media (max-width: 899px) {
+    .pg-drone .summary {
+      order: 2;
+      margin-bottom: 24px;
+    }
+  }
+  @media (min-width: 900px) {
+    .pg-drone .summary {
+      position: sticky;
+      top: 24px;
+    }
+  }
+  .pg-drone .lines {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pg-drone .line {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    font-size: 15px;
+  }
+  .pg-drone .line img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--sunken);
+    object-fit: cover;
+  }
+  .pg-drone .line-qty {
+    color: var(--muted);    white-space: nowrap;
+  }
+  .pg-drone .line-price {
+    display: grid;
+    justify-items: end;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .pg-drone .line-price s {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .pg-drone .totals {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pg-drone .totals .t-row,
+  .pg-drone .discounts {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pg-drone .discounts {
+    display: grid;
+    gap: 8px;
+  }
+  .pg-drone .discounts[data-next-empty] {
+    display: none;
+  }
+  .pg-drone .discount {
+    color: var(--accent);
+  }
+  .pg-drone .t-total {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+    font-weight: 650;
+  }
+  .pg-drone .t-note {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-drone * {
+      transition: none !important;
+    }
+  }
+</style>
+
+<div class="pg-drone">
+  <main>
+    <img class="hero" src="/assets/mockup/drone.jpg" alt="Drone Hawk" />
+    <p class="eyebrow">Camera drone</p>
+    <h1>Drone Hawk</h1>
+    <p class="lede">4K stabilised camera · 38-minute flight time · 10 km range</p>
+
+    <section class="step">
+      <div class="step-head">
+        <h2><span class="step-num">1.</span> Choose your kit</h2>
       </div>
-      <div class="drone-sale-banner">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="14" height="14"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        Limited Stock — Ships Within 24 Hours
+      <div class="stack" data-next-selector="default" role="group" aria-label="Choose your kit">
+        <button type="button" class="card" data-next-option="drone-solo" data-next-items="1">
+          <span class="mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+          <span class="card-main">
+            <span class="card-title">Drone only</span>
+            <span class="card-desc">Drone Hawk · 4K camera · 38-min battery</span>
+            <span class="includes"><span>1× Drone Hawk</span></span>
+          </span>
+          <span class="card-price">
+            <span class="price money" data-next-query="total" data-next-empty="…"></span>
+            <s class="was money" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+            <span class="save money" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+          </span>
+        </button>
+
+        <button type="button" class="card" data-next-option="drone-battery" data-next-items="1, 2" data-next-selected>
+          <span class="mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+          <span class="card-main">
+            <span class="card-title">Drone + extra battery <span class="pill">Most popular</span></span>
+            <span class="card-desc">Double your flight time: up to 76 minutes</span>
+            <span class="includes"><span>1× Drone Hawk</span><span>1× Drone Extra Battery</span></span>
+          </span>
+          <span class="card-price">
+            <span class="price money" data-next-query="total" data-next-empty="…"></span>
+            <s class="was money" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+            <span class="save money" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+          </span>
+        </button>
+
+        <button type="button" class="card" data-next-option="drone-pro" data-next-items="1, 2x2, 3">
+          <span class="mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+          <span class="card-main">
+            <span class="card-title">Pro bundle <span class="pill">Best value</span></span>
+            <span class="card-desc">Everything you need to fly like a pro</span>
+            <span class="includes">
+              <span>1× Drone Hawk</span><span>2× Drone Extra Battery</span><span>1× Drone Extra Propeller Set</span>
+            </span>
+          </span>
+          <span class="card-price">
+            <span class="price money" data-next-query="total" data-next-empty="…"></span>
+            <s class="was money" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+            <span class="save money" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+          </span>
+        </button>
       </div>
-      <h1 class="drone-title">Drone Hawk</h1>
-      <p class="drone-subtitle">4K stabilised camera · 38-min flight time · 10km range</p>
-    </div>
+    </section>
 
-    <!-- ───────────────────────────────────────────────────────────────────
-      STEP 1: CHOOSE YOUR DRONE
-      data-next-bundle-selector activates the bundle selector.
-      Cards are auto-rendered from data-next-bundles + data-next-bundle-template-id.
-      data-next-selection-mode="swap" ensures only one drone bundle is active
-      at a time — selecting a new card atomically replaces the previous
-      bundle's packages in the cart before adding the new ones.
-    ──────────────────────────────────────────────────────────────────── -->
-    <div class="section-block">
-      <div class="section-label">
-        <span class="section-step">1</span>
-        <span class="section-title">Choose Your Drone</span>
+    <section class="step">
+      <div class="step-head">
+        <h2><span class="step-num">2.</span> Add accessories</h2>
+        <span class="hint">Optional</span>
       </div>
+      <div class="stack" data-next-package-toggle>
+        <button type="button" class="card card--addon" data-next-toggle-card data-next-package-id="2" data-next-is-upsell="true">
+          <span class="mark mark--box" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+          <img class="thumb" data-next-toggle-image alt="" />
+          <span class="card-main">
+            <span class="card-title"><span data-next-query="package.2.variant_title" data-next-empty="Extra battery"></span></span>
+            <span class="card-desc">Adds 38 minutes of flight time · Fast-charges in 60 minutes</span>
+          </span>
+          <span class="card-price">
+            <span class="price money" data-next-toggle-display="price"></span>
+          </span>
+        </button>
 
-      <!--
-        data-next-bundle-template-id — ID of <template> used to render each card.
-        data-next-bundles — JSON array of bundle definitions. Each entry is rendered
-          using the template. Required fields: "id", "items". All other keys are
-          available as {bundle.key} in the template.
-          "selected": "true" marks the default pre-selected card.
-      -->
-      <div class="drone-cards"
-           role="radiogroup"
-           aria-label="Drone model options"
-           data-next-bundle-selector
-           data-next-selection-mode="swap"
-           data-next-bundle-template-id="drone-bundle-tpl"
-           data-next-bundles='[
-             {
-               "id": "drone-solo",
-               "items": [{"packageId": 1, "quantity": 1}],
-               "title": "Drone Only",
-               "image": "/assets/mockup/drone.jpg",
-               "desc": "Drone Hawk · 4K camera · 38-min battery",
-               "specs": "<li>1\u00d7 Drone Hawk</li>"
-             },
-             {
-               "id": "drone-battery",
-               "items": [{"packageId": 1, "quantity": 1}, {"packageId": 2, "quantity": 1}],
-               "selected": "true",
-               "title": "Drone + Extra Battery",
-               "image": "/assets/mockup/drone.jpg",
-               "desc": "Double your flight time — fly up to 76 min",
-               "specs": "<li>1\u00d7 Drone Hawk</li><li>1\u00d7 Drone Extra Battery</li>",
-               "badge": "Most Popular",
-               "badgeClass": "badge--popular",
-               "ribbon": "Most Popular"
-             },
-             {
-               "id": "drone-pro",
-               "items": [{"packageId": 1, "quantity": 1}, {"packageId": 2, "quantity": 2}, {"packageId": 3, "quantity": 1}],
-               "title": "Pro Bundle",
-               "image": "/assets/mockup/drone.jpg",
-               "desc": "Everything you need to fly like a pro",
-               "specs": "<li>1\u00d7 Drone Hawk</li><li>2\u00d7 Drone Extra Battery</li><li>1\u00d7 Drone Extra Propeller Set</li>",
-               "badge": "Best Value",
-               "badgeClass": "badge--value"
-             }
-           ]'>
-      </div><!-- /.drone-cards / data-next-bundle-selector -->
+        <button type="button" class="card card--addon" data-next-toggle-card data-next-package-id="3" data-next-is-upsell="true">
+          <span class="mark mark--box" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+          <img class="thumb" data-next-toggle-image alt="" />
+          <span class="card-main">
+            <span class="card-title"><span data-next-query="package.3.variant_title" data-next-empty="Spare parts kit"></span></span>
+            <span class="card-desc">4× propeller blades · Guards · Landing gear</span>
+          </span>
+          <span class="card-price">
+            <span class="price money" data-next-toggle-display="price"></span>
+          </span>
+        </button>
 
-      <!--
-        Card template — rendered once per bundle def above.
-        {bundle.*} vars are replaced with values from the JSON.
-        .card-ribbon and .badge use :empty { display: none } in CSS so they
-        vanish when the def omits "ribbon" / "badge".
-        data-next-selected="{bundle.selected}" pre-selects the card when
-        the def contains "selected": "true".
-      -->
-      <template id="drone-bundle-tpl">
-        <div class="drone-card"
-             role="radio"
-             aria-checked="false"
-             data-next-bundle-card
-             data-next-selected="{bundle.selected}">
-
-          <!-- Full-card click overlay. z-index:1 sits below interactive children. -->
-          <div class="card-click-overlay"></div>
-
-          <!-- Ribbon — hidden via .card-ribbon:empty when "ribbon" is not in def. -->
-          <div class="card-ribbon">{bundle.ribbon}</div>
-
-          <div class="card-body">
-            <div class="card-left">
-              <div class="card-radio" aria-hidden="true"></div>
-              <img class="card-drone-img"
-                   loading="lazy"
-                   src="{bundle.image}"
-                   alt="{bundle.title}">
-            </div>
-
-            <div class="card-info">
-              <p class="card-title">
-                {bundle.title}
-                <!-- Badge — hidden via .badge:empty when "badge" is not in def. -->
-                <span class="badge {bundle.badgeClass}">{bundle.badge}</span>
-              </p>
-              <p class="card-desc">{bundle.desc}</p>
-              <ul class="card-specs">{bundle.specs}</ul>
-            </div>
-
-            <div class="card-pricing">
-              <!--
-                data-next-bundle-display targets:
-                  "price"          — discounted total
-                  "originalPrice"  — retail/original price
-                  "discountAmount" — amount saved
-                Prices update automatically when currency or cart state changes.
-                :empty rules in CSS hide elements when the SDK leaves them blank.
-              -->
-              <p class="price-original" data-next-bundle-display="originalPrice"></p>
-              <p class="price-current"  data-next-bundle-display="price"></p>
-              <p class="price-savings"  data-next-bundle-display="discountAmount"></p>
-            </div>
-          </div>
-        </div>
-      </template>
-    </div><!-- /.section-block (step 1) -->
-
-
-    <!-- ───────────────────────────────────────────────────────────────────
-      STEP 2: BUILD YOUR BUNDLE — ACCESSORY ADD-ONS
-      data-next-package-toggle activates the addon toggle on the list.
-      Cards are auto-rendered from data-next-packages + data-next-toggle-template-id.
-
-      Any combination of cards can be active simultaneously — each toggles
-      its package independently. Unaffected by the drone bundle swap above.
-
-      SDK adds to each rendered card:
-        .next-in-cart     — package is currently in the cart
-        .next-not-in-cart — package is not in the cart
-      These drive the toggle checkbox visual via CSS without a real <input>.
-
-      data-next-toggle-display on elements inside the template writes the
-      price field value after each price fetch. No value defaults to "price"
-      (discounted total). Use "originalPrice" for the retail/compare price.
-    ──────────────────────────────────────────────────────────────────── -->
-    <div class="section-block">
-      <div class="section-label">
-        <span class="section-step">2</span>
-        <span class="section-title">Customize Your Bundle</span>
-        <span class="section-hint">Optional — add more to save more</span>
-      </div>
-
-      <!--
-        data-next-packages — JSON array drives auto-render; one card per entry.
-        Each entry must include packageId. Custom keys (desc, badge) are exposed
-        as {toggle.desc}, {toggle.badge} in the template alongside SDK built-ins
-        (name, image, quantity, variantName, productName, sku, isRecurring, …).
-        "selected": true pre-adds that package to the cart on load.
-      -->
-      <div class="addon-list"
-           data-next-package-toggle
-           data-next-toggle-template-id="addon-toggle-tpl"
-           data-next-packages='[
-             { "packageId": 2, "desc": "Add 38 min flight time · Fast-charge in 60 min" },
-             { "packageId": 3, "desc": "4× propeller blades · Guards · Landing gear" },
-             { "packageId": 8, "selected": true, "badge": "Recommended",
-               "desc": "Full replacement · Crash damage · No questions asked" }
-           ]'>
-      </div><!-- /.addon-list / data-next-package-toggle -->
-
-      <template id="addon-toggle-tpl">
-        <div class="addon-card" role="checkbox" aria-checked="false"
-             data-next-toggle-card
-             data-next-is-upsell="true">
-          <span class="addon-check" aria-hidden="true"></span>
-          <img class="addon-icon" data-next-toggle-image alt="" aria-hidden="true">
-          <div class="addon-info">
-            <p class="addon-name">
-              {toggle.name}
-              <span class="addon-badge">{toggle.badge}</span>
-            </p>
-            <p class="addon-desc">{toggle.desc}</p>
-          </div>
-          <div class="addon-price-col">
-            <span class="addon-price" data-next-toggle-display></span>
-            <span class="addon-price-retail" data-next-toggle-display="originalPrice"></span>
-          </div>
-        </div>
-      </template>
-    </div><!-- /.section-block (step 2) -->
-
-
-    <!-- ───────────────────────────────────────────────────────────────────
-      SHIPPING INSURANCE TOGGLE
-      Sits outside the step sections as a secondary, lower-prominence row.
-      Single-element mode: data-next-package-toggle on the element itself.
-      data-next-is-upsell="true" + data-next-selected="true" pre-adds it.
-    ──────────────────────────────────────────────────────────────────── -->
-    <div class="insurance-row"
-         role="checkbox"
-         aria-checked="true"
-         data-next-package-toggle
-         data-next-package-id="9"
-         data-next-is-upsell="true"
-         data-next-selected="true">
-      <span class="insurance-check" aria-hidden="true"></span>
-      <img class="insurance-icon" data-next-toggle-image alt="" aria-hidden="true">
-      <span class="insurance-text">
-        <strong>Shipping Insurance</strong>
-        <small>Covers loss, theft, or transit damage</small>
-      </span>
-      <span class="insurance-price" data-next-toggle-display></span>
-    </div>
-
-
-    <!-- ───────────────────────────────────────────────────────────────────
-      CHECKOUT FOOTER
-      Pricing block reads from the active bundle card (drone selector).
-      The checkout button triggers add-to-cart and redirects to /checkout.
-
-      data-next-action="add-to-cart" — SDK adds selected bundle + add-ons
-      data-next-url="/checkout"      — redirect after API call completes
-      data-next-loading="true"       — SDK attribute during the API call;
-        style [data-next-loading="true"] to show a spinner/disabled state.
-    ──────────────────────────────────────────────────────────────────── -->
-    <div class="drone-footer">
-
-      <div class="footer-cta">
-        <button class="btn-checkout"
-                data-next-action="add-to-cart"
-                data-next-url="/checkout">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" width="18" height="18">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          Add to Cart &amp; Checkout
+        <button type="button" class="card card--addon" data-next-toggle-card data-next-package-id="8" data-next-is-upsell="true" data-next-selected="true">
+          <span class="mark mark--box" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          </span>
+          <img class="thumb" data-next-toggle-image alt="" />
+          <span class="card-main">
+            <span class="card-title">
+              <span data-next-query="package.8.variant_title" data-next-empty="2-year guarantee"></span>
+              <span class="pill pill--quiet">Recommended</span>
+            </span>
+            <span class="card-desc">Full replacement · Crash damage · No questions asked</span>
+          </span>
+          <span class="card-price">
+            <span class="price money" data-next-toggle-display="price"></span>
+          </span>
         </button>
       </div>
 
-      <!-- Trust signals -->
-      <div class="trust-row">
-        <div class="trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>Secure Checkout</span>
-        </div>
-        <div class="trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>30-Day Returns</span>
-        </div>
-        <div class="trust-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          <span>Free Shipping $150+</span>
-        </div>
+      <button type="button" class="card card--addon insurance" data-next-toggle-card data-next-package-id="9" data-next-is-upsell="true" data-next-selected="true">
+        <span class="mark mark--box" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+        </span>
+        <img class="thumb" data-next-toggle-image alt="" />
+        <span class="card-main">
+          <span class="card-title">Shipping insurance</span>
+          <span class="card-desc">Covers loss, theft or transit damage</span>
+        </span>
+        <span class="card-price">
+          <span class="price money" data-next-toggle-display="price"></span>
+        </span>
+      </button>
+    </section>
+
+    <div class="buybar">
+      <span class="buybar-total">
+        <small>Total</small>
+        <strong class="money" data-next-query="cart.total" data-next-empty="…"></strong>
+      </span>
+      <a class="cta" href="/checkout">Continue to checkout</a>
+    </div>
+    <p class="assure">
+      <span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+        Secure checkout
+      </span>
+      <span>30-day returns</span>
+      <span class="cards">
+        <img loading="lazy" src="/assets/pm/cards/visa.svg" alt="Visa" />
+        <img loading="lazy" src="/assets/pm/cards/mastercard.svg" alt="Mastercard" />
+        <img loading="lazy" src="/assets/pm/cards/american-express.svg" alt="American Express" />
+        <img loading="lazy" src="/assets/pm/cards/discover.svg" alt="Discover" />
+      </span>
+    </p>
+  </main>
+
+  <aside class="summary" data-next-show="cart.lines" aria-label="Order summary">
+    <h2>Order summary</h2>
+    <ul class="lines" data-next-each="cart.lines">
+      <template>
+        <li class="line">
+          <img data-next-query="image" alt="" />
+          <span>
+            <span data-next-query="product_title"></span>
+            <span class="line-qty">× <span data-next-query="quantity"></span></span>
+          </span>
+          <span class="line-price">
+            <s data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+            <span data-next-query="total"></span>
+          </span>
+        </li>
+      </template>
+    </ul>
+
+    <div class="totals">
+      <div class="t-row">
+        <span>Subtotal</span>
+        <span data-next-query="cart.subtotal"></span>
       </div>
-
-      <div class="payment-row">
-        <img loading="lazy" src="/assets/pm/cards/visa.svg" alt="Visa" class="pay-icon">
-        <img loading="lazy" src="/assets/pm/cards/mastercard.svg" alt="Mastercard" class="pay-icon">
-        <img loading="lazy" src="/assets/pm/cards/american-express.svg" alt="Amex" class="pay-icon">
-        <img loading="lazy" src="/assets/pm/cards/discover.svg" alt="Discover" class="pay-icon">
-      </div>
-
-    </div><!-- /.drone-footer -->
-
-  </div><!-- /.drone-main -->
-
-
-  <!-- ── RIGHT COLUMN: sticky order summary ─────────────────────────────── -->
-  <!--
-    Hidden until the cart has at least one line.
-    data-next-show="cart.hasItems" — SDK toggles visibility automatically.
-  -->
-  <div class="drone-sidebar" data-next-show="cart.hasItems">
-    <div class="order-summary">
-      <p class="order-summary-title">Order Summary</p>
-
-      <!--
-        data-next-cart-summary wraps the entire summary template.
-        The SDK re-renders the inner <template> on every cart recalculate.
-      -->
-      <div data-next-cart-summary>
+      <div class="discounts" data-next-each="cart.discounts">
         <template>
-
-          <!-- LINE ITEMS
-            data-summary-lines renders one <li> per cart line.
-            Available variables: {line.image}, {line.name}, {line.quantity},
-            {line.productName}, {line.variantName}, {line.sku},
-            {line.unitPrice}, {line.originalUnitPrice},
-            {line.price}, {line.originalPrice}, {line.discountAmount}.
-            Use data-next-show="line.hasDiscount" to render elements only on
-            discounted lines (e.g. a strikethrough original price).
-          -->
-          <ul class="summary-lines" data-summary-lines>
-            <template>
-              <li class="summary-line">
-                <img class="summary-img"
-                     src="{line.image}"
-                     alt="{line.name}"
-                     onerror="this.style.display='none'">
-                <div class="summary-line-info">
-                  <p class="summary-line-name">{line.quantity}× {line.productName}</p>
-                  <p class="summary-line-meta">{line.variantName}</p>
-                </div>
-                <div class="summary-line-price">
-                  <span class="summary-line-original" data-next-show="line.hasDiscount">{line.originalPrice}</span>
-                  <span class="summary-line-total">{line.price}</span>
-                  <span class="summary-line-original" data-next-show="line.quantity > 1">{line.unitPrice}/ea</span>
-                </div>
-              </li>
-            </template>
-          </ul>
-
-          <div class="summary-totals">
-            <div class="summary-row">
-              <span>Subtotal</span>
-              <span>{subtotal}</span>
-            </div>
-
-            <!-- Offer discounts (e.g. bundle discount, flash sale) -->
-            <ul class="discount-list" data-summary-offer-discounts>
-              <template>
-                <li class="discount-item">
-                  <span class="discount-name">{discount.name}</span>
-                  <span class="discount-amount">−{discount.amount}</span>
-                </li>
-              </template>
-            </ul>
-
-            <!-- Coupon / voucher discounts (purple accent) -->
-            <ul class="discount-list" data-summary-voucher-discounts>
-              <template>
-                <li class="discount-item discount-item--voucher">
-                  <span class="discount-name">{discount.name}</span>
-                  <span class="discount-amount">−{discount.amount}</span>
-                </li>
-              </template>
-            </ul>
-
-            <div class="summary-row summary-row--shipping">
-              <span>Shipping</span>
-              <span>{shipping}</span>
-            </div>
-
-            <div class="summary-row summary-row--total">
-              <span>Total</span>
-              <span>{total}</span>
-            </div>
+          <div class="t-row discount">
+            <span data-next-query="name"></span>
+            <span>−<span data-next-query="amount"></span></span>
           </div>
-
         </template>
-      </div><!-- /data-next-cart-summary -->
-
-    </div><!-- /.order-summary -->
-  </div><!-- /.drone-sidebar -->
-
-</div><!-- /.drone-layout -->
-
-
-<!-- ═══════════════════════════════════════════════════ SKELETON PAGE ════ -->
-<!--
-  Shown while body[data-next-sdk-loading="true"].
-  Mirrors the layout of .drone-layout so there is no layout shift on init.
-  aria-hidden="true" removes it from the accessibility tree.
--->
-<div class="drone-layout skeleton-page" aria-hidden="true">
-  <div class="drone-main">
-    <!-- Header skeleton -->
-    <div class="skel-header">
-      <div class="skel-line skel-line--stars"></div>
-      <div class="skel-line skel-line--title"></div>
-      <div class="skel-line skel-line--sub"></div>
-    </div>
-    <!-- Step 1 label + drone cards -->
-    <div class="skel-section">
-      <div class="skel-line skel-line--label"></div>
-      <div class="skel-cards">
-        <div class="skel-card">
-          <div class="skel-circle"></div>
-          <div class="skel-img-block"></div>
-          <div class="skel-card-lines">
-            <div class="skel-line skel-line--sm"></div>
-            <div class="skel-line skel-line--xs"></div>
-          </div>
-        </div>
-        <div class="skel-card">
-          <div class="skel-circle"></div>
-          <div class="skel-img-block"></div>
-          <div class="skel-card-lines">
-            <div class="skel-line skel-line--sm"></div>
-            <div class="skel-line skel-line--xs"></div>
-          </div>
-        </div>
-        <div class="skel-card">
-          <div class="skel-circle"></div>
-          <div class="skel-img-block"></div>
-          <div class="skel-card-lines">
-            <div class="skel-line skel-line--sm"></div>
-            <div class="skel-line skel-line--xs"></div>
-          </div>
-        </div>
+      </div>
+      <div class="t-row">
+        <span>Shipping</span>
+        <span data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
+        <span data-next-show="cart.shipping_method.price == 0">Free</span>
+      </div>
+      <div class="t-row t-total">
+        <span>Total</span>
+        <span data-next-query="cart.total" data-next-empty="…"></span>
       </div>
     </div>
-    <!-- Step 2 label + addon rows -->
-    <div class="skel-section">
-      <div class="skel-line skel-line--label"></div>
-      <div class="skel-addons">
-        <div class="skel-addon"></div>
-        <div class="skel-addon"></div>
-        <div class="skel-addon"></div>
-      </div>
-    </div>
-    <!-- Checkout button -->
-    <div class="skel-btn"></div>
-  </div>
-  <div class="drone-sidebar">
-    <div class="skel-summary">
-      <div class="skel-line skel-line--sm"></div>
-      <div class="skel-line skel-line--xs"></div>
-      <div class="skel-line skel-line--sm"></div>
-      <div class="skel-line skel-line--xs"></div>
-    </div>
-  </div>
+    <p class="t-note">Taxes are confirmed at checkout.</p>
+  </aside>
 </div>
 
-
 <script>
-  window.addEventListener('next:initialized', function() {
+  (window.nextReady ||= []).push((next) => {
     next.exitIntent({
       image: 'https://placehold.co/600x400',
-      action: async () => {
-        const result = await next.applyCoupon('EXIT10');
-        if (result.success) {
-          console.log('Coupon applied:', result.message);
-        } else {
-          console.log('Coupon failed:', result.message);
-        }
-      }
+      action: () => next.actions.applyCoupon({ code: 'EXIT10' }),
     });
   });
 </script>
-
-<style>
-  /* ============================================================================
-     DESIGN TOKENS
-     Edit this block to rebrand the entire component.
-     =========================================================================*/
-  :root {
-    /* Brand — dark tech / orange-amber accent */
-    --color-primary:        #f97316; /* orange — selected state, CTA button    */
-    --color-primary-dark:   #ea580c; /* darker orange on hover                 */
-    --color-primary-light:  #fff7ed; /* warm tint — selected card background   */
-    --color-primary-glow:   rgba(249, 115, 22, 0.18); /* focus ring shadow     */
-    --color-success:        #059669; /* green — savings, guarantee badge       */
-    --color-danger:         #dc2626; /* red — strikethrough price line         */
-    --color-purple:         #7c3aed; /* voucher/coupon discount color          */
-    --color-popular:        #2563eb; /* blue — Most Popular badge              */
-
-    /* Text */
-    --color-text:           #111827;
-    --color-text-secondary: #374151;
-    --color-muted:          #6b7280;
-    --color-muted-light:    #9ca3af;
-
-    /* Surfaces & borders */
-    --color-bg:             #f8fafc;
-    --color-bg-white:       #ffffff;
-    --color-bg-subtle:      #f9fafb;
-    --color-border:         #e5e7eb;
-    --color-border-light:   #f3f4f6;
-
-    /* Skeleton shimmer */
-    --color-skel-base:      #f3f4f6;
-    --color-skel-shine:     #e5e7eb;
-
-    /* Shape */
-    --radius-card:   12px;
-    --radius-btn:    50px;
-    --radius-badge:  20px;
-    --radius-addon:  10px;
-    --radius-check:  6px;
-  }
-
-  /* ── Base ─────────────────────────────────────────────────────────────── */
-  /*
-    [!] body rule bleeds into your theme. Scope to a wrapper in production.
-  */
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: var(--color-bg);
-    margin: 0; padding: 32px 16px;
-    color: var(--color-text);
-  }
-
-  /* ── Page layout ──────────────────────────────────────────────────────── */
-  .drone-layout {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 20px;
-    align-items: start;
-    width: 100%; max-width: 860px; margin: 0 auto;
-  }
-
-  .drone-main {
-    min-width: 0;
-    background: var(--color-bg-white);
-    border-radius: 16px;
-    padding: 28px 24px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.06);
-    display: flex; flex-direction: column; gap: 20px;
-  }
-
-  .drone-sidebar {
-    min-width: 0;
-    position: sticky;
-    top: 24px;
-  }
-
-  /* ── Header ───────────────────────────────────────────────────────────── */
-  .drone-header { display: flex; flex-direction: column; gap: 6px; }
-
-  .drone-reviews {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 13px; color: var(--color-muted);
-  }
-  .stars { display: flex; }
-  .star--full  { color: #f59e0b; }
-  .star--half  { color: #f59e0b; opacity: .5; }
-  .review-score { font-weight: 600; color: var(--color-text); }
-
-  .drone-sale-banner {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: #fff7ed; color: var(--color-primary-dark);
-    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
-    padding: 4px 10px; border-radius: 6px; border: 1px solid #fed7aa;
-    width: fit-content;
-  }
-
-  .drone-title {
-    font-size: 24px; font-weight: 800;
-    color: var(--color-text); margin: 0;
-    line-height: 1.2;
-  }
-  .drone-subtitle { font-size: 13px; color: var(--color-muted); margin: 0; }
-
-  /* ── Section labels ───────────────────────────────────────────────────── */
-  .section-block { display: flex; flex-direction: column; gap: 12px; }
-
-  .section-label {
-    display: flex; align-items: center; gap: 8px;
-    flex-wrap: wrap;
-  }
-  .section-step {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: var(--color-primary); color: #fff;
-    font-size: 12px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .section-title { font-size: 15px; font-weight: 700; color: var(--color-text); }
-  .section-hint  { font-size: 12px; color: var(--color-muted); }
-
-  /* ── Drone selection cards ────────────────────────────────────────────── */
-  .drone-cards { display: flex; flex-direction: column; gap: 8px; }
-
-  .drone-card {
-    position: relative;
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-card);
-    background: var(--color-bg-white);
-    cursor: pointer; overflow: hidden;
-    transition: border-color .15s, box-shadow .15s;
-    user-select: none;
-  }
-  .drone-card:hover { border-color: var(--color-muted-light); }
-
-  /* SDK adds .next-selected to the active card */
-  .drone-card.next-selected {
-    border-color: var(--color-primary);
-    background: var(--color-primary-light);
-    box-shadow: 0 0 0 3px var(--color-primary-glow);
-  }
-
-  /* Full-card click overlay — z-index:1 so variant buttons inside sit above */
-  .card-click-overlay {
-    position: absolute; inset: 0;
-    border-radius: calc(var(--radius-card) - 2px);
-    cursor: pointer; z-index: 1;
-  }
-
-  .card-body {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: start;
-    gap: 14px;
-    padding: 16px 18px;
-  }
-
-  .card-left {
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-  }
-
-  /*
-    Radio indicator — CSS-only, no <input type="radio"> needed.
-    State driven by .next-selected on the parent .drone-card.
-  */
-  .card-radio {
-    width: 20px; height: 20px; border-radius: 50%;
-    border: 2px solid var(--color-border); background: var(--color-bg-white);
-    flex-shrink: 0; position: relative;
-    transition: border-color .15s;
-  }
-  .drone-card.next-selected .card-radio { border-color: var(--color-primary); }
-  .card-radio::after {
-    content: ''; position: absolute;
-    inset: 3px; border-radius: 50%;
-    background: var(--color-primary); opacity: 0; transition: opacity .15s;
-  }
-  .drone-card.next-selected .card-radio::after { opacity: 1; }
-
-  .card-drone-img {
-    width: 72px; height: 54px; object-fit: cover;
-    border-radius: 6px; background: #f1f5f9;
-  }
-
-  .card-info { min-width: 0; }
-
-  .card-title {
-    font-size: 14px; font-weight: 700; color: var(--color-text);
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    margin: 0 0 3px;
-  }
-  .card-desc  { font-size: 12px; color: var(--color-muted); margin: 0 0 6px; }
-
-  .card-specs {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; flex-direction: column; gap: 2px;
-  }
-  .card-specs li {
-    font-size: 11px; color: var(--color-text-secondary);
-    padding-left: 12px; position: relative;
-  }
-  .card-specs li::before {
-    content: '✓'; position: absolute; left: 0;
-    color: var(--color-success); font-size: 10px; font-weight: 700;
-  }
-
-  .card-pricing { text-align: right; white-space: nowrap; padding-top: 2px; }
-
-  .price-original {
-    font-size: 11px; color: var(--color-muted-light);
-    position: relative; display: inline-block; margin: 0;
-  }
-  .price-original::after {
-    content: ''; position: absolute;
-    left: 0; top: 50%; right: 0;
-    border-top: 1.5px solid var(--color-danger);
-    transform: rotate(-10deg);
-  }
-  .price-original:empty { display: none; }
-
-  .price-current  { font-size: 16px; font-weight: 800; color: var(--color-text); margin: 2px 0; }
-  .price-current:empty { display: none; }
-
-  .price-savings  { font-size: 11px; font-weight: 700; color: var(--color-success); margin: 0; }
-  .price-savings:empty { display: none; }
-
-  /*
-    Badges — pill labels on card titles.
-    .badge--popular: blue  (Most Popular)
-    .badge--value:   green (Best Value)
-  */
-  .badge {
-    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
-    padding: 2px 7px; border-radius: var(--radius-badge);
-    white-space: nowrap;
-  }
-  .badge:empty { display: none; }
-  .badge--popular { background: #eff6ff; color: var(--color-popular); }
-  .badge--value   { background: #ecfdf5; color: var(--color-success); }
-
-  /*
-    Best-seller ribbon — top-right corner of the card.
-    Hidden on smaller cards; visible only on the .card-ribbon element.
-  */
-  .card-ribbon {
-    position: absolute; top: 0; right: 0;
-    background: var(--color-popular); color: #fff;
-    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
-    padding: 4px 10px;
-    border-radius: 0 calc(var(--radius-card) - 2px) 0 var(--radius-card);
-    z-index: 2;
-  }
-  .card-ribbon:empty { display: none; }
-
-  /* ── Add-on toggle cards ──────────────────────────────────────────────── */
-  .addon-list { display: flex; flex-direction: column; gap: 8px; }
-
-  .addon-card {
-    display: grid;
-    grid-template-columns: 24px 40px 1fr auto;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-addon);
-    background: var(--color-bg-white);
-    cursor: pointer;
-    transition: border-color .15s, background .15s;
-    user-select: none;
-  }
-  .addon-card:hover { border-color: var(--color-muted-light); }
-
-  /* SDK adds .next-in-cart when this package is active in the cart */
-  .addon-card.next-in-cart {
-    border-color: var(--color-primary);
-    background: var(--color-primary-light);
-  }
-
-  /*
-    CSS-driven checkbox — no <input> needed.
-    State is authoritative from cart state via .next-in-cart.
-  */
-  .addon-check {
-    width: 20px; height: 20px;
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-check);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; background: var(--color-bg-white);
-    transition: border-color .15s, background .15s;
-    position: relative;
-  }
-  .addon-card.next-in-cart .addon-check {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
-  }
-  .addon-check::after {
-    content: ''; display: block;
-    width: 5px; height: 9px;
-    border: 2px solid #fff;
-    border-top: none; border-left: none;
-    transform: rotate(45deg) translateY(-1px);
-    opacity: 0; transition: opacity .15s;
-  }
-  .addon-card.next-in-cart .addon-check::after { opacity: 1; }
-
-  /* Addon icon circle */
-  .addon-icon {
-    width: 36px; height: 36px; border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  .addon-info { min-width: 0; }
-  .addon-name {
-    font-size: 13px; font-weight: 700; color: var(--color-text);
-    display: flex; align-items: center; gap: 6px;
-    margin: 0 0 2px;
-  }
-  .addon-desc { font-size: 11px; color: var(--color-muted); margin: 0; }
-
-  .addon-badge {
-    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
-    padding: 2px 7px; border-radius: 20px;
-    background: #ecfdf5; color: var(--color-success);
-  }
-  .addon-badge:empty { display: none; }
-
-  .addon-price-col { text-align: right; white-space: nowrap; }
-  .addon-price       { display: block; font-size: 14px; font-weight: 700; color: var(--color-text); }
-  .addon-price-retail {
-    display: block; font-size: 11px; color: var(--color-muted-light);
-    text-decoration: line-through;
-  }
-  .addon-price-retail:empty { display: none; }
-
-  /* Guarantee card — slightly elevated to draw attention */
-  .addon-card--guarantee { border-style: dashed; }
-  .addon-card--guarantee.next-in-cart { border-style: solid; }
-
-  /* ── Shipping insurance row ───────────────────────────────────────────── */
-  .insurance-row {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 14px;
-    background: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-light);
-    border-radius: 8px;
-    cursor: pointer; user-select: none;
-    transition: border-color .15s;
-  }
-  .insurance-row:hover { border-color: var(--color-muted-light); }
-  .insurance-row.next-in-cart { border-color: var(--color-primary); background: var(--color-primary-light); }
-
-  .insurance-check {
-    width: 20px; height: 20px; border-radius: var(--radius-check); flex-shrink: 0;
-    border: 2px solid var(--color-border); background: var(--color-bg-white);
-    display: flex; align-items: center; justify-content: center;
-    position: relative; transition: border-color .15s, background .15s;
-  }
-  .insurance-row.next-in-cart .insurance-check {
-    border-color: var(--color-primary); background: var(--color-primary);
-  }
-  .insurance-check::after {
-    content: ''; display: block;
-    width: 5px; height: 9px;
-    border: 2px solid #fff; border-top: none; border-left: none;
-    transform: rotate(45deg) translateY(-1px);
-    opacity: 0; transition: opacity .15s;
-  }
-  .insurance-row.next-in-cart .insurance-check::after { opacity: 1; }
-
-  .insurance-icon { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-  .insurance-text { flex: 1; min-width: 0; }
-  .insurance-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--color-text); }
-  .insurance-text small  { display: block; font-size: 11px; color: var(--color-muted); }
-  .insurance-price { font-size: 13px; font-weight: 600; color: var(--color-text); white-space: nowrap; }
-
-  /* ── Footer ───────────────────────────────────────────────────────────── */
-  .drone-footer { display: flex; flex-direction: column; gap: 12px; }
-
-  .footer-cta { display: flex; flex-direction: column; gap: 8px; }
-
-  .btn-checkout {
-    width: 100%;
-    background: var(--color-primary);
-    color: #fff;
-    border: none; border-radius: var(--radius-btn);
-    font-size: 16px; font-weight: 700;
-    padding: 14px 24px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    transition: background .15s, transform .1s;
-  }
-  .btn-checkout:hover  { background: var(--color-primary-dark); }
-  .btn-checkout:active { transform: scale(.98); }
-
-  /* SDK adds data-next-loading="true" during the API call */
-  [data-next-action][data-next-loading="true"] {
-    opacity: .7; cursor: wait; pointer-events: none;
-  }
-
-  .trust-row {
-    display: flex; align-items: center; justify-content: center;
-    gap: 16px; flex-wrap: wrap;
-  }
-  .trust-item {
-    display: flex; align-items: center; gap: 4px;
-    font-size: 12px; color: var(--color-muted);
-  }
-  .trust-item svg { color: var(--color-muted-light); }
-
-  .payment-row {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .pay-icon { height: 22px; width: auto; opacity: .6; }
-
-  /* ── Order summary sidebar ────────────────────────────────────────────── */
-  .order-summary {
-    background: var(--color-bg-white);
-    border-radius: var(--radius-card);
-    padding: 20px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.06);
-  }
-  .order-summary-title {
-    font-size: 14px; font-weight: 700; color: var(--color-text);
-    margin: 0 0 14px; padding-bottom: 10px;
-    border-bottom: 1px solid var(--color-border-light);
-  }
-
-  .summary-lines {
-    list-style: none; margin: 0 0 12px; padding: 0;
-    display: flex; flex-direction: column; gap: 10px;
-  }
-  .summary-line {
-    display: flex; align-items: flex-start; gap: 10px;
-  }
-  .summary-img {
-    width: 44px; height: 44px; object-fit: cover;
-    border-radius: 6px; background: var(--color-bg-subtle); flex-shrink: 0;
-  }
-  .summary-line-info { flex: 1; min-width: 0; }
-  .summary-line-name { font-size: 12px; font-weight: 600; color: var(--color-text); margin: 0 0 2px; }
-  .summary-line-meta { font-size: 11px; color: var(--color-muted); margin: 0; }
-  .summary-line-price { text-align: right; white-space: nowrap; }
-  .summary-line-original {
-    display: block; font-size: 11px; color: var(--color-muted-light);
-    text-decoration: line-through;
-  }
-  /* The strikethrough span uses data-next-show="line.hasDiscount" — the SDK
-     removes the element entirely on full-priced lines, so no display rule is
-     needed here. */
-  .summary-line-total { display: block; font-size: 13px; font-weight: 700; color: var(--color-text); }
-
-  .summary-totals { border-top: 1px solid var(--color-border-light); padding-top: 10px; }
-  .summary-row    { display: flex; justify-content: space-between; font-size: 13px; color: var(--color-muted); padding: 3px 0; }
-
-  .summary-row--total    { font-size: 15px; font-weight: 700; color: var(--color-text); margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--color-border); }
-
-  .discount-list { list-style: none; margin: 0; padding: 0; }
-  .discount-list.next-summary-empty { display: none; }
-  .discount-item {
-    display: flex; justify-content: space-between;
-    font-size: 12px; padding: 2px 0;
-    color: var(--color-success);
-  }
-  .discount-item--voucher { color: var(--color-purple); }
-  .discount-amount { font-weight: 600; }
-
-  /* ── Skeleton loading ─────────────────────────────────────────────────── */
-  /*
-    body[data-next-sdk-loading="true"] is set by the SDK while initialising.
-    Show .skeleton-page, hide .real-content.
-  */
-  body[data-next-sdk-loading="true"]         .real-content    { display: none; }
-  body:not([data-next-sdk-loading="true"])   .skeleton-page   { display: none; }
-
-  @keyframes skel-shimmer {
-    from { background-position: -400px 0; }
-    to   { background-position:  400px 0; }
-  }
-  .skel-line, .skel-circle, .skel-img-block,
-  .skel-card, .skel-addon, .skel-btn, .skel-summary {
-    background: linear-gradient(90deg,
-      var(--color-skel-base) 25%,
-      var(--color-skel-shine) 50%,
-      var(--color-skel-base) 75%
-    );
-    background-size: 800px 100%;
-    animation: skel-shimmer 1.4s infinite;
-    border-radius: 6px;
-  }
-
-  .skel-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
-  .skel-line--stars  { height: 14px; width: 120px; }
-  .skel-line--title  { height: 28px; width: 70%; }
-  .skel-line--sub    { height: 14px; width: 55%; }
-  .skel-line--label  { height: 18px; width: 40%; }
-  .skel-line--sm     { height: 14px; width: 80%; }
-  .skel-line--xs     { height: 12px; width: 60%; }
-
-  .skel-section { display: flex; flex-direction: column; gap: 10px; }
-
-  .skel-cards { display: flex; flex-direction: column; gap: 8px; }
-  .skel-card {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px; border-radius: var(--radius-card);
-    animation: skel-shimmer 1.4s infinite;
-    background-size: 800px 100%;
-  }
-  .skel-circle   { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; }
-  .skel-img-block { width: 72px; height: 54px; border-radius: 6px; flex-shrink: 0; }
-  .skel-card-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-
-  .skel-addons { display: flex; flex-direction: column; gap: 8px; }
-  .skel-addon  { height: 64px; border-radius: var(--radius-addon); }
-
-  .skel-btn { height: 50px; border-radius: var(--radius-btn); }
-
-  .skel-summary {
-    padding: 20px; border-radius: var(--radius-card);
-    display: flex; flex-direction: column; gap: 10px;
-  }
-
-  /* ── Responsive — single column on narrow viewports ─────────────────── */
-  @media (max-width: 680px) {
-    .drone-layout {
-      grid-template-columns: 1fr;
-    }
-    .drone-sidebar {
-      position: static;
-      order: -1; /* summary above main on mobile */
-    }
-    .card-body {
-      grid-template-columns: auto 1fr;
-    }
-    .card-pricing {
-      grid-column: 2;
-      text-align: left;
-    }
-    .card-drone-img { display: none; }
-  }
-</style>

@@ -1,181 +1,311 @@
 <!--
 title: Cart Summary
-description: 
+description: An order summary: each cart line with its image, quantity and price, then the discounts, shipping and total, all read from the cart.
 layout: center
 -->
 
-<link
-  href="https://nextcommerce-campaign-templates.netlify.app/olympus-mv-two-step/css/next-core.css"
-  rel="stylesheet"
-  type="text/css"
-/>
+<!--
+  data-next-each="cart.lines"       one copy of the <template> per line; inside it, short paths read that line
+  data-next-each="cart.discounts"   one row per offer or coupon on the cart
+  data-next-show / data-next-hide   a part shown on a condition: a discount, free shipping, an empty cart
+  data-next-query="cart.total"      a value of the cart, kept current
+-->
+
 <meta name="next-api-key" content="Lj41tZAXbaw9H6ZEruZ36w8ExL5sdhkCznBsS5mq" />
 
-<div class="form-section form-section--last">
-  <div class="cart-box cart-box--card">
-    <div class="summary-wrapper" data-next-cart-summary>
-      <template>
-        <div class="order-summary">
-          <h4 class="order-summary__title">Order Summary</h4>
-          <div class="order-summary__content">
-            <div class="cart-items">
-              <div class="cart-summary__line pb--header">
-                <div class="cart-summary__line-item">
-                  <div>Item</div>
-                </div>
-                <div class="cart-summary__line-item">
-                  <div>Amount</div>
-                </div>
-              </div>
+<style>
+  .pg-summary {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --sunken: #f2efe9;
+    --line: #e3ded5;
+    --field-line: #8f887c;
+    --ink: #1b1917;
+    --muted: #5f5a52;
+    --accent: #a8472a;
+    --on-accent: #ffffff;
+    --tint: #f8e9e3;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 
-              <!-- API summary lines -->
-              <div class="cart-items__list" data-summary-lines>
-                <template>
-                  <div class="cart-item" data-package-id="{item.packageId}">
-                    <div class="cart-item__wrapper">
-                      <div class="cart-item__image-container">
-                        <div class="cart-item__quantity-badge">
-                          <div class="cart-item__quantity">{item.quantity}</div>
-                        </div>
-                        <img src="{item.image}" class="cart-item__image" />
-                      </div>
-                      <div class="cart-item__details">
-                        <div class="cart-item__content">
-                          <div class="cart-item__description">
-                            <div class="cart-item__header">
-                              <div class="cart-item__title os-bold">
-                                {item.productName}
-                                <div>
-                                  <div
-                                    class="text-2xs text-muted text-weight-normal"
-                                    data-next-show="item.hasDiscount"
-                                  >
-                                    {item.variantName}
-                                  </div>
-                                  <div
-                                    class="text-2xs text-muted text-weight-normal"
-                                    data-next-show="item.isRecurring"
-                                  >
-                                    Then {item.recurringPrice}/ea
-                                    {item.frequency}
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="cart-item__pricing">
-                            <div
-                              class="cart-price price--original text-2xs diagonal-strike"
-                              data-next-show="item.hasDiscount"
-                            >
-                              {item.originalPrice}
-                            </div>
-                            <div class="cart-price price--final">
-                              {item.price}
-                            </div>
-                            <div
-                              class="cart-price price--each text-muted text-2xs"
-                              data-next-show="item.quantity > 1"
-                            >
-                              {item.unitPrice}/ea
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </div>
-            </div>
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    background: var(--bg);
+    color: var(--ink);
+    color-scheme: light;
+    font: 16px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pg-summary {
+      --bg: #171513;
+      --surface: #201d1a;
+      --sunken: #2a2622;
+      --line: #38332d;
+      --field-line: #7d766b;
+      --ink: #f5f1ea;
+      --muted: #b5aea3;
+      --accent: #f2a585;
+      --on-accent: #2a1108;
+      --tint: #3a221a;
+      color-scheme: dark;
+    }
+  }
+  @media (min-width: 540px) {
+    .pg-summary {
+      margin: 24px auto;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+    }
+  }
+  .pg-summary *,
+  .pg-summary *::before,
+  .pg-summary *::after {
+    box-sizing: border-box;
+  }
+  .pg-summary [hidden] {
+    display: none !important;
+  }
+  html:not([data-next-ready]) .pg-summary :is([data-next-show], [data-next-hide]) {
+    display: none;
+  }
 
-            <div>
-              <div class="shipping-note">
-                Tax will be settled upon checkout confirmation
-              </div>
-            </div>
-            <div class="order-totals">
-              <div
-                class="order-totals__section order-totals__section--inset discount-row"
-                data-next-show="cart.hasDiscounts"
-              >
-                <div class="order-totals__line">
-                  <div class="order-totals__label-group">
-                    <div class="order-totals__label ts-lg tw-600">
-                      Today you saved<br />
-                    </div>
-                    <div class="badge badge--small">
-                      <div class="label__wrapper cc-sm">
-                        <div class="badge__text">
-                          <span class="display-visible"
-                            >{totalDiscountPercentage}</span
-                          >OFF
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="accordion__right">
-                    <div class="order-totals__label">Discount:<br /></div>
-                    <div class="order-totals__value ts-lg tw-600 cc-disc">
-                      {totalDiscount}<br />
-                    </div>
-                  </div>
-                </div>
-                <div class="coupon-tags"></div>
-              </div>
+  .pg-summary .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .pg-summary h2 {
+    margin: 0;
+    font: 500 26px/1.15 var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .pg-summary .count {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .pg-summary .empty {
+    margin: 0;
+    padding: 28px 16px;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-md);
+    color: var(--muted);
+    text-align: center;
+  }
 
-              <div class="order-totals__section">
-                <div class="order-totals__line">
-                  <div class="accordion__right">
-                    <div class="order-totals__label">Shipping</div>
-                  </div>
-                  <div class="accordion__right">
-                    <div
-                      class="order-totals__value order-totals__value--free"
-                      data-next-show="cart.isFreeShipping"
-                    >
-                      Free
-                    </div>
-                    <div
-                      class="order-totals__value"
-                      data-next-hide="cart.isFreeShipping"
-                    >
-                      {shipping}
-                    </div>
-                  </div>
-                </div>
-              </div>
+  .pg-summary .lines {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pg-summary .line {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+  }
+  .pg-summary .thumb {
+    position: relative;
+    display: block;
+    width: 64px;
+    height: 64px;
+  }
+  .pg-summary .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: #fff;
+    object-fit: contain;
+  }
+  .pg-summary .qty {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .pg-summary .title {
+    display: block;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .pg-summary .meta {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .pg-summary .prices {
+    display: grid;
+    justify-items: end;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .pg-summary .prices strong {
+    font-weight: 650;
+  }
+  .pg-summary .prices s,
+  .pg-summary .prices small {
+    color: var(--muted);
+    font-size: 14px;
+  }
 
-              <div class="order-totals__section cc-total">
-                <div class="order-totals__line order-totals__line--total">
-                  <div class="order-totals__label order-totals__label--total">
-                    Grand Total:
-                  </div>
-                  <div class="order-totals__value-group">
-                    <div class="order-totals__value order-totals__value--total">
-                      {total}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </template>
-    </div>
+  .pg-summary .totals {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .pg-summary .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pg-summary .discounts {
+    display: grid;
+    gap: 10px;
+  }
+  .pg-summary .discounts[data-next-empty] {
+    display: none;
+  }
+  .pg-summary .discount {
+    color: var(--accent);
+  }
+  .pg-summary .discount span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pg-summary .free {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .pg-summary .total {
+    align-items: baseline;
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+    font-weight: 650;
+  }
+  .pg-summary .total .money {
+    font-size: 24px;
+    letter-spacing: -0.01em;
+  }
+  .pg-summary .saved {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: var(--r-sm);
+    background: var(--tint);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .pg-summary .note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+
+<section class="pg-summary" aria-label="Order summary">
+  <div class="head">
+    <h2>Order summary</h2>
+    <span class="count" data-next-show="cart.lines"><span data-next-query="cart.quantity"></span> items</span>
   </div>
-</div>
 
-<!--
-  DEMO ONLY — pre-populates the cart so the summary renders with sample data
-  on page load. For real use, remove this <script> block.
--->
+  <p class="empty" data-next-hide="cart.lines">Your cart is empty.</p>
+
+  <div data-next-show="cart.lines">
+    <ul class="lines" data-next-each="cart.lines">
+      <template>
+        <li class="line">
+          <span class="thumb">
+            <img data-next-query="image" alt="" />
+            <span class="qty" data-next-query="quantity"></span>
+          </span>
+          <span>
+            <span class="title" data-next-query="product_title"></span>
+            <span class="meta" data-next-query="variant_title"></span>
+            <span class="meta" data-next-show="subscription">
+              Renews at <span data-next-query="subscription.price"></span>
+            </span>
+          </span>
+          <span class="prices">
+            <s data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+            <strong data-next-query="total"></strong>
+            <small data-next-show="quantity > 1"><span data-next-query="price"></span> each</small>
+          </span>
+        </li>
+      </template>
+    </ul>
+
+    <div class="totals">
+      <div class="row">
+        <span>Subtotal</span>
+        <span class="money" data-next-query="cart.subtotal"></span>
+      </div>
+      <div class="discounts" data-next-each="cart.discounts">
+        <template>
+          <div class="row discount">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg>
+              <span data-next-query="name"></span>
+            </span>
+            <span>−<span data-next-query="amount"></span></span>
+          </div>
+        </template>
+      </div>
+      <div class="row">
+        <span>Shipping</span>
+        <span class="money" data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
+        <span class="free" data-next-show="cart.shipping_method.price == 0">Free</span>
+      </div>
+      <div class="row total">
+        <span>Total</span>
+        <span class="money" data-next-query="cart.total" data-next-empty="…"></span>
+      </div>
+    </div>
+
+    <p class="saved" data-next-show="cart.total_discount > 0">
+      <span>You save <span data-next-query="cart.discount_percentage"></span></span>
+      <span data-next-query="cart.total_discount"></span>
+    </p>
+    <p class="note">Taxes are confirmed at checkout.</p>
+  </div>
+</section>
+
+<!-- Demo only: fills the cart so the summary has lines to show. -->
 <script>
-  window.addEventListener("next:initialized", function () {
-    next.swapCart([
-      { packageId: 1, quantity: 1 },
-      { packageId: 2, quantity: 2 },
-      { packageId: 3, quantity: 3 },
-      { packageId: 10, quantity: 3 },
-    ]);
+  (window.nextReady ||= []).push((next) => {
+    next.actions.addItem({ items: '1, 2x2, 3x3, 10x3', replace: true });
   });
 </script>

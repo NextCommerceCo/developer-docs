@@ -1,858 +1,584 @@
 <!--
 title: Next T-Shirt Bundle
-description: Next T-Shirt Bundle with Multi Variants
+description: Packs of two, three or four T-shirts, each shirt with its own colour and size. A bundle selector whose cards hold configurable units, drawn one slot per shirt.
 layout: center
 order: 2
 -->
 
+<!--
+  This selector stays on the earlier attributes: its units are variant slots.
+
+  data-next-bundle-selector + data-next-selector-id="main"
+                                    the packs; data-next-selection-mode="swap" keeps the picked pack in the cart
+  data-next-bundle-card             a pack: data-next-bundle-items lists its packages, and "configurable": true
+                                    makes each unit a slot of its own
+  data-next-bundle-slot-template-id the <template> drawn once per unit into [data-next-bundle-slots-for="main"]
+  data-next-variant-selectors       one select per variant attribute of the unit's product
+  data-next-discounts="offer"       the offers the server applied to the pack
+-->
+
 <meta name="next-api-key" content="Lj41tZAXbaw9H6ZEruZ36w8ExL5sdhkCznBsS5mq" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap"
-  rel="stylesheet"
-/>
-
-<div class="shop" data-theme="light" data-next-await>
-  <div class="shop-toolbar">
-    <label class="currency-switcher" hidden data-currency-switcher-wrap>
-      <span class="currency-switcher-label">Currency</span>
-      <select
-        class="currency-switcher-select"
-        data-currency-switcher
-        aria-label="Change currency"
-      ></select>
-    </label>
-    <button type="button" class="theme-toggle" data-theme-toggle>
-      <span class="theme-toggle-dot" aria-hidden="true"></span>
-      Toggle theme
-    </button>
-  </div>
-
-  <section class="shop-section">
-    <h2 class="section-title">Choose your package</h2>
-
-    <div
-      class="bundle-grid"
-      role="group"
-      aria-label="Choose your bundle"
-      data-next-selector-id="main"
-      data-next-bundle-selector
-      data-next-selection-mode="swap"
-      data-next-bundles='[
-        {
-          "id": "basic-set",
-          "shippingId": "2",
-          "title": "2x Unit",
-          "subtitle": "Next Commerce Shirts",
-          "hasSavings": "has-savings",
-          "items": [{"packageId":1,"quantity":2,"configurable":true}],
-          "vouchers": []
-        },
-        {
-          "id": "duo-set",
-          "shippingId": "2",
-          "title": "3x Unit",
-          "subtitle": "Next Commerce Shirts",
-          "badge": "Most Popular",
-          "hasSavings": "has-savings",
-          "items": [{"packageId":1,"quantity":3,"configurable":true}],
-          "vouchers": [],
-          "selected": true
-        },
-        {
-          "id": "special-set",
-          "shippingId": "2",
-          "title": "4x Unit",
-          "subtitle": "Next Commerce Shirts",
-          "badge": "Best Deal",
-          "badgeClass": "bundle-badge-success",
-          "hasSavings": "has-savings",
-          "items": [{"packageId":1,"quantity":4,"configurable":true}],
-          "vouchers": []
-        }
-      ]'
-    >
-      <template>
-        <div
-          data-next-bundle-card
-          data-next-bundle-id="{bundle.id}"
-          role="button"
-          tabindex="0"
-          class="bundle-card"
-        >
-          <div
-            class="bundle-badge {bundle.badgeClass}"
-            data-badge="{bundle.badge}"
-          >
-            <svg
-              class="bundle-badge-icon"
-              viewBox="0 0 13 13"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M6.49512 0.5L8.40542 4.37069L12.677 4.99139L9.58605 8.00431L10.3157 12.2586L6.49512 10.25L2.67451 12.2586L3.40418 8.00431L0.31325 4.99139L4.58482 4.37069L6.49512 0.5Z"
-                fill="currentColor"
-              />
-            </svg>
-            <span>{bundle.badge}</span>
-          </div>
-
-          <div class="bundle-header">
-            <div class="radio" aria-hidden="true">
-              <span class="radio-dot"></span>
-            </div>
-            <div class="bundle-title">{bundle.title}</div>
-          </div>
-
-          <div class="bundle-footer">
-            <div class="bundle-subtitle">{bundle.subtitle}</div>
-            <div class="bundle-savings" data-next-discounts="offer">
-              <template>
-                <span>{discount.name}</span>
-              </template>
-            </div>
-            <div class="bundle-savings" data-next-discounts="voucher">
-              <template>
-                <span>{discount.name}</span>
-              </template>
-            </div>
-          </div>
-        </div>
-      </template>
-    </div>
-  </section>
-
-  <section class="shop-section">
-    <h2 class="section-title">Select your color and size</h2>
-    <div
-      id="bundle-slots-stage"
-      class="slot-stage"
-      data-next-bundle-slots-for="main"
-    >
-      <template>
-        <div class="slot" data-next-package-id="{item.packageId}">
-          <div class="slot-hero">
-            <span class="slot-badge">Unit {slot.unitNumber}</span>
-            <img alt="{item.name}" src="{item.image}" />
-          </div>
-          <div class="slot-content">
-            <div class="slot-pricing">
-              <div class="price-row">
-                <span class="price price-current">{item.unitPrice}</span>
-                <span class="price price-suffix">/ea</span>
-              </div>
-              <div class="price-meta" data-next-show="item.hasDiscount">
-                <span class="price-was">Was</span>
-                <span class="price price-strike"
-                  >{item.originalUnitPrice}</span
-                >
-                <span class="price-savings">
-                  Save <span>{item.discountAmount}</span>
-                </span>
-              </div>
-            </div>
-            <div class="slot-variants">
-              <div data-next-variant-selectors>
-                <template>
-                  <div class="variant-group">
-                    <div class="variant-label">{attr.name}</div>
-                    <div
-                      class="variant-options"
-                      data-next-variant-options
-                    >
-                      <template>
-                        <button
-                          type="button"
-                          class="variant-pill"
-                          aria-pressed="{option.selected}"
-                        >
-                          {option.value}
-                        </button>
-                      </template>
-                    </div>
-                  </div>
-                </template>
-              </div>
-            </div>
-          </div>
-        </div>
-      </template>
-    </div>
-  </section>
-</div>
-
-<script>
-  window.addEventListener('next:initialized', function () {
-    next.exitIntent({
-      image: 'https://placehold.co/600x400',
-      action: async () => {
-        const result = await next.applyCoupon('SP10D');
-        if (result.success) {
-          console.log('Coupon applied:', result.message);
-        } else {
-          console.log('Coupon failed:', result.message);
-        }
-      },
-    });
-
-    // Currency switcher — populate from campaign data and reload with ?currency=<code>
-    const campaign = next.getCampaignData && next.getCampaignData();
-    const currencies = (campaign && campaign.available_currencies) || [];
-    const select = document.querySelector('[data-currency-switcher]');
-    const wrap = document.querySelector('[data-currency-switcher-wrap]');
-    if (select && wrap && currencies.length > 1) {
-      const active = (campaign && campaign.currency) || 'USD';
-      select.innerHTML = currencies
-        .map(function (c) {
-          const selected = c.code === active ? ' selected' : '';
-          return '<option value="' + c.code + '"' + selected + '>' + c.label + '</option>';
-        })
-        .join('');
-      wrap.hidden = false;
-      select.addEventListener('change', function (e) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('currency', e.target.value);
-        window.location.href = url.toString();
-      });
-    }
-  });
-</script>
-
 <style>
-  /* ==========================================================================
-     Theme tokens
-     --------------------------------------------------------------------------
-     Reskin the whole component by overriding these variables.
-     Switch theme by setting `data-theme="dark"` on the `.shop` wrapper.
-     ========================================================================== */
-  .shop {
-    --color-bg: #f7f7f5;
-    --color-surface: #ffffff;
-    --color-surface-alt: #f3f2ef;
-    --color-border: #e7e5e0;
-    --color-border-strong: #cfccc3;
-    --color-text: #141413;
-    --color-text-muted: #6b6b66;
+  .pg-tees {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --sunken: #f2efe9;
+    --line: #e3ded5;
+    --field-line: #8f887c;
+    --ink: #1b1917;
+    --muted: #5f5a52;
+    --accent: #5b3cc4;
+    --on-accent: #ffffff;
+    --tint: #ece8fb;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 
-    --color-primary: #ff6b2c;
-    --color-primary-soft: #fff1e9;
-    --color-primary-contrast: #ffffff;
-
-    --color-accent: #1f6feb;
-    --color-accent-contrast: #ffffff;
-
-    --color-success: #1e8a4a;
-    --color-success-soft: #e6f4ec;
-
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 22px;
-    --radius-full: 999px;
-
-    --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
-    --shadow-md: 0 8px 22px rgba(20, 20, 19, 0.09);
-
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 20px;
-    --space-6: 24px;
-    --space-8: 32px;
-
-    --font-sans:
-      "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui,
-      sans-serif;
-    --font-numeric: "Inter", system-ui, sans-serif;
-    --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .shop[data-theme="dark"] {
-    --color-bg: #0f0f0e;
-    --color-surface: #1a1a18;
-    --color-surface-alt: #141413;
-    --color-border: #2a2a27;
-    --color-border-strong: #3a3a36;
-    --color-text: #f7f7f5;
-    --color-text-muted: #9a9a93;
-    --color-primary-soft: #3a1f10;
-    --color-success-soft: #0f2a1a;
-  }
-
-  /* ==========================================================================
-     Layout
-     ========================================================================== */
-  .shop {
-    font-family: var(--font-sans);
-    color: var(--color-text);
-    background: var(--color-bg);
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-    max-width: 920px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
     margin: 0 auto;
-    display: grid;
-    gap: var(--space-8);
+    padding: 24px 20px 0;
+    background: var(--bg);
+    color: var(--ink);
+    color-scheme: light;
+    font: 16px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
   }
-
-  .shop-section {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .section-title {
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0;
-  }
-
-  /* ==========================================================================
-     Bundle grid + card
-     ========================================================================== */
-  .bundle-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-3);
-  }
-  @media (max-width: 640px) {
-    .bundle-grid {
-      grid-template-columns: 1fr;
+  @media (prefers-color-scheme: dark) {
+    .pg-tees {
+      --bg: #171513;
+      --surface: #201d1a;
+      --sunken: #2a2622;
+      --line: #38332d;
+      --field-line: #7d766b;
+      --ink: #f5f1ea;
+      --muted: #b5aea3;
+      --accent: #b9a5ff;
+      --on-accent: #170f38;
+      --tint: #2a2350;
+      color-scheme: dark;
     }
   }
-
-  .bundle-card {
-    position: relative;
-    display: grid;
-    gap: var(--space-3);
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
-    cursor: pointer;
-    transition:
-      border-color var(--transition),
-      transform var(--transition),
-      box-shadow var(--transition);
+  @media (min-width: 760px) {
+    .pg-tees {
+      margin: 24px auto;
+      padding: 40px 40px 0;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+    }
   }
-  .bundle-card:hover {
-    border-color: var(--color-border-strong);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  .pg-tees *,
+  .pg-tees *::before,
+  .pg-tees *::after {
+    box-sizing: border-box;
   }
-  .bundle-card:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-  .bundle-card.next-selected {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 4px var(--color-primary-soft);
+  .pg-tees [hidden] {
+    display: none !important;
   }
 
-  /* Badge */
-  .bundle-badge {
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    border-radius: var(--radius-full);
-    white-space: nowrap;
-    color: var(--color-accent-contrast);
-    background: var(--color-accent);
-    box-shadow: var(--shadow-sm);
-  }
-  .bundle-badge[data-badge=""] {
-    display: none;
-  }
-  .bundle-badge-success {
-    background: var(--color-success);
-  }
-  .bundle-badge-icon {
-    width: 12px;
-    height: 12px;
-  }
-
-  /* Header: radio + title */
-  .bundle-header {
+  /* Header */
+  .pg-tees .top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
   }
-
-  .radio {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 1.5px solid var(--color-border-strong);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    background: var(--color-surface);
-    transition: border-color var(--transition);
-  }
-  .radio-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: transparent;
-    transition: background var(--transition);
-  }
-  .bundle-card.next-selected .radio {
-    border-color: var(--color-primary);
-  }
-  .bundle-card.next-selected .radio-dot {
-    background: var(--color-primary);
-  }
-
-  .bundle-title {
+  .pg-tees .eyebrow {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
     font-weight: 600;
-    font-size: 16px;
-    line-height: 1.2;
-  }
-
-  /* Footer: subtitle + savings */
-  .bundle-footer {
-    display: grid;
-    gap: var(--space-1);
-  }
-  .bundle-subtitle {
-    font-size: 12px;
-    color: var(--color-text-muted);
-  }
-  .bundle-savings {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    border-radius: var(--radius-full);
-    line-height: 1.4;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums lining-nums;
-  }
-  /* Offer — automatic discount (earned). Green = positive/automatic. */
-  .bundle-savings[data-next-discounts="offer"] {
-    color: var(--color-success);
-    background: var(--color-success-soft);
-  }
-  .bundle-savings[data-next-discounts="offer"]::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-  /* Voucher — applied code (redeemed). Primary = action-driven. */
-  .bundle-savings[data-next-discounts="voucher"] {
-    color: var(--color-primary);
-    background: var(--color-primary-soft);
-  }
-  .bundle-savings[data-next-discounts="voucher"]::before {
-    content: "%";
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  /* Hide discount containers with no matching items — toggled by the SDK. */
-  .bundle-savings.next-discounts-empty {
-    display: none;
-  }
-
-  /* ==========================================================================
-     Slot stage — horizontal layout: hero on left, price + variants on right.
-     On narrow viewports, stacks vertically.
-     ========================================================================== */
-  .slot-stage {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 560px));
-    gap: var(--space-4);
-    justify-content: center;
-  }
-
-  .slot {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    width: 100%;
-  }
-  .slot-hero {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: white;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-  .slot-badge {
-    position: absolute;
-    top: var(--space-2);
-    left: var(--space-2);
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 8px;
-    font-size: 10px;
-    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-text);
-    background: var(--color-surface-alt);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    font-variant-numeric: tabular-nums;
   }
-  .slot-hero img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    padding: var(--space-3);
-  }
-  .slot-content {
-    padding: var(--space-5);
-    display: grid;
-    gap: var(--space-5);
-    align-content: start;
-  }
-
-  @media (max-width: 480px) {
-    .slot {
-      grid-template-columns: 1fr;
-    }
-    .slot-hero {
-      aspect-ratio: 4 / 3;
-      max-height: 260px;
-    }
-    .slot-hero img {
-      padding: var(--space-2);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .shop {
-      padding: var(--space-4);
-      gap: var(--space-6);
-      border-radius: var(--radius-md);
-    }
-    .shop-section {
-      gap: var(--space-3);
-    }
-    .section-title {
-      font-size: 16px;
-    }
-    .bundle-card {
-      padding: var(--space-4);
-    }
-    .bundle-title {
-      font-size: 15px;
-    }
-    .slot-content {
-      padding: var(--space-4);
-      gap: var(--space-4);
-    }
-    .price-current {
-      font-size: 30px;
-    }
-  }
-
-  /* Pricing hierarchy
-     ------------------------------------------------------------------
-     Row 1 — dominant current price. Row 2 — "was" anchor + savings badge.
-     Splitting the rows gives the discounted price full visual weight and
-     makes the anchor + savings read as supporting evidence, not clutter.
-     Tabular numerals keep digits column-aligned across sizes/quantities.
-     ------------------------------------------------------------------ */
-  .slot-pricing {
-    display: grid;
-    gap: 6px;
-    font-family: var(--font-numeric);
-    font-variant-numeric: tabular-nums lining-nums;
-    font-feature-settings: "tnum", "lnum", "ss01";
-  }
-
-  .price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-  .price-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .price-current {
-    font-size: 36px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    color: var(--color-text);
-  }
-  .price-suffix {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--color-text-muted);
-  }
-  .price-was {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .price-strike {
-    text-decoration: line-through;
-    color: var(--color-text-muted);
-    font-size: 14px;
-    font-weight: 500;
-  }
-  /* Punchy filled badge — the "you save" signal is the CTA driver. */
-  .price-savings {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #ffffff;
-    background: var(--color-success);
-    border-radius: var(--radius-full);
-    line-height: 1;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
-  .price-savings::before {
-    content: "";
-    width: 0;
-    height: 0;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 5px solid currentColor;
-  }
-
-  /* ==========================================================================
-     Variant pills — SDK injects grouped pill options into `.slot-variants`.
-     ========================================================================== */
-  .slot-variants {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .variant-group {
-    display: grid;
-    gap: 6px;
-  }
-  .variant-label {
-    font-size: 11px;
-    color: var(--color-text-muted);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .variant-options {
+  .pg-tees .currencies {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
-
-  [data-next-variant-selectors] {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .variant-pill {
+  .pg-tees .currencies button {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
     font: inherit;
     font-size: 13px;
-    font-weight: 500;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    padding: 5px 12px;
+    font-weight: 600;
     cursor: pointer;
-    transition:
-      border-color var(--transition),
-      background var(--transition),
-      color var(--transition),
-      transform var(--transition);
+    transition: border-color 160ms, color 160ms;
   }
-  .variant-pill:hover {
-    border-color: var(--color-border-strong);
-    transform: translateY(-1px);
+  .pg-tees .currencies button:hover {
+    border-color: var(--field-line);
+    color: var(--ink);
   }
-  .variant-pill:focus-visible {
-    outline: 2px solid var(--color-accent);
+  .pg-tees .currencies button:disabled {
+    border-color: var(--ink);
+    color: var(--ink);
+    cursor: default;
+  }
+  .pg-tees .currencies button:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-  .variant-pill.next-variant-selected {
-    background: var(--color-text);
-    color: var(--color-bg);
-    border-color: var(--color-text);
+  .pg-tees h1 {
+    margin: 0 0 8px;
+    font: 500 clamp(32px, 6vw, 44px) / 1.06 var(--serif);
+    letter-spacing: -0.02em;
   }
-  .variant-pill.next-variant-unavailable {
-    opacity: 0.45;
-    text-decoration: line-through;
-    cursor: not-allowed;
+  .pg-tees .lede {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
   }
-
-  /* Color swatches — turn Color pills into dot + label */
-  .variant-pill[data-next-variant-option="color" i] {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding-left: 6px;
+  .pg-tees h2 {
+    margin: 36px 0 14px;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.005em;
   }
-  .variant-pill[data-next-variant-option="color" i]::before {
-    content: "";
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--swatch, currentColor);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-    flex-shrink: 0;
-  }
-  .variant-pill[data-next-variant-value="Gray" i] {
-    --swatch: #a1a1aa;
-  }
-  .variant-pill[data-next-variant-value="White" i] {
-    --swatch: #ffffff;
-    --swatch-ring: rgba(0, 0, 0, 0.35);
-  }
-  .variant-pill[data-next-variant-value="White" i]::before {
-    box-shadow: inset 0 0 0 1px var(--swatch-ring);
-  }
-  .variant-pill[data-next-variant-value="Black" i] {
-    --swatch: #111111;
-  }
-  .variant-pill[data-next-variant-value="Green" i] {
-    --swatch: #16a34a;
-  }
-  .variant-pill[data-next-variant-value="Blue" i] {
-    --swatch: #2563eb;
-  }
-  .variant-pill[data-next-variant-value="Pink" i] {
-    --swatch: #ec4899;
-  }
-  .variant-pill[data-next-variant-value="Violet" i] {
-    --swatch: #8b5cf6;
-  }
-  .variant-pill[data-next-variant-value="Yellow" i] {
-    --swatch: #eab308;
-  }
-  .variant-pill[data-next-variant-value="Orange" i] {
-    --swatch: #f97316;
-  }
-  .variant-pill[data-next-variant-value="Red" i] {
-    --swatch: #dc2626;
+  .pg-tees .step-num {
+    color: var(--muted);
+    font-weight: 500;
   }
 
-  /* Toolbar — currency switcher + theme toggle */
-  .shop-toolbar {
+  /* A unit: its image, price and the variant selects the SDK draws. */
+  .pg-tees .slots {
+    display: grid;
+    gap: 12px;
+  }
+  .pg-tees .slots:empty {
+    min-height: 180px;
+    border-radius: var(--r-md);
+    background: var(--sunken);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pg-tees .slots:empty {
+      animation: pg-tees-pulse 1.4s ease-in-out infinite;
+    }
+  }
+  @keyframes pg-tees-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  .pg-tees .slot {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .pg-tees .slot-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--r-sm);
+    background: #fff;
+    object-fit: contain;
+  }
+  .pg-tees .slot-head {
     display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: calc(var(--space-4) * -1);
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
   }
-
-  .currency-switcher {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    padding: 4px 4px 4px 12px;
-    transition:
-      border-color var(--transition),
-      color var(--transition);
+  .pg-tees .slot-name {
+    font-weight: 650;
   }
-  .currency-switcher:hover,
-  .currency-switcher:focus-within {
-    border-color: var(--color-border-strong);
-    color: var(--color-text);
-  }
-  .currency-switcher-label {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 10px;
-  }
-  .currency-switcher-select {
-    font: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    color: inherit;
-    background: var(--color-surface-alt);
-    border: 0;
-    border-radius: var(--radius-full);
-    padding: 4px 10px;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
+  .pg-tees .slot-price {
     font-variant-numeric: tabular-nums;
   }
-  .currency-switcher-select:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+  .pg-tees .slot-price b {
+    font-weight: 650;
+  }
+  .pg-tees .slot-price s {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .pg-tees .slot-save {
+    margin-left: 6px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pg-tees [data-next-variant-selectors] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px 12px;
+    margin-top: 12px;
+  }
+  .pg-tees .next-slot-variant-field {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .pg-tees .next-slot-variant-label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .pg-tees .next-slot-variant-select {
+    width: 100%;
+    height: 48px;
+    padding: 0 40px 0 14px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--r-sm);
+    background: var(--surface)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%238f887c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='2 4.75 7 9.25 12 4.75'/%3E%3C/svg%3E")
+      no-repeat right 14px center / 14px;
+    color: inherit;
+    font: inherit;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 160ms, box-shadow 160ms;
+  }
+  .pg-tees .next-slot-variant-select:hover {
+    border-color: var(--ink);
+  }
+  .pg-tees .next-slot-variant-select:focus-visible {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--tint), 0 0 0 1px var(--accent);
   }
 
-  .theme-toggle {
-    font: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    padding: 6px 12px;
-    cursor: pointer;
-    display: inline-flex;
+  /* The buy bar follows the screen. */
+  .pg-tees .buybar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    transition:
-      border-color var(--transition),
-      color var(--transition);
+    justify-content: flex-end;
+    gap: 12px 16px;
+    margin: 32px -20px 0;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
   }
-  .theme-toggle:hover {
-    border-color: var(--color-border-strong);
-    color: var(--color-text);
+  @media (min-width: 760px) {
+    .pg-tees .buybar {
+      margin: 32px -40px 0;
+      padding: 16px 40px;
+      border-radius: 0 0 var(--r-lg) var(--r-lg);
+    }
   }
-  .theme-toggle-dot {
-    width: 10px;
-    height: 10px;
+  .pg-tees .buybar-total {
+    display: grid;
+    flex: none;
+    margin-right: auto;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  .pg-tees .buybar-total small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .pg-tees .buybar-total strong {
+    font-size: 20px;
+    font-weight: 650;
+  }
+  .pg-tees .cta {
+    display: flex;
+    flex: 1 1 180px;
+    align-items: center;
+    justify-content: center;
+    max-width: 340px;
+    min-height: 54px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter 160ms, transform 160ms;
+  }
+  .pg-tees .cta:hover {
+    filter: brightness(1.08);
+  }
+  .pg-tees .cta:active {
+    transform: scale(0.99);
+  }
+  .pg-tees .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .pg-tees .cta[aria-busy='true'],
+  .pg-tees .cta.next-loading {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  html:not(.next-display-ready) .pg-tees .money {
+    visibility: hidden;
+  }
+
+  /* Packs */
+  .pg-tees .packs {
+    display: grid;
+    gap: 12px;
+  }
+  .pg-tees .pack {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    align-items: start;
+    width: 100%;
+    padding: 18px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms, box-shadow 160ms, background-color 160ms;
+  }
+  .pg-tees .pack:hover {
+    border-color: var(--field-line);
+  }
+  .pg-tees .pack:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .pg-tees .pack.next-selected,
+  .pg-tees .pack[data-next-selected='true'] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    background: color-mix(in srgb, var(--tint) 45%, var(--surface));
+  }
+  .pg-tees .pack.next-loading .money {
+    opacity: 0.45;
+  }
+  .pg-tees .mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border: 1.5px solid var(--field-line);
     border-radius: 50%;
-    background: var(--color-text);
+    background: var(--surface);
+    color: transparent;
+    transition: background-color 160ms, border-color 160ms;
+  }
+  .pg-tees .pack.next-selected .mark,
+  .pg-tees .pack[data-next-selected='true'] .mark {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .pg-tees .pack-main {
+    display: block;
+    min-width: 0;
+  }
+  .pg-tees .pack-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .pg-tees .pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .pg-tees .pack-sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .pg-tees .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pg-tees .chips.next-discounts-empty,
+  .pg-tees .chips:not(:has(.chip)) {
+    display: none;
+  }
+  .pg-tees .chip {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .pg-tees .pack-price {
+    font-size: 18px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (max-width: 419px) {
+    .pg-tees .slot {
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pg-tees * {
+      transition: none !important;
+    }
   }
 </style>
 
+<div class="pg-tees">
+  <div class="top">
+    <p class="eyebrow">Next Commerce</p>
+    <div class="currencies" data-next-each="campaign.available_currencies" role="group" aria-label="Currency">
+      <template><button type="button" data-next-action="setCurrency" data-next-query="label"></button></template>
+    </div>
+  </div>
+  <h1>The everyday tee, by the pack</h1>
+  <p class="lede">Pick a pack, then a colour and size for every shirt in it.</p>
+
+  <section>
+    <h2><span class="step-num">1.</span> Choose your pack</h2>
+    <div
+      class="packs"
+      role="group"
+      aria-label="Choose your pack"
+      data-next-bundle-selector
+      data-next-selector-id="main"
+      data-next-selection-mode="swap"
+      data-next-bundle-slot-template-id="pg-tees-slot"
+    >
+      <button
+        type="button"
+        class="pack"
+        data-next-bundle-card
+        data-next-bundle-id="basic-set"
+        data-next-shipping-id="2"
+        data-next-bundle-items='[{"packageId":1,"quantity":2,"configurable":true}]'
+      >
+        <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+        <span class="pack-main">
+          <span class="pack-title">2 tees</span>
+          <span class="pack-sub">Next Commerce shirts, each in its own colour and size</span>
+          <span class="chips" data-next-discounts="offer">
+            <template><span class="chip">{discount.name}</span></template>
+          </span>
+          <span class="chips" data-next-discounts="voucher">
+            <template><span class="chip">{discount.name}</span></template>
+          </span>
+        </span>
+        <span class="pack-price money" data-next-bundle-display="price"></span>
+      </button>
+
+      <button
+        type="button"
+        class="pack"
+        data-next-bundle-card
+        data-next-bundle-id="duo-set"
+        data-next-shipping-id="2"
+        data-next-bundle-items='[{"packageId":1,"quantity":3,"configurable":true}]'
+        data-next-selected="true"
+      >
+        <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+        <span class="pack-main">
+          <span class="pack-title">3 tees <span class="pill">Most popular</span></span>
+          <span class="pack-sub">Next Commerce shirts, each in its own colour and size</span>
+          <span class="chips" data-next-discounts="offer">
+            <template><span class="chip">{discount.name}</span></template>
+          </span>
+          <span class="chips" data-next-discounts="voucher">
+            <template><span class="chip">{discount.name}</span></template>
+          </span>
+        </span>
+        <span class="pack-price money" data-next-bundle-display="price"></span>
+      </button>
+
+      <button
+        type="button"
+        class="pack"
+        data-next-bundle-card
+        data-next-bundle-id="special-set"
+        data-next-shipping-id="2"
+        data-next-bundle-items='[{"packageId":1,"quantity":4,"configurable":true}]'
+      >
+        <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+        <span class="pack-main">
+          <span class="pack-title">4 tees <span class="pill">Best value</span></span>
+          <span class="pack-sub">Next Commerce shirts, each in its own colour and size</span>
+          <span class="chips" data-next-discounts="offer">
+            <template><span class="chip">{discount.name}</span></template>
+          </span>
+          <span class="chips" data-next-discounts="voucher">
+            <template><span class="chip">{discount.name}</span></template>
+          </span>
+        </span>
+        <span class="pack-price money" data-next-bundle-display="price"></span>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="step-num">2.</span> Select your colour and size</h2>
+    <div class="slots" data-next-bundle-slots-for="main"></div>
+  </section>
+
+  <template id="pg-tees-slot">
+    <div class="slot" data-next-package-id="{item.packageId}">
+      <img class="slot-img" alt="{item.name}" src="{item.image}" />
+      <div>
+        <div class="slot-head">
+          <span class="slot-name">Shirt {slot.unitNumber}</span>
+          <span class="slot-price">
+            <b>{item.unitPrice}</b> each
+            <span data-next-show="item.hasDiscount">
+              <s>{item.originalUnitPrice}</s>
+              <span class="slot-save">Save {item.discountAmount}</span>
+            </span>
+          </span>
+        </div>
+        <div data-next-variant-selectors></div>
+      </div>
+    </div>
+  </template>
+
+  <div class="buybar">
+    <span class="buybar-total">
+      <small>Total</small>
+      <strong data-next-query="cart.total" data-next-empty="…"></strong>
+    </span>
+    <a class="cta" href="/checkout">Continue to checkout</a>
+  </div>
+</div>
+
 <script>
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-theme-toggle]');
-    if (!btn) return;
-    var shop = btn.closest('.shop');
-    if (!shop) return;
-    shop.dataset.theme = shop.dataset.theme === 'dark' ? 'light' : 'dark';
+  (window.nextReady ||= []).push((next) => {
+    next.exitIntent({
+      image: 'https://placehold.co/600x400',
+      action: () => next.actions.applyCoupon({ code: 'SP10D' }),
+    });
   });
 </script>

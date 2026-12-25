@@ -1,6 +1,6 @@
 <!--
 title: 4. Thank you
-description: The receipt: order number, each line with its variant and upsells marked, totals and the shipping address, read from order.*.
+description: The receipt: order number, each line with its variant, its back print and upsells marked, totals and the shipping address, read from order.*.
 order: 4
 -->
 <!DOCTYPE html>
@@ -8,10 +8,11 @@ order: 4
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
     <title>Thank you · Next Shirt</title>
     <link rel="stylesheet" href="/next-shirt/assets/shirt.css" />
     <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.3/dist/loader.js" data-campaign="Lj41tZAXbaw9H6ZEruZ36w8ExL5sdhkCznBsS5mq"></script>
+    <script defer src="/next-shirt/assets/print.js"></script>
   </head>
   <body>
     <header class="top">
@@ -35,10 +36,10 @@ order: 4
     </div>
 
     <main class="narrow" data-next-show="param.ref_id">
-      <p class="eyebrow"><b>04</b> Order confirmed</p>
+      <p class="tag"><b>04</b> Order confirmed</p>
       <h1>Thank you<span data-next-show="order.user.first_name">, <span data-next-query="order.user.first_name"></span></span></h1>
       <p class="lede wait">
-        Order <strong data-next-query="order.number" data-next-empty="…"></strong> is on its way to being packed. A confirmation goes to
+        Order <strong data-next-query="order.number" data-next-empty="…"></strong> is in the print queue. A confirmation goes to
         <strong data-next-query="order.user.email" data-next-empty="…"></strong>.
       </p>
 
@@ -47,10 +48,11 @@ order: 4
         <ul class="lines" data-next-each="order.lines">
           <template>
             <li class="line">
-              <img data-next-query="image" alt="" width="48" height="48" />
-              <span>
-                <span data-next-show="variant_title" data-next-query="variant_title"></span>
+              <span class="line-thumb"><img data-next-query="image" alt="" width="56" height="75" /></span>
+              <span class="line-main">
+                <span class="line-variant" data-next-show="variant_title" data-next-query="variant_title"></span>
                 <span data-next-hide="variant_title" data-next-query="product_title"></span>
+                <span class="line-print" data-line-print hidden></span>
                 <span class="line-qty">× <span data-next-query="quantity"></span></span>
                 <small data-next-show="upsell">Added after checkout</small>
               </span>

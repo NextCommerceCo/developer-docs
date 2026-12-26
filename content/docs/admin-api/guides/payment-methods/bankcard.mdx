@@ -66,7 +66,7 @@ By default, bankcard charges route through your store's configured payment gatew
 ```
 
 <Callout type="info">
-Pass either `payment_gateway` or `payment_gateway_group`, not both. If you pass neither, the store's default routing applies. To see which group that is, look for `"is_default": true` in [gatewayGroupsList](/docs/admin-api/reference/payments/gatewayGroupsList).
+Pass either `payment_gateway` or `payment_gateway_group`, not both. If you pass neither, a new card uses the store's default routing, and a [stored card](#charging-a-stored-card) uses the gateway that last charged or verified it successfully. To see which group is the default, look for `"is_default": true` in [gatewayGroupsList](/docs/admin-api/reference/payments/gatewayGroupsList).
 </Callout>
 
 ### Get gateway and group ids
@@ -107,7 +107,8 @@ Only charge a stored card when the customer agreed to save it for future charges
 }
 ```
 
-- **Store the token from the order response.** After a successful order, save `transactions[].payment_details.card_token`, along with `bankcard_last_four` from the same object to show the customer which card it is. Also save `gateway.id` from that object if you want to [pin the gateway](#gateway-routing) on later charges.
+- **Store the token from the order response.** After a successful order, save `transactions[].payment_details.card_token`, along with `bankcard_last_four` from the same object to show the customer which card it is.
+- **Leave the gateway out.** A stored card is charged on the gateway that last charged or verified it successfully. If that gateway can't take the charge, for example because it is inactive or does not support the currency, the store's default routing applies. Pass `payment_gateway` or `payment_gateway_group` only to [override this](#gateway-routing).
 - **Handle 3DS.** A new order on a stored card follows the same [3DS rules](#3d-secure-3ds2) as the first one. On a 3DS2-enabled gateway, send `payment_return_url` and be ready to redirect the customer.
 - **Tokens belong to one customer.** A stored token can only be charged for the customer who owns it. Sending it on another customer's order returns `This saved card does not belong to the current user.`
 - **Save without charging.** To save a card the customer agreed to store, without charging it, send a [verify](/docs/admin-api/reference/payments/transactionsVerifyCreate) request with `card_token`, `currency`, and `user`, then save the `card_token` from the response. If the verification fails, the request returns an error and the card is not saved.

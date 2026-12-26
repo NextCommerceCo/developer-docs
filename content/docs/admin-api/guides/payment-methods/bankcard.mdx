@@ -94,7 +94,7 @@ Group membership, distribution weighting, and soft-decline retries are configure
 
 To charge a returning customer without collecting the card again, create a new order for the same customer with `payment_method: card_token` and the `card_token` from the successful transaction on their earlier order (`transactions[].payment_details.card_token`). Only do this when the customer agreed to save the card.
 
-The platform picks the gateway. [3DS rules](#3d-secure-3ds2) still apply, so send `payment_return_url`. To save a card without charging it, use [verify](/docs/admin-api/reference/payments/transactionsVerifyCreate). `test_card` is never stored, so test this with the [Test Gateway](/docs/admin-api/guides/testing-guide#test-gateway).
+The platform picks the gateway. [3DS rules](#3d-secure-3ds2) still apply, so send `payment_return_url`. To save a card without charging it, use [verify](/docs/admin-api/reference/payments/transactionsVerifyCreate) and save the `card_token` from its response. `test_card` is never stored, so test this with the [Test Gateway](/docs/admin-api/guides/testing-guide#test-gateway).
 
 ## Card Tokenization (iFrame)
 

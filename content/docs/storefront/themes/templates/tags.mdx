@@ -392,6 +392,8 @@ The tag is expected to be added to the top of product details template to genera
 
 The `t` (translation) tag is used to display localized content from a theme's translations files. The t tag accepts a key and additional replacement variable arguments to access the theme translations and return the language appropriate string for display to the user.
 
+A key must have exactly three parts (`group.subgroup.key`) and should exist in every locale file. See [Translations](/docs/storefront/themes/translations) for examples and what happens when a key is missing.
+
 ```django title="t"
 {% t 'customer.orders.order_count' with count=orders.count %}
 ```

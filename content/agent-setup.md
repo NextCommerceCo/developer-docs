@@ -1,4 +1,4 @@
-<!-- next-commerce-agent-setup version=9 date=2026-12-22 -->
+<!-- next-commerce-agent-setup version=10 date=2026-12-26 -->
 
 # Start or continue a NEXT campaign with an AI agent
 
@@ -63,7 +63,7 @@ npm run build
 
 Choose the agent you are using, or `none` to skip writing an agent file. `--keep-ai-context` preserves an existing file. Let the CLI handle conflicts. If it fails, keep the error for the next session. A successful build writes `_site/`. Check both the source and the rendered pages, including loading states. Replace demo logos, ratings, review totals, customer counts, package references, shipping options and vouchers. Set `show_rating: false` if no approved rating exists.
 
-Without a key, the starter template displays the demo store's prices, cart and checkout. Use it only to review layout and navigation. Label the stock preview in the handoff and place no orders on it.
+Without a key, the starter template displays the demo store's prices, cart and checkout. Use it only to review layout and navigation. Label the stock preview in the handoff and place no orders on it. From Campaigns OS 1.72.3, `doctor` and `qa run` refuse built campaign pages that still use the demo key, because those checks would describe the demo store.
 
 With approval, set `window.nextConfig.apiKey` in `src/<selected-route-slug>/assets/config.js` to the public Campaign API key. Use `npm run config` only in an interactive terminal. Otherwise it can exit successfully and leave the demo key in place. Run `npm run build` again and verify the preview loads the updated configuration. Use that key in Step 1.
 

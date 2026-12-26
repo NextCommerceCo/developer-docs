@@ -27,7 +27,7 @@ Bankcard orders set `payment_method` to `card_token` and pass the tokenized card
 "payment_method": "card_token",
 "payment_details": {
     "card_token": "<card token>",        // from the iFrame (see below)
-    "save_card": true,                    // list the card in the customer's saved cards (default true)
+    "save_card": true,                    // customer agreed to save the card (default true)
     "statement_descriptor": "BRANDNAME",  // optional, up to 22 chars
     "payment_gateway": 12,                // optional, route to a specific gateway
     "payment_gateway_group": 3,           // optional, route to a gateway group
@@ -38,7 +38,7 @@ Bankcard orders set `payment_method` to `card_token` and pass the tokenized card
 | Field | Type | Description |
 | --- | --- | --- |
 | `card_token` | string | Tokenized card produced by the iFrame payment form. |
-| `save_card` | boolean | Show the card in the customer's saved cards. Defaults to `true`. Does not control whether the card can be charged again: every successful charge retains the card. Must be `true` when the basket includes a subscription. |
+| `save_card` | boolean | Save the card for future charges. Defaults to `true`. Send `false` when the customer has not agreed to save the card, and do not charge it again after the order. Must be `true` when the basket includes a subscription. |
 | `statement_descriptor` | string | Custom bank-statement descriptor (≤ 22 alphanumeric chars, spaces, and `& , . - #`). |
 | `payment_gateway` | integer | Optional. Charge a specific gateway by id. See [Gateway routing](#gateway-routing). |
 | `payment_gateway_group` | integer | Optional. Charge a gateway group by id. See [Gateway routing](#gateway-routing). |
@@ -92,7 +92,11 @@ Group membership, distribution weighting, and soft-decline retries are configure
 
 ## Charging a Stored Card
 
-A card is retained for future charges when a charge or a [verify](/docs/admin-api/reference/payments/transactionsVerifyCreate) on it succeeds. No request flag is needed, and `save_card` does not change it. To charge the same customer again, for example for a one-click repeat purchase, create a new order with `payment_method: card_token` and the stored token.
+To charge a returning customer without collecting the card again, for example for a one-click repeat purchase, create a new order with `payment_method: card_token` and the stored token.
+
+<Callout type="warn">
+Only charge a stored card when the customer agreed to save it for future charges. If the original order was sent with `save_card: false`, collect the card again.
+</Callout>
 
 ```json title="Charge a stored card"
 "payment_method": "card_token",
@@ -106,7 +110,7 @@ A card is retained for future charges when a charge or a [verify](/docs/admin-ap
 - **Store the token from the order response.** After a successful order, save `transactions[].payment_details.card_token`, along with `bankcard_last_four` from the same object to show the customer which card it is. Also save `gateway.id` from that object if you want to [pin the gateway](#gateway-routing) on later charges.
 - **Handle 3DS.** A new order on a stored card follows the same [3DS rules](#3d-secure-3ds2) as the first one. On a 3DS2-enabled gateway, send `payment_return_url` and be ready to redirect the customer.
 - **Tokens belong to one customer.** A stored token can only be charged for the customer who owns it. Sending it on another customer's order returns `This saved card does not belong to the current user.`
-- **Retain without charging.** To store a card without charging it, send `POST /api/admin/transactions/verify/` with `card_token`, `currency`, and `user`, then save the `card_token` from the response. If the verification fails, the request returns an error and the card is not retained.
+- **Save without charging.** To save a card the customer agreed to store, without charging it, send a [verify](/docs/admin-api/reference/payments/transactionsVerifyCreate) request with `card_token`, `currency`, and `user`, then save the `card_token` from the response. If the verification fails, the request returns an error and the card is not saved.
 - **CVV is optional.** `recache_card_cvv` attaches a freshly collected CVV to the stored card before the charge. Leave it out if you did not collect one.
 
 The `test_card` token does not exercise this flow: the order response returns `test_card` again, and no card is stored. To test repeat charges, use the [Test Gateway](/docs/admin-api/guides/testing-guide#test-gateway).

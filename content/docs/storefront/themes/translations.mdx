@@ -11,6 +11,10 @@ Theme templates can be fully localized with translations so that your store visi
 
 The `t` tag accepts an initial argument that is the key reference to the translation string in a locale file.
 
+A `t` key must have exactly three parts: `group.subgroup.key`. The storefront treats any other key as missing. For plurals, the third part holds the object with the `one`, `other` and other plural forms.
+
+A missing key returns nothing. On a page in a non-default language, it also makes every later `t` on that page show the default language. Every key a template looks up should therefore exist in every locale file. Use an empty string where there is no text.
+
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 
 <Tabs items={['Template', 'en.default.json', 'Result']}>
@@ -25,8 +29,10 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 
 ```json title="en.default.json"
 {
-    "orders": {
-        "order_history": "Order History"
+    "customer": {
+        "orders": {
+            "order_history": "Order History"
+        }
     }
 }
 ```
@@ -50,7 +56,7 @@ You can pass multiple named arguments to translations through the `t` tag used i
 <Tab value="Template">
 
 ```django title="Passing Variable Arguments to Translations"
-<h2>{% t 'customer.profile.welcome_msg' with name=request.user.first_name %}</h2>
+<h2>{% t 'customer.profile.welcome_message' with name=request.user.first_name %}</h2>
 ```
 
 </Tab>
@@ -59,7 +65,9 @@ You can pass multiple named arguments to translations through the `t` tag used i
 ```json title="Passing Variable Arguments to Translations"
 {
     "customer": {
-        "welcome_message": "Hi {{ name }}, welcome to your account!"
+        "profile": {
+            "welcome_message": "Hi {{ name }}, welcome to your account!"
+        }
     }
 }
 ```
@@ -108,9 +116,11 @@ Cardinal pluralization can be used to display different translations based on th
 {
     "customer": {
         "notifications": {
-            "one": "You have {{ count }} notification.",
-            "other": "You have {{ count }} notifications.",
-            "zero": "You don't have any notifications."
+            "total": {
+                "one": "You have {{ count }} notification.",
+                "other": "You have {{ count }} notifications.",
+                "zero": "You don't have any notifications."
+            }
         }
     }
 }
@@ -151,11 +161,13 @@ Ordinal pluralization can be used to display different translations based on the
 ```json title="Ordinal Pluralization"
 {
     "customer": {
-        "orders_msg": {
-            "one": "Congrats on your {{ index }}st order!",
-            "two": "Congrats on your {{ index }}nd order!",
-            "few": "Congrats on your {{ index }}rd order!",
-            "other": "Congrats on your {{ index }}th order!"
+        "orders": {
+            "orders_msg": {
+                "one": "Congrats on your {{ index }}st order!",
+                "two": "Congrats on your {{ index }}nd order!",
+                "few": "Congrats on your {{ index }}rd order!",
+                "other": "Congrats on your {{ index }}th order!"
+            }
         }
     }
 }

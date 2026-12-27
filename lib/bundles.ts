@@ -80,7 +80,7 @@ export async function buildBundle(id: string): Promise<string> {
     ...capabilities.map(renderCapability),
     '## Pages',
     '',
-    'The full text of every developer page cited above, in the order listed.',
+    'The text of every developer page cited above, in the order listed. Some shared sections, links and code import lines are missing. If a step looks incomplete, open the page URL.',
     '',
   ];
 

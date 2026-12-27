@@ -1,6 +1,6 @@
 # Agent guide for developers.nextcommerce.com
 
-This file is the navigation and evidence contract for an agent reading the Next Commerce developer documentation. It is not a setup script. For setup, fetch and follow [the stable agent setup prompt](https://developers.nextcommerce.com/agent-setup/prompt.md).
+This file is the navigation and evidence contract for an agent reading the Next Commerce developer documentation. It is not a setup script. To build or change a campaign, fetch and follow [the campaign setup prompt](https://developers.nextcommerce.com/agent-setup/prompt.md). To set up a store, start with [Get Started](https://docs.nextcommerce.com/docs/start-here/get-started).
 
 ## What this site is
 
@@ -13,7 +13,7 @@ The sibling site, https://docs.nextcommerce.com, is the merchant and operator do
 - https://developers.nextcommerce.com/llms.txt is the page index for this site, with a one-line description per page and absolute URLs. It also lists the domain bundles.
 - https://developers.nextcommerce.com/capabilities.json is the platform capability map: one record per capability with a stable id, the merchant and developer pages that document it, its Admin API operations, webhook events, skills, status, and the date its links were last verified. Page relationships are derived from the URLs in the map.
 - Domain bundles at https://developers.nextcommerce.com/llms/<bundle>.txt (`platform`, `admin-api`, `payments`, `campaigns`, `storefront`, `apps-webhooks`) are plain Markdown: the capability records for one domain followed by the full text of the developer pages they cite. Fetch the bundle for your question before the full corpus.
-- https://developers.nextcommerce.com/llms-full.txt is the full corpus in one file. It is large (about 1.5 MB) and includes 500+ generated reference pages; fetch it only when a bundle or a page URL is not enough.
+- https://developers.nextcommerce.com/llms-full.txt is the full corpus in one file. It is large (about 1.7 MB). Admin API, Campaigns API and webhook reference pages appear in it as titles only, so use the raw OpenAPI specs below for fields and payloads. Fetch it only when a bundle or a page URL is not enough.
 - Raw OpenAPI specs, which are the authority for operations, parameters, and fields:
   - https://developers.nextcommerce.com/api/admin/2024-04-01.yaml (stable)
   - https://developers.nextcommerce.com/api/admin/unstable.yaml

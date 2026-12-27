@@ -36,6 +36,14 @@ Checkout link parameters can be broadly split into two groups, [Cart Parameters]
 | `currency` | currency code | Set the currency for the cart and product prices |
 | `replace` | true/false | replace existing cart, default is true |
 
+If part of a link does not match the store, the rest still applies and the customer sees no message:
+
+- An unsupported schedule becomes a one-time purchase.
+- An unrecognized voucher is left out. Write codes in capital letters.
+- Quantity is lowered to the store limit.
+
+Links do not set shipping. Open each link in a private window before you publish it. See [When a link doesn't match your store](https://docs.nextcommerce.com/docs/manage/customers/checkout-links#when-a-link-doesnt-match-your-store).
+
 
 ### Attribution Parameters
 In addition to populating the cart, you can pass attribution parameters to attribute the order to your marketing channel. Campaigns capture a similar set from the landing URL; see [Tracking](/docs/campaigns/tracking#for-developers).

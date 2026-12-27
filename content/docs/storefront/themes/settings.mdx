@@ -6,6 +6,7 @@ sidebar_position: 3
 ---
 
 
+import { Callout } from 'fumadocs-ui/components/callout';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 
 
@@ -27,6 +28,10 @@ configs
 
 - `settings_schema.json` - Used to create the settings schema to create settings shown in the dashboard theme editor.
 - `settings_data.json` - Used to store theme settings values for access in templates for rendering.
+
+<Callout type="warn">
+`settings_data.json` holds the values the merchant saved in the Theme Editor. A full `ntk push` uploads your local copy over them. To change settings, push only the schema: `ntk push configs/settings_schema.json`. The store adds defaults for new settings and removes saved values for settings no longer in the schema.
+</Callout>
 
 ## Using Settings in Templates
 

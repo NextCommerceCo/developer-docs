@@ -20,9 +20,9 @@ All merchant uploaded media assets and theme assets are loaded from our CDN for 
 
 ## Full Page Caching
 
-All pages on storefront are cached for 5 minutes to ensure popular pages are as fast as possible for customers and minimal impact on the overall platform load. 
+Storefront pages are cached when all of these are true:
 
-- User is Anonymous (unauthenticated).
+- The visitor is not signed in to the dashboard. Shoppers signed in to a customer account also get cached pages, so never render customer details in a cached template.
 - Domain is a merchant mapped domain. 
 - Page is not dynamic, ie `/cart/`, `/checkout/`, `/accounts/` do not use full page caching. 
 

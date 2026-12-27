@@ -70,13 +70,13 @@ This is the fastest way to learn what the API offers and prototype queries befor
 
 ## Quick start
 
-Fetch the current cart to build a custom sidecart UI:
+Fetch the current cart to build a custom sidecart UI. Run the query from the storefront so the shopper's cookies are sent. `cart` returns `null` for any cart that is not the current shopper's.
 
 ```bash title="Example: Query the cart"
 curl -X POST https://yourstore.29next.store/api/graphql/ \
   -H "Content-Type: application/json" \
   -d '{
-    "query": "query Cart($id: ID!) { cart(id: $id) { id numItems totalInclTax currency lines { edges { node { id quantity product { title } linePriceInclTax } } } } }",
+    "query": "query Cart($id: ID!) { cart(id: $id) { id numItems totalInclTax currency lines { pk quantity product { title } linePriceInclTax } } }",
     "variables": { "id": "<cart-id>" }
   }'
 ```
@@ -89,18 +89,14 @@ curl -X POST https://yourstore.29next.store/api/graphql/ \
       "numItems": 2,
       "totalInclTax": "59.98",
       "currency": "USD",
-      "lines": {
-        "edges": [
-          {
-            "node": {
-              "id": "Q2FydExpbmVOb2RlOjE=",
-              "quantity": 1,
-              "product": { "title": "Premium Supplement" },
-              "linePriceInclTax": "29.99"
-            }
-          }
-        ]
-      }
+      "lines": [
+        {
+          "pk": 1,
+          "quantity": 2,
+          "product": { "title": "Premium Supplement" },
+          "linePriceInclTax": "59.98"
+        }
+      ]
     }
   }
 }

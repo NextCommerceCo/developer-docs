@@ -40,5 +40,32 @@ Use the `product.data` object in your template to generate a detailed json objec
 {{ product.data|json_script:"product-data" }}
 ```
 
+For a product with variants, `product.data` has this shape:
+
+```json title="product.data"
+{
+  "id": 10,
+  "title": "T-Shirt",
+  "structure": "parent",
+  "images": [],
+  "purchase_info": {},
+  "variant_attributes": [
+    { "code": "color", "name": "Color", "values": [{ "id": 1, "text": "Blue" }] }
+  ],
+  "children": [
+    {
+      "id": 11,
+      "variant_attribute_values": [{ "code": "color", "name": "Color", "id": 1, "text": "Blue" }],
+      "purchase_info": {
+        "availability": "...",
+        "price": { "currency": "USD", "price": "20.00", "format": "$20.00" }
+      }
+    }
+  ]
+}
+```
+
+Each `attr_<code>` select holds an option `id`. Find the child whose `variant_attribute_values` ids match every selected option. Then set the form action to `/cart/add/<child id>/`, or pass the child `id` as `productPk` to `addCartLines`. `product.pk` in the template is the parent, which cannot be bought.
+
 Use javascript in your template to map the variant select fields to the available product ID and update the add-to-cart form to add the chosen variant. See full example in our Base Theme.
 

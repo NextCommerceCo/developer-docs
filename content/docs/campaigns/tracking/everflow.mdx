@@ -147,9 +147,9 @@ Some partners want their own Everflow conversion tag in GTM as well as the app. 
 
 ```js
 var next = window.next;
-var everflowId =
-  (next && typeof next.context === 'function' && next.context().attribution.everflow_transaction_id) || // SDK 0.5
-  localStorage.getItem('evclid'); // SDK 0.4.x
+var everflowId = next && typeof next.context === 'function'
+  ? next.context().attribution.everflow_transaction_id // SDK 0.5
+  : localStorage.getItem('evclid'); // SDK 0.4.x
 
 if (everflowId) {
   EF.conversion({

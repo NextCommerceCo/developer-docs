@@ -37,7 +37,7 @@ A subscription is active as soon as you create it, and is charged on its `next_r
     "shipping_price": "3.99", // shipping price for renewal orders
     "interval": "day", // subscription renewal interval
     "interval_count": 30, // subscription renewal interval count
-    "next_renewal_date": "<future date-time, YYYY-MM-DDTHH:MM:SS+07:00>", // first renewal date, must be in the future
+    "next_renewal_date": "<future date-time, YYYY-MM-DDTHH:MM:SS+07:00>", // first renewal date; a past date is replaced with one interval from now
     "user": {
         "email": "john@smiths.com", // get or create a customer based on email address
         "first_name": "John",

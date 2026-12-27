@@ -26,8 +26,7 @@ When creating an order with the `orders_create` API method, specify `payment_met
     "payment_method": "afterpay",
     "payment_details": {
         "payment_return_url": "<external checkout url>",
-        "payment_gateway": "<gateway id>", // optional
-        "payment_gateway_group": "<gateway group id>" // optional
+        "payment_gateway": "<gateway id>" // optional; or send payment_gateway_group instead, never both
     }
 }
 ```

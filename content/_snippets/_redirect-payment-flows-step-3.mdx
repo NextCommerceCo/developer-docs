@@ -1,6 +1,8 @@
 import { Callout } from 'fumadocs-ui/components/callout';
 
-After the customer has completed their payment, they will be redirected to your application with a POST request containing data in the `response` key comprising all of the order information as a string. See examples below.
+After the customer has completed their payment, they will be redirected to your application with a POST request containing data in the `response` key comprising all of the order information as a string.
+
+The POST comes from the customer's browser, so your response is the page they see. Allow a cross-site POST to this URL. Before you treat the order as paid, retrieve it by number with [ordersRetrieve](/docs/admin-api/reference/orders/ordersRetrieve).
 
 <Callout type="warn">
 Order data structure follows Admin Order API and is application/x-www-form-urlencoded in  a variable called response. If the order data is an empty dictionary {}, it means payment collection was unsuccessful and the order was not created.
@@ -9,8 +11,15 @@ Order data structure follows Admin Order API and is application/x-www-form-urlen
 ```python title="Example Parsing of Order Data"
 import json
 
+from django.shortcuts import redirect
+from django.views.decorators.csrf import csrf_exempt
+
+@csrf_exempt  # the POST comes from the store's domain
 def order_receiver_view(request):
-    data = json.loads(request.POST.get("response"))
+    data = json.loads(request.POST.get("response") or "{}")
+    if not data:
+        return redirect("/checkout/")  # payment failed, no order was created
+    # retrieve the order with ordersRetrieve and check it is paid
     ...
-    return HttpResponse(status=201)
+    return redirect("/confirmation/")
 ```

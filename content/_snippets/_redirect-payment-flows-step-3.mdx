@@ -19,12 +19,13 @@ from django.views.decorators.csrf import csrf_exempt
 def order_receiver_view(request):
     try:
         data = json.loads(request.POST["response"])
-    except (KeyError, ValueError):
+        if data == {}:
+            return redirect("/checkout/")  # payment failed, no order was created
+        number = data["number"]
+    except (KeyError, TypeError, ValueError):
         # outcome unknown: do not ask the customer to pay again
         return HttpResponseBadRequest("We could not confirm your order. Contact support before you pay again.")
-    if data == {}:
-        return redirect("/checkout/")  # payment failed, no order was created
-    if not order_is_paid(data["number"]):  # your function: check the order with ordersRetrieve
+    if not order_is_paid(number):  # your function: check the order with ordersRetrieve
         return redirect("/order-pending/")
     return redirect("/confirmation/")
 ```

@@ -9,6 +9,7 @@ sequenceDiagram
   External Checkout->>Store: Create order/redirect to "payment_complete_url"
   Store->>Payment Provider: User completes payment
   Payment Provider->>Store: Store processes payment
-  Store->>External Checkout: Customer returns to "payment_return_url" with a POST of the order data
+  Store->>User: Send customer back with order data
+  User->>External Checkout: Browser POSTs order data to "payment_return_url"
   External Checkout->>User: Receive data/show order details
 ```

@@ -86,6 +86,6 @@ Shop Sync does not copy ad details to Shopify by itself. You can map individual 
 | Generic click ID | `clickid` |
 | Everflow ID | `everflow_transaction_id` |
 
-Shop Sync writes these values once, when it creates the Shopify order. Subscription renewals copy the metadata on the renewal order. To carry a value onto renewals, set it in the subscription's attribution metadata through the [Admin API](/docs/admin-api/reference/subscriptions/subscriptionsPartialUpdate). The update replaces all existing attribution metadata, so include every key you want to keep.
+Shop Sync writes these values once, when it creates the Shopify order. For a subscription renewal, it uses the metadata on the renewal order. To put a value there, set it in the subscription's attribution metadata through the [Admin API](/docs/admin-api/reference/subscriptions/subscriptionsPartialUpdate). The update replaces all existing attribution metadata, so include every key you want to keep.
 
 The Google click ID (`gclid`) is saved on the NEXT order, but not as metadata, so you cannot map it this way without extra code on your landing page.

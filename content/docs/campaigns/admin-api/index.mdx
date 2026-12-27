@@ -81,7 +81,7 @@ A package is the campaign's sellable reference to a product or variant. Its `id`
 - Without `price`, a package uses the variant's store retail price when one is set, otherwise its store price. Send `price` to be sure.
 - Without `price_recurring`, a package uses the store's subscription price.
 - Without `product_variant_ids`, one package is created for every variant.
-- In one campaign, a variant can have one one-time package and one package for each subscription interval. A second package on the same terms returns `400`. Sell it at another price with an offer.
+- In one campaign, a variant can have one one-time package and one package for each subscription interval. A second package on the same terms returns `400`. Sell it at another price with an offer. The reference describes this as one package per variant.
 - The dashboard creates packages when you pick products in an offer. Call [campaignsPackagesList](/docs/admin-api/reference/campaigns/campaignsPackagesList) first to avoid duplicates.
 
 ```json title="Create Package" http-method="POST" http-target="https://{store}.29next.store/api/admin/campaigns/{id}/packages/"

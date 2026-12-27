@@ -46,7 +46,7 @@ You can then use the settings in your app snippets.
 ```django title="Example Settings Usage in Snippet"
 {% if app.settings.custom_app_id_enabled %}
 <script>
-    console.log("{{ app.settings.custom_app_id }}");
+    console.log("{{ app.settings.custom_app_id|escapejs }}");
 </script>
 {% endif %}
 ```

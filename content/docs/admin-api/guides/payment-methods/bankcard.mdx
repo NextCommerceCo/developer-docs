@@ -302,12 +302,12 @@ Always assign `onValidation`. Without it, `submit()` skips the check and sends t
 ```js title="Retrieve Card Token"
 payment.onTokenized = (result) => {
   const payment_method = result.tokenResponse.payment_method;
-  console.log('Payment Method Data:', payment_method);
-  sendTokenToBackend(payment_method.token); // your function: create the order with this as card_token
-  submitButton.textContent = 'Pay Now';
-  submitButton.removeAttribute('disabled');
+  // your function: create the order with this as card_token
+  sendTokenToBackend(payment_method.token);
 };
 ```
+
+Keep the button disabled while your backend creates the order. Enable it again only after your backend confirms that the payment failed. Otherwise a second click can charge the customer twice.
 
 <Callout type="warn">
 There are two tokens. `tokenResponse.token` is the transaction. `tokenResponse.payment_method.token` is the payment method. Pass the second one as `card_token`.

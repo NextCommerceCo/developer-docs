@@ -35,7 +35,7 @@ Store apps handle test orders in their own way:
 
 ## Run a test order
 
-1. Open your campaign in a new private window, with test details on the link:
+1. Open your campaign in a new private window, with test details on the link. To check Meta browser events, open the same link from Meta **Test Events** instead:
 
 ```text
 https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=tracking-test&gclid=TEST&fbclid=TEST
@@ -75,9 +75,9 @@ Open a recent paid order in your NEXT dashboard. On a Shop Sync store, pick one 
 | Platform | Counted once looks like | Amount to expect |
 | --- | --- | --- |
 | Google Analytics 4 | One `purchase` with the order number as its transaction ID. Each upsell is a separate `upsell_purchase` | Item prices, without shipping |
-| Everflow | One conversion with the order number as its Order ID. Orders without an Everflow transaction ID are not sent | Order total without tax, by default |
+| Everflow | One conversion with the order number as its Order ID. Orders without an Everflow transaction ID are not sent | Order total without tax when the conversion was sent. By default, that leaves out upsells |
 | Shopify, with Shop Sync | One order tagged `NEXT`, with the order number as its PO number. A split shipment can show as two | Only the items sent to Shopify |
-| Triple Whale, with Shop Sync | One order, showing the campaign visit | The Shopify order |
+| Triple Whale, with Shop Sync | One order for each Shopify order, showing the campaign visit | The Shopify order |
 
 For Meta, use a test order to [check that the browser and server event IDs match](/docs/campaigns/tracking/meta#verify-it-works). The amount [depends on your setup](/docs/campaigns/tracking/meta#purchases-and-upsells).
 

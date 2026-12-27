@@ -11,15 +11,20 @@ Order data structure follows Admin Order API and is application/x-www-form-urlen
 ```python title="Example Parsing of Order Data"
 import json
 
+from django.http import HttpResponseBadRequest
 from django.shortcuts import redirect
 from django.views.decorators.csrf import csrf_exempt
 
 @csrf_exempt  # the POST comes from the store's domain
 def order_receiver_view(request):
-    data = json.loads(request.POST.get("response") or "{}")
-    if not data:
+    try:
+        data = json.loads(request.POST["response"])
+    except (KeyError, ValueError):
+        # outcome unknown: do not ask the customer to pay again
+        return HttpResponseBadRequest("We could not confirm your order. Contact support before you pay again.")
+    if data == {}:
         return redirect("/checkout/")  # payment failed, no order was created
-    # retrieve the order with ordersRetrieve and check it is paid
-    ...
+    if not order_is_paid(data["number"]):  # your function: check the order with ordersRetrieve
+        return redirect("/order-pending/")
     return redirect("/confirmation/")
 ```

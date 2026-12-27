@@ -136,7 +136,7 @@ If an order is reopened later, for example after being archived, the app sends i
 - **Changing setups? Add before you remove.** While a GTM conversion tag and the app both run, a sale can be counted twice. To move a partner to the app:
   1. Turn off **Allow Duplicate Conversions** on the Everflow offer.
   2. Make the old tag send the order's transaction ID, as described in [If a partner also reports from GTM](#if-a-partner-also-reports-from-gtm). For direct links, publish this together with the bridge, because the tag reads the ID the bridge saves.
-  3. [Check one test order](#verify-it-works) and confirm Everflow shows one conversion.
+  3. On a preview where the old tag does not load, [check one test order](#verify-it-works) and confirm Everflow shows one conversion. If both run, you cannot tell which one sent it.
   4. Remove the old tag.
 
 ## If a partner also reports from GTM

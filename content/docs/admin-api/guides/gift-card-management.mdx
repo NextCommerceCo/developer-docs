@@ -44,10 +44,14 @@ Set `expired_at` when you create the gift card, or change it later with the [gif
 
 To move gift cards from another platform, pass the existing `code` and set `send_email` to `false` so the customer is not emailed again. Codes are 4 to 18 characters and can contain letters, numbers, hyphens, and underscores.
 
+<Callout type="warn" title="Import the remaining balance">
+Set `initial` to what is left on the card, not its original value, and use the card's original currency. You cannot change `initial` after the import, and you cannot import the same code twice.
+</Callout>
+
 ```json title="Import Gift Card" http-method="POST" http-target="https://{store}.29next.store/api/admin/gift-cards/"
 {
   "code": "KATE-123_ABC", // existing gift card code
-  "initial": "100.00",
+  "initial": "100.00", // remaining balance, not the original value
   "currency": "USD",
   "user": {
     "email": "testuser@example.com"

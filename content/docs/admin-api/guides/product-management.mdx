@@ -393,7 +393,7 @@ Assign categories, recommended products and ordering on the product.
 
 ## Visibility and SEO
 
-`is_public` controls whether the product shows in search results and catalogue listings. Set it to `false` for a product that should stay purchasable through a direct link, a campaign or an upsell without being discoverable.
+`is_public` controls whether the product shows in search results and catalogue listings. Set it to `false` to hide the product from your storefront. Its product page then returns a 404 to shoppers, but still opens for you while you are signed in to the dashboard. The product can still be bought through a [checkout link](/docs/storefront/checkout-links), a campaign or an upsell.
 
 ```json title="Unlisted Product" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/products/{id}/"
 {
@@ -472,7 +472,7 @@ Metadata keys must be defined first with the [metadataCreate](/docs/admin-api/re
 
 ## Retire a Product
 
-To stop selling a product without losing its order history, set `is_public` to `false` and remove it from the campaigns and offers that reference it. A variant that has been purchased should be kept for the same reason. Remove its variant attribute values instead of deleting it so it no longer appears as a selectable option.
+To stop selling a product without losing its order history, set `is_public` to `false` and remove it from the campaigns and offers that reference it. Hiding the product does not stop purchases through [checkout links](/docs/storefront/checkout-links) that include it, so remove those links too. A variant that has been purchased should be kept for the same reason. Remove its variant attribute values instead of deleting it so it no longer appears as a selectable option.
 
 ```json title="Retire Product" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/products/{id}/"
 {

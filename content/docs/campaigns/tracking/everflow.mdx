@@ -143,13 +143,20 @@ If an order is reopened later, for example after being archived, the app sends i
 
 Some partners want their own Everflow conversion tag in GTM as well as the app. That only works when the tag sends the same transaction ID that is on the order.
 
-- **Pass the ID yourself.** Read it from where the click script saved it:
+- **Pass the ID yourself.** Read the ID the campaign puts on the order, and send nothing when there is none:
 
 ```js
-EF.conversion({
-  // ...the partner's other fields
-  transaction_id: localStorage.getItem('evclid')
-});
+var next = window.next;
+var everflowId =
+  (next && typeof next.context === 'function' && next.context().attribution.everflow_transaction_id) || // SDK 0.5
+  localStorage.getItem('evclid'); // SDK 0.4.x
+
+if (everflowId) {
+  EF.conversion({
+    // ...the partner's other fields
+    transaction_id: everflowId
+  });
+}
 ```
 
 - **Do not let Everflow pick the ID.** A conversion sent without `transaction_id`, or one that uses `EF.getTransactionId()` or `EF.getAdvertiserTransactionId()`, can send a different click's ID, or several IDs joined together. The sale is then credited to the wrong click, or counted twice.

@@ -74,7 +74,7 @@ Open a recent paid order in your NEXT dashboard. On a Shop Sync store, pick one 
 
 | Platform | Counted once looks like | Amount to expect |
 | --- | --- | --- |
-| Google Analytics 4 | One `purchase` with the order number as its transaction ID. Each upsell is a separate `upsell_purchase` | Item prices, without shipping |
+| Google Analytics 4 | One `purchase` with the order number as its transaction ID. In the starter templates, each upsell is a separate `upsell_purchase` | Item prices, without shipping |
 | Everflow | One conversion with the order number as its Order ID. Orders without an Everflow transaction ID are not sent | Order total without tax when the conversion was sent. By default, that leaves out upsells |
 | Shopify, with Shop Sync | One order tagged `NEXT`, with the order number as its PO number. A split shipment can show as two | Only the items sent to Shopify |
 | Triple Whale, with Shop Sync | One order for each Shopify order, showing the campaign visit | The Shopify order |
@@ -90,7 +90,7 @@ Other platforms count upsells in their own way, so check the platform's guide. I
 | Problem | Cause | Fix |
 | --- | --- | --- |
 | No platform receives anything | The campaign was built with `npm run dev` | Build with `npm run build` and deploy that |
-| No platform receives anything, in one browser tab | `?ignore=true` was used earlier in the tab | Open a new private window |
+| No platform receives anything, in one browser tab | `?ignore=true` was used earlier in the tab | On SDK 0.5.2 and later, open the campaign with `?ignore=false`. On 0.4.x, open a new private window |
 | One platform receives nothing | Its ID is missing from `_data/campaigns.json` | Add the ID and rebuild |
 | GTM or the Meta pixel loads but receives no events | It is switched off in `assets/config.js` | Switch it on. See [Google Tag Manager](/docs/campaigns/tracking/google-tag-manager#set-up) or [Meta](/docs/campaigns/tracking/meta#set-up) |
 | Checkout events arrive but no page views or purchases, on SDK 0.4.x | `analytics.mode` in `assets/config.js` is not `'auto'` | Set it to `'auto'`. SDK 0.5.2 and later ignore this setting |

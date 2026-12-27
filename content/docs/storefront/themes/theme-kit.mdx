@@ -74,7 +74,7 @@ Keep the API key out of source control. Do not commit `config.yml` to git if it 
 Work from a copy of an existing theme rather than an empty directory — a complete theme is the reference for the required directories, templates, and settings.
 
 <Callout type="warn" title="Check which theme is live first">
-Every `ntk push`, and every file you save or delete while `ntk watch` runs, changes the theme whose ID is in `config.yml`. If that theme is active, your live storefront changes. Run `ntk list` to see which theme is marked `(Active)`.
+Every `ntk push`, and every file you save or delete while `ntk watch` runs, changes the theme whose ID is in `config.yml`. If that theme is active, your live storefront changes. Run `ntk list` to see which theme is marked `(Active)`. Before `config.yml` exists, add `--apikey` and `--store`.
 
 To work on the active theme safely:
 

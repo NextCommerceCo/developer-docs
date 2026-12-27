@@ -20,7 +20,7 @@ Subscriptions can be created directly through the [subscriptionsCreate](/docs/ad
 <Callout type="warn">
 Moving subscribers from another platform? Contact NEXT before you start. Their saved cards must be imported first.
 
-A subscription is active as soon as you create it, and is charged on its `next_renewal_date`. Set that to the first renewal your old platform will not collect, and stop the old platform's billing for that subscriber before then. Otherwise the customer can be charged twice.
+A subscription is active as soon as you create it, and is charged on its `next_renewal_date`. Set that to the first renewal your old platform will not collect, and stop the old platform's billing for that subscriber before then. Otherwise the customer can be charged twice. A past date is not rejected. It is replaced with a date one full interval from now.
 </Callout>
 
 ```json title="Create Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/"
@@ -48,7 +48,7 @@ A subscription is active as soon as you create it, and is charged on its `next_r
     "payment_method": "card_token",
     "payment_details": {
         "card_token": "<Card Token>" // see card tokenization iFrame guide; for a migration, the subscriber's imported card token
-    },
+    }
 }
 ```
 

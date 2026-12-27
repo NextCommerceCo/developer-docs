@@ -30,7 +30,7 @@ configs
 - `settings_data.json` - Used to store theme settings values for access in templates for rendering.
 
 <Callout type="warn">
-`settings_data.json` holds the values the merchant saved in the Theme Editor. A full `ntk push` uploads your local copy over them. To change settings, push only the schema: `ntk push configs/settings_schema.json`. The store adds defaults for new settings and removes saved values for settings no longer in the schema.
+`settings_data.json` holds the values the merchant saved in the Theme Editor. A full `ntk push` uploads your local copy over them. To change settings, push only the schema: `ntk push configs/settings_schema.json`. This leaves `settings_data.json` unchanged: it does not add defaults for new settings or remove old ones. To do that, open `settings_schema.json` in the dashboard code editor and save it.
 </Callout>
 
 ## Using Settings in Templates

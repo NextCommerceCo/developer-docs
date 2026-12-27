@@ -5,7 +5,7 @@ After the customer has completed their payment, they will be redirected to your 
 The POST comes from the customer's browser, so your response is the page they see. Allow a cross-site POST to this URL. Before you treat the order as paid, retrieve it by number with [ordersRetrieve](/docs/admin-api/reference/orders/ordersRetrieve).
 
 <Callout type="warn">
-Order data structure follows Admin Order API and is application/x-www-form-urlencoded in  a variable called response. If the order data is an empty dictionary {}, it means payment collection was unsuccessful and the order was not created.
+Order data structure follows Admin Order API and is application/x-www-form-urlencoded in  a variable called response. If payment collection was unsuccessful, no order was created. The data is then an empty dictionary `{}`, or has `payment_details` with the error `key` and `message` instead of an order.
 </Callout>
 
 ```python title="Example Parsing of Order Data"
@@ -19,7 +19,7 @@ from django.views.decorators.csrf import csrf_exempt
 def order_receiver_view(request):
     try:
         data = json.loads(request.POST["response"])
-        if data == {}:
+        if data == {} or ("payment_details" in data and "number" not in data):
             return redirect("/checkout/")  # payment failed, no order was created
         number = data["number"]
     except (KeyError, TypeError, ValueError):

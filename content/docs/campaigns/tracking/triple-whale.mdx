@@ -31,7 +31,7 @@ The campaign does not send the purchase itself. Triple Whale gets the sale from 
 ## Set up
 
 <Callout type="warn" title="Decide first: this setup sends personal data">
-The `triplewhale_contact_enabled` line in step 3 sends the shopper's email and phone to Triple Whale as soon as they are entered. It is not tied to the marketing opt-in checkbox. Add it only with the merchant's approval and when the privacy policy covers it. Without it, Triple Whale may not connect the Shopify order to the campaign visit. See [Privacy and consent](/docs/campaigns/tracking#privacy-and-consent).
+The `triplewhale_contact_enabled` line in step 3 sends the shopper's email and phone to Triple Whale as soon as they are entered, and again when the order is placed. It is not tied to the marketing opt-in checkbox. Add it only with the merchant's approval and when the privacy policy covers it. Without it, Triple Whale may not connect the Shopify order to the campaign visit. See [Privacy and consent](/docs/campaigns/tracking#privacy-and-consent).
 </Callout>
 
 1. In Triple Whale, open **Settings**, then **Business Configurations**, then **Pixel Settings**, and select the **Pixel Installation** tab. Save a **Shopify Headless** Account Setup to see the **Headless Installation** snippet.
@@ -65,8 +65,8 @@ The `triplewhale_contact_enabled` line in step 3 sends the shopper's email and p
 | --- | --- |
 | Any page loads | The visit |
 | An item is added to the cart | `AddToCart` |
-| The shopper enters an email or phone at checkout | `Contact` |
-| The order is placed | `Contact`, from the email and phone on the order |
+| The shopper enters an email or phone at checkout | `Contact`, only with `triplewhale_contact_enabled` |
+| The order is placed | `Contact`, from the email and phone on the order, only with `triplewhale_contact_enabled` |
 | The order syncs to Shopify | The order, through Triple Whale's Shopify connection |
 
 The sale appears in Triple Whale after the order syncs to Shopify, not at the moment of payment. An accepted upsell is added to the same NEXT order, so it is included when that order syncs.

@@ -65,7 +65,7 @@ For a product with variants, `product.data` has this shape:
 }
 ```
 
-Each `attr_<code>` select holds an option `id`. Find the child whose `variant_attribute_values` ids match every selected option. Then set the form action to `/cart/add/<child id>/`, or pass the child `id` as `productPk` to `addCartLines`. `product.pk` in the template is the parent, which cannot be bought.
+Each `attr_<code>` select holds an option `id`. Find the child whose `variant_attribute_values` ids match every selected option. Then replace the product ID in the form's `{% url 'cart:add' pk=product.pk %}` action with the child `id`, or pass the child `id` as `productPk` to `addCartLines`. `product.pk` in the template is the parent, which cannot be bought. Keep any language prefix in the action, such as `/fr/`. Without it, the item is not added in other languages.
 
 Use javascript in your template to map the variant select fields to the available product ID and update the add-to-cart form to add the chosen variant. See full example in our Base Theme.
 

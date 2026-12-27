@@ -79,7 +79,7 @@ A package is the campaign's sellable reference to a product or variant. Its `id`
 - Create packages before the offers that use them.
 - The response is a list with one package per variant, even for a single variant. Read each `id` from the list; the reference shows a single object.
 - Without `price`, a package uses the variant's store retail price when one is set, otherwise its store price. Send `price` to be sure.
-- Without `price_recurring`, a package uses the store's subscription price.
+- Without `price_recurring`, a subscription package uses the store's subscription price.
 - Without `product_variant_ids`, one package is created for every variant.
 - In one campaign, a variant can have one one-time package and one package for each subscription interval. A second package on the same terms returns `400`. Sell it at another price with an offer. The reference describes this as one package per variant.
 - The dashboard creates packages when you pick products in an offer. Call [campaignsPackagesList](/docs/admin-api/reference/campaigns/campaignsPackagesList) first to avoid duplicates.
@@ -99,7 +99,7 @@ Don't create `1x`, `2x`, and `3x` packages. Create one package at the base price
 
 ### Create a Subscription Package
 
-Add `price_recurring`, `interval` (`day` or `month`), and `interval_count` to make a package recurring.
+Add `price_recurring`, `interval` (`day`, `week`, `month` or `year`), and `interval_count` to make a package recurring.
 
 ```json title="Create Recurring Package" http-method="POST" http-target="https://{store}.29next.store/api/admin/campaigns/{id}/packages/"
 {
@@ -108,7 +108,7 @@ Add `price_recurring`, `interval` (`day` or `month`), and `interval_count` to ma
   "product_variant_ids": [512],
   "price": "49.95", // charged on the initial order
   "price_recurring": "39.95", // charged on each renewal
-  "interval": "month", // day or month
+  "interval": "month", // day, week, month or year
   "interval_count": 1 // renew every 1 month
 }
 ```

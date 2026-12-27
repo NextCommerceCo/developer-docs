@@ -16,7 +16,7 @@ This page is for campaigns on Campaign Cart SDK 0.5.2 or later. The starter temp
 ## Before you test
 
 - **Test a production build on a preview hostname.** Deploy the output of `npm run build` to a [Development hostname](/docs/campaigns/hosting#verify-the-preview). The starter templates leave tracking out of `npm run dev`.
-- **Use a new private window for each test.** It starts a clean visit, with no ad details left over from an earlier test.
+- **Use a new private window for each test, except with Meta Test Events.** A private window has no ad details left over from an earlier test. Meta **Test Events** shows browser events only when you open the campaign from that page, in the same browser. See [Meta](/docs/campaigns/tracking/meta#verify-it-works).
 - **Use a [test card](/docs/testing)** on the connected campaign with approval to place a test order. No money moves.
 - **Do not use `?ignore=true`.** It turns tracking off for that browser tab. On SDK 0.5.2 and later, set `ignore=false` in the URL to resume tracking. On 0.4.x, start a fresh private session.
 
@@ -29,7 +29,7 @@ Store apps handle test orders in their own way:
 | Store app | Test orders |
 | --- | --- |
 | Meta Pixel | Skipped unless **Enable Sending Test Data** is on |
-| Everflow | Skipped unless **Enable S2S Postback for test orders** is on |
+| Everflow | Skipped unless **Enable S2S Postback for test orders** is on. A test conversion can pay an affiliate, so [read this first](/docs/campaigns/tracking/everflow#verify-it-works) |
 | Klaviyo | Skipped unless **Enable Sending Test Data to Klaviyo** is on |
 | Shop Sync | Reaches Shopify only on a fulfillment request. Leave [verification after fulfillment](/docs/campaigns/tracking/shop-sync#verify-a-synced-order) to the store operator |
 
@@ -43,7 +43,7 @@ https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=tracki
 
 2. Go to checkout. Check for page views and checkout events in the destinations configured to receive them.
 3. Enter your details and pay with a test card.
-4. Check for one purchase in each destination that accepts test orders. See [when to expect a purchase](#when-to-expect-a-purchase). [Triple Whale](/docs/campaigns/tracking/triple-whale#verify-it-works) excludes Shopify test orders from attribution reports.
+4. In each destination that accepts test orders, find the purchase for your order. Expect one. See [Check one sale](#check-one-sale) for the amount to expect, and [when to expect a purchase](#when-to-expect-a-purchase). Meta **Test Events** can list two, one from the browser and one from the server, which count as one when the event IDs match. [Triple Whale](/docs/campaigns/tracking/triple-whale#verify-it-works) excludes Shopify test orders from attribution reports.
 5. Reload the page. No second purchase should appear.
 6. If the [order supports upsells](/docs/campaigns/api#adding-upsells) and the test includes one, accept it and check the event on the next page.
 7. Open the order in your store dashboard. Its attribution should show the test details from your link.
@@ -67,6 +67,21 @@ A payment that fails reports no purchase. Only paid orders are reported. To chec
 Once you have a few days of live orders, compare the number of orders in NEXT with the purchases each ad platform reports. Use the same days and the same timezone for both.
 
 The two numbers should be close. If a platform shows noticeably more or fewer purchases than NEXT, see [Common problems](#common-problems).
+
+### Check one sale
+
+Open a recent paid order in your NEXT dashboard. On a Shop Sync store, pick one already sent for fulfillment. Find its order number on each platform you use.
+
+| Platform | Counted once looks like | Amount to expect |
+| --- | --- | --- |
+| Google Analytics 4 | One `purchase` with the order number as its transaction ID. Each upsell is a separate `upsell_purchase` | Item prices, without shipping |
+| Everflow | One conversion with the order number as its Order ID. Orders without an Everflow transaction ID are not sent | Order total without tax, by default |
+| Shopify, with Shop Sync | One order tagged `NEXT`, with the order number as its PO number. A split shipment can show as two | Only the items sent to Shopify |
+| Triple Whale, with Shop Sync | One order, showing the campaign visit | The Shopify order |
+
+For Meta, use a test order to [check that the browser and server event IDs match](/docs/campaigns/tracking/meta#verify-it-works). The amount [depends on your setup](/docs/campaigns/tracking/meta#purchases-and-upsells).
+
+Other platforms count upsells in their own way, so check the platform's guide. If a sale appears more often than expected, see [Things are counted twice](#things-are-counted-twice).
 
 ## Common problems
 

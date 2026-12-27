@@ -25,10 +25,14 @@ The campaign does not send the purchase itself. Triple Whale gets the sale from 
 ## Before you start
 
 - A Triple Whale account connected to the Shopify store your orders sync to.
-- Shop Sync set up, so campaign orders reach Shopify with the `NEXT` tag. See the [Shop Sync onboarding guide](https://guides.nextcommerce.com/guides/shop-sync-onboarding).
+- Shop Sync set up, so campaign orders reach Shopify with the `NEXT` tag. If it is not set up yet, ask the store operator to finish that first.
 - A campaign that is ready for tracking. See [Set up tracking](/docs/campaigns/tracking/getting-started).
 
 ## Set up
+
+<Callout type="warn" title="Decide first: this setup sends personal data">
+The `triplewhale_contact_enabled` line in step 3 sends the shopper's email and phone to Triple Whale as soon as they are entered. It is not tied to the marketing opt-in checkbox. Add it only with the merchant's approval and when the privacy policy covers it. Without it, Triple Whale may not connect the Shopify order to the campaign visit. See [Privacy and consent](/docs/campaigns/tracking#privacy-and-consent).
+</Callout>
 
 1. In Triple Whale, open **Settings**, then **Business Configurations**, then **Pixel Settings**, and select the **Pixel Installation** tab. Save a **Shopify Headless** Account Setup to see the **Headless Installation** snippet.
 2. In the snippet, find `TripleName`. It is your `myshopify.com` domain, for example `your-store.myshopify.com`. Copy it. Do not paste the snippet into your pages; the template already includes it.
@@ -54,10 +58,6 @@ The campaign does not send the purchase itself. Triple Whale gets the sale from 
 | `triplewhale_platform` | Ties the campaign to your Shopify store in Triple Whale |
 | `triplewhale_contact_enabled` | Sends the shopper's email and phone, so the Shopify order can be connected to the visit |
 | `triplewhale_blocked_events` | Stops the campaign sending the purchase. Shopify already sends the order to Triple Whale |
-
-<Callout type="info" title="This sends personal data">
-`triplewhale_contact_enabled` sends the shopper's email and phone to Triple Whale as soon as they are entered. It is not tied to the marketing opt-in checkbox. Turn it on only when your privacy policy covers it. See [Privacy and consent](/docs/campaigns/tracking#privacy-and-consent).
-</Callout>
 
 ## What gets tracked
 
@@ -90,7 +90,7 @@ Use an existing sale with a known traffic source when possible. If a separate pu
 | --- | --- |
 | One order, with your campaign visit and test source | Everything is working |
 | One order, with no campaign visit | The order arrived from Shopify, but Triple Whale did not connect it to the visit. Check `triplewhale_contact_enabled` is on and the email on the Shopify order exactly matches the one typed at checkout |
-| Two orders for one sale | The order may have shipped in two parts, which [shows as two Shopify orders](https://guides.nextcommerce.com/guides/shop-sync-daily-operations#shopify-analytics). Also check `triplewhale_blocked_events` is set as in the setup above |
+| Two orders for one sale | The order may have shipped in two parts, which [shows as two Shopify orders](/docs/campaigns/tracking/shop-sync#what-shop-sync-puts-in-shopify). Also check `triplewhale_blocked_events` is set as in the setup above |
 | No order | The order was a test order, it has not reached Shopify yet, or Triple Whale is not connected to that Shopify store |
 
 Triple Whale's Pixel Helper extension only works in a normal Chrome window. In Triple Whale's Pixel Settings, "Online Store: Not Installed" is expected for a campaign.

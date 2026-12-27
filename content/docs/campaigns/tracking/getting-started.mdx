@@ -68,7 +68,7 @@ Build with `npm run build` and deploy to the **Development** preview hostname. T
 ## Step 4: Run a test order
 
 1. Confirm permission to place a test order on the connected campaign. Never submit an order on the starter demo.
-2. In a new private window, open your preview with test details on the link:
+2. To check Meta browser events, start from [Meta Test Events](/docs/campaigns/tracking/meta#verify-it-works) instead of a private window. For every other check, open your preview in a new private window with test details on the link:
 
 ```text
 https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=launch-test
@@ -76,7 +76,7 @@ https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=launch
 
 3. Go through checkout and pay with a [test card](/docs/testing).
 4. Verify the purchase on the page appropriate to your SDK and payment method. See [purchase timing](/docs/campaigns/tracking/testing-and-troubleshooting#when-to-expect-a-purchase).
-5. Check for one purchase in each destination that accepts test orders. Follow the platform guide, such as [Meta](/docs/campaigns/tracking/meta#verify-it-works). [Triple Whale](/docs/campaigns/tracking/triple-whale#verify-it-works) excludes Shopify test orders from attribution reports.
+5. Check for one purchase in each destination that accepts test orders. Meta **Test Events** can list a browser and a server purchase with the same event ID, which count as one. Follow the platform guide, such as [Meta](/docs/campaigns/tracking/meta#verify-it-works). [Triple Whale](/docs/campaigns/tracking/triple-whale#verify-it-works) excludes Shopify test orders from attribution reports.
 6. Open the order in your store dashboard and check that its attribution shows `utm_source` as `test` and `utm_campaign` as `launch-test`.
 
 Leave `?ignore=true` off the test link. It turns tracking off for that browser tab. See [Test and troubleshoot tracking](/docs/campaigns/tracking/testing-and-troubleshooting).

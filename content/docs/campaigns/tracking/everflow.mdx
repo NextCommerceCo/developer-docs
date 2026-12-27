@@ -133,7 +133,11 @@ If an order is reopened later, for example after being archived, the app sends i
 
 - **Never pay affiliates from a GTM purchase tag alone.** A browser tag can fire without a completed order behind it. The app cannot.
 - **Funnel-step events are fine in GTM.** A partner can send page views, checkout started and similar events from their own container. Those are not sales.
-- **Changing setups? Add before you remove.** When moving a partner from a GTM conversion tag to the app, add the bridge, check one test order end to end, and only then remove the old tag.
+- **Changing setups? Add before you remove.** While a GTM conversion tag and the app both run, a sale can be counted twice. To move a partner to the app:
+  1. Turn off **Allow Duplicate Conversions** on the Everflow offer.
+  2. Make the old tag send the order's transaction ID, as described in [If a partner also reports from GTM](#if-a-partner-also-reports-from-gtm). For direct links, publish this together with the bridge, because the tag reads the ID the bridge saves.
+  3. [Check one test order](#verify-it-works) and confirm Everflow shows one conversion.
+  4. Remove the old tag.
 
 ## If a partner also reports from GTM
 
@@ -173,12 +177,16 @@ If the second network's ID ends up in `evclid`, its sales are sent to the first 
 
 ## Verify it works
 
+<Callout type="warn" title="A test conversion can pay an affiliate">
+Everflow receives the test order as a normal conversion. Before you start, confirm who can reject conversions in Everflow. Canceling the order in NEXT does not reject a conversion that was already sent.
+</Callout>
+
 1. Turn on **Enable S2S Postback for test orders** in the app.
 2. Open your campaign through an Everflow test link, in a new private window.
 3. Place an order with a [test card](/docs/testing).
 4. Open the order in your store dashboard. Its attribution should show an Everflow transaction ID.
 5. In Everflow, search for that transaction ID. You should see one conversion with your order number as the Order ID.
-6. **Reject the test conversion in Everflow.** If you do not, it counts as a real conversion and the affiliate is paid for it.
+6. **Reject the test conversion in Everflow.** If you do not, it counts as a real conversion and the affiliate can be paid for it.
 7. Turn **Enable S2S Postback for test orders** off again.
 
 ## Comparing your numbers with your partner's

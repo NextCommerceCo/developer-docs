@@ -29,7 +29,7 @@ Bankcard orders set `payment_method` to `card_token` and pass the tokenized card
     "card_token": "<card token>",        // from the iFrame (see below)
     "save_card": true,                    // customer agreed to save the card (default true)
     "statement_descriptor": "BRANDNAME",  // optional, up to 22 chars
-    "payment_gateway": 12,                // optional; or send payment_gateway_group instead, never both
+    "payment_gateway": 12,                // optional, or payment_gateway_group
     "payment_return_url": "<url>"         // required for 3DS (see below)
 }
 ```
@@ -307,7 +307,7 @@ payment.onTokenized = (result) => {
 };
 ```
 
-Keep the button disabled while your backend creates the order. Enable it again only after your backend confirms that the payment failed. Otherwise a second click can charge the customer twice.
+Keep the button disabled until your backend responds, so a second click can't submit the order again.
 
 <Callout type="warn">
 There are two tokens. `tokenResponse.token` is the transaction. `tokenResponse.payment_method.token` is the payment method. Pass the second one as `card_token`.
@@ -496,7 +496,7 @@ When creating an order using a 3DS2-enabled gateway, use `payment_method=card_to
 "payment_details": {
     "card_token": "<card token>",
     "payment_return_url": "<external checkout url>",
-    "payment_gateway": 12              // optional; or send payment_gateway_group instead, never both
+    "payment_gateway": 12              // optional, or payment_gateway_group
 }
 ```
 <Callout type="idea">

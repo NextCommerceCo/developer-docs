@@ -10,13 +10,12 @@
  *    Each file starts with a `<!-- key: value -->` front-matter block; only
  *    `layout` matters here (title/description/order are consumed by lib/playground
  *    at runtime). The body is wrapped in a self-contained HTML document that:
- *      - loads the SDK from jsDelivr (or a custom sdkHost)
- *      - sets window.nextConfig from defaults, overridable via URL params
+ *      - loads the pinned SDK from jsDelivr (the SDK reads `?debug=1|0` itself)
  *      - supports `?code=<lz-string>` to swap the example body at runtime (used
  *        by the playground "Share" link and live edits)
  *    Layout handling mirrors lib/playground/utils.ts wrapLayout/buildIframeHtml:
  *      - `center`    — wraps body in .playground-wrapper with flex centering
- *      - `full_page` — writes userHtml verbatim (no wrapper, no config script)
+ *      - `full_page` — writes userHtml verbatim (no wrapper, no loader script)
  *      - anything else (incl. missing/`full`) — no wrapper div, no layout styles
  *
  * 2. FULL-SITE folders — contain subdirectories and/or non-`.html` assets
@@ -33,8 +32,8 @@
  *    common first path segment of the site's absolute asset refs, falling back
  *    to slug(category).
  *
- * NOTE: Default config values below must stay in sync with
- * lib/playground/constants.ts → DEFAULT_CONFIG.
+ * NOTE: SDK_LOADER_URL below must stay in sync with
+ * lib/playground/constants.ts → SDK_LOADER_URL.
  */
 
 import {
@@ -54,11 +53,8 @@ const PLAYGROUND_DIR = join(ROOT, 'content/playground');
 const PUBLIC_DIR = join(ROOT, 'public');
 const OUTPUT_DIR = join(PUBLIC_DIR, 'preview');
 
-const DEFAULTS = {
-  sdkHost: '',
-  sdkVersion: 'latest',
-  debugger: false,
-};
+const SDK_LOADER_URL =
+  'https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js';
 
 const LAYOUT_STYLES = {
   center:
@@ -152,8 +148,6 @@ function wrapLayout(html, layout) {
 function renderPreview(userHtml, layout) {
   if (layout === 'full_page') return userHtml;
 
-  const defaults = JSON.stringify(DEFAULTS);
-
   return `<!DOCTYPE html>
 <html lang="en" style="background: transparent !important;">
 <head>
@@ -165,24 +159,6 @@ function renderPreview(userHtml, layout) {
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var defaults = ${defaults};
-      var pick = function (k) { return params.has(k) ? params.get(k) : defaults[k]; };
-
-      var sdkHost = pick('sdkHost');
-      var debugFlag = params.get('debug') === 'true';
-      var cfg = {
-        sdkHost: sdkHost || '',
-        debug: debugFlag || !!sdkHost,
-        debugger: params.has('debugger') ? params.get('debugger') === 'true' : !!defaults.debugger,
-      };
-      window.nextConfig = cfg;
-
-      var sdkVersion = pick('sdkVersion');
-      var sdkUrl = sdkHost
-        ? sdkHost.replace(/\\/$/, '') + '/loader.js'
-        : (!sdkVersion || sdkVersion === 'latest')
-          ? 'https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@latest/dist/loader.js'
-          : 'https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v' + sdkVersion + '/dist/loader.js';
 
       // If ?code=... is supplied, LZString-decompress it and swap into the
       // playground wrapper (falls back to document.body when no wrapper).
@@ -203,12 +179,12 @@ function renderPreview(userHtml, layout) {
 
       var s = document.createElement('script');
       s.type = 'module';
-      s.src = sdkUrl;
+      s.src = '${SDK_LOADER_URL}';
       document.head.appendChild(s);
     })();
   </script>
 </head>
-<body data-next-sdk-loading="true">
+<body>
   ${wrapLayout(userHtml, layout)}
 </body>
 </html>`;
@@ -296,14 +272,14 @@ function buildSite(catDir, category) {
   for (const file of textFiles) {
     const raw = readFileSync(file, 'utf-8');
     let out = raw;
-    // 1. inter-page links `/<base>/<page>/` → `/preview/<slug>/<page>/index.html`
+    // `/<base>/...` → `/preview/<slug>/...`, then page links `…/<page>/` → `…/<page>/index.html`.
+    // Rebased once, so a base equal to its slug is not prefixed twice.
+    out = out.split(fromPrefix).join(toPrefix);
     for (const page of pages) {
       out = out
-        .split(`${fromPrefix}/${page}/`)
+        .split(`${toPrefix}/${page}/`)
         .join(`${toPrefix}/${page}/index.html`);
     }
-    // 2. everything else `/<base>/...` → `/preview/<slug>/...` (assets)
-    out = out.split(fromPrefix).join(toPrefix);
     if (out !== raw) writeFileSync(file, out);
   }
 

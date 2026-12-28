@@ -1,0 +1,200 @@
+<!--
+title: 3. Upsell
+description: A post-purchase offer with color, size and print pickers: the print goes with the line as properties and a voucher on the option prices it, added to the paid order with acceptUpsell or declined with skipUpsell.
+order: 3
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>One more · Next Shirt</title>
+    <link rel="stylesheet" href="/next-shirt/assets/shirt.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="Lj41tZAXbaw9H6ZEruZ36w8ExL5sdhkCznBsS5mq"></script>
+    <script defer src="/next-shirt/assets/print.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/next-shirt/landing/" aria-label="Next Shirt"><i>Next</i><b>Shirt</b></a>
+      <nav aria-label="Funnel steps">
+        <ol class="steps">
+          <li><span class="n">01</span><span class="t">Landing</span></li>
+          <li><span class="n">02</span><span class="t">Checkout</span></li>
+          <li aria-current="step"><span class="n">03</span><span class="t">Upsell</span></li>
+          <li><span class="n">04</span><span class="t">Thank you</span></li>
+        </ol>
+      </nav>
+    </header>
+
+    <svg width="0" height="0" class="k" aria-hidden="true" focusable="false">
+      <defs><mask id="tee-back-mask" style="mask-type: alpha"><image href="/next-shirt/assets/img/tee-back.webp" width="864" height="1152" /></mask><mask id="tee-front-mask" style="mask-type: alpha"><image href="/next-shirt/assets/img/tee-front.webp" width="864" height="1152" /></mask></defs>
+      <symbol id="tee-back" viewBox="0 0 864 1152">
+        <rect class="tee-body" width="864" height="1152" mask="url(#tee-back-mask)" />
+        <image class="tee-shade" href="/next-shirt/assets/img/tee-back.webp" width="864" height="1152" />
+      </symbol>
+      <symbol id="tee-front" viewBox="0 0 864 1152">
+        <rect class="tee-body" width="864" height="1152" mask="url(#tee-front-mask)" />
+        <image class="tee-shade" href="/next-shirt/assets/img/tee-front.webp" width="864" height="1152" />
+      </symbol>
+    </svg>
+
+    <div class="notice-wrap after-ready" data-next-hide="param.ref_id">
+      <div class="notice">
+        <h1>This page opens after checkout</h1>
+        <p class="lede">It adds one more product to a paid order, so it needs an order first.</p>
+        <a class="cta" href="/next-shirt/landing/">Start at the landing page</a>
+      </div>
+    </div>
+
+    <main class="narrow cfg" data-next-show="param.ref_id">
+      <p class="confirm wait">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+        <span>Order <span data-next-query="order.number" data-next-empty="…"></span> is paid.</span>
+      </p>
+
+      <div data-next-show="order.supports_upsells">
+        <p class="tag upsell-head"><b>03</b> Before it prints</p>
+        <h1>Add more tees<span data-next-show="order.user.first_name">, <span data-next-query="order.user.first_name"></span></span>?</h1>
+        <p class="lede">Same print, same parcel, no card details again. Pick how many, then a color and size for each. Code <code>TG4CJTHD</code> is already on them.</p>
+
+        <article class="offer cfg" data-print-config="landing" data-next-selector="more">
+          <figure class="offer-shot">
+            <p class="tag"><span data-print-name>Rearview</span> <b data-print-code>BP-01</b></p>
+            <svg class="mock" viewBox="22 153 820 848" role="img" aria-label="Back of the tee with the print of your order">
+              <use href="#tee-back" width="864" height="1152" />
+              <svg class="mock-print" x="292" y="290" width="280" height="373" viewBox="0 0 300 400"><use data-print-use href="/next-shirt/assets/prints.svg#bp-01" /></svg>
+              <image class="mock-art" data-print-img x="292" y="290" width="280" height="373" preserveAspectRatio="xMidYMid meet" style="display: none" />
+            </svg>
+          </figure>
+          <div class="offer-body">
+            <div class="step">
+              <h2 class="step-head" id="packs-title"><b class="step-n">01</b> How many more</h2>
+              <div class="packs packs-3" role="group" aria-labelledby="packs-title">
+                <div class="pack" data-next-option="one" data-next-items="33" data-next-slots data-next-vouchers="TG4CJTHD" data-next-selected>
+                  <button type="button" class="tier">
+                    <span class="tier-n">+1</span>
+                    <span class="tier-u">tee</span>
+                    <span class="tier-price"><span data-next-query="price" data-next-empty="…"></span> each</span>
+                    <span class="tier-save" data-next-show="discount_percentage > 0">Save <span data-next-query="discount_percentage"></span></span>
+                  </button>
+                  <ol class="slots" aria-label="Color and size of each tee" data-next-each="slots">
+                    <template>
+                    <li class="slot">
+                      <input type="hidden" data-next-field="properties.print" />
+                      <input type="hidden" data-next-field="properties.print_code" />
+                      <input type="hidden" data-next-field="properties.artwork" />
+                      <input type="hidden" data-next-field="properties.artwork_ref" />
+                      <span class="slot-thumb line-thumb" aria-hidden="true"></span>
+                      <div class="slot-body">
+                        <p class="slot-title">
+                          <b class="slot-n"></b>
+                          <span class="opt-value" aria-live="polite"><span data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span> / <span data-next-each="variants.size"><template><span data-next-show="selected" data-next-query="name"></span></template></span></span>
+                        </p>
+                        <div class="slot-colors" role="group" aria-label="Color" data-next-field="variants.color"></div>
+                        <div class="slot-sizes" role="group" aria-label="Size" data-next-field="variants.size"></div>
+                      </div>
+                    </li>
+                    </template>
+                  </ol>
+                  <div class="pack-total">
+                    <p class="offer-price">
+                      <span class="price" data-next-query="total" data-next-empty="…"></span>
+                      <s class="was" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+                      <span class="save" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+                    </p>
+                  </div>
+                </div>
+                <div class="pack" data-next-option="two" data-next-items="33x2" data-next-slots data-next-vouchers="TG4CJTHD">
+                  <button type="button" class="tier">
+                    <span class="tier-n">+2</span>
+                    <span class="tier-u">tees</span>
+                    <span class="tier-price"><span data-next-query="price" data-next-empty="…"></span> each</span>
+                    <span class="tier-save" data-next-show="discount_percentage > 0">Save <span data-next-query="discount_percentage"></span></span>
+                  </button>
+                  <ol class="slots" aria-label="Color and size of each tee" data-next-each="slots">
+                    <template>
+                    <li class="slot">
+                      <input type="hidden" data-next-field="properties.print" />
+                      <input type="hidden" data-next-field="properties.print_code" />
+                      <input type="hidden" data-next-field="properties.artwork" />
+                      <input type="hidden" data-next-field="properties.artwork_ref" />
+                      <span class="slot-thumb line-thumb" aria-hidden="true"></span>
+                      <div class="slot-body">
+                        <p class="slot-title">
+                          <b class="slot-n"></b>
+                          <span class="opt-value" aria-live="polite"><span data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span> / <span data-next-each="variants.size"><template><span data-next-show="selected" data-next-query="name"></span></template></span></span>
+                        </p>
+                        <div class="slot-colors" role="group" aria-label="Color" data-next-field="variants.color"></div>
+                        <div class="slot-sizes" role="group" aria-label="Size" data-next-field="variants.size"></div>
+                      </div>
+                    </li>
+                    </template>
+                  </ol>
+                  <div class="pack-total">
+                    <p class="offer-price">
+                      <span class="price" data-next-query="total" data-next-empty="…"></span>
+                      <s class="was" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+                      <span class="save" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+                    </p>
+                  </div>
+                </div>
+                <div class="pack" data-next-option="three" data-next-items="33x3" data-next-slots data-next-vouchers="TG4CJTHD">
+                  <button type="button" class="tier">
+                    <span class="tier-n">+3</span>
+                    <span class="tier-u">tees</span>
+                    <span class="tier-price"><span data-next-query="price" data-next-empty="…"></span> each</span>
+                    <span class="tier-save" data-next-show="discount_percentage > 0">Save <span data-next-query="discount_percentage"></span></span>
+                  </button>
+                  <ol class="slots" aria-label="Color and size of each tee" data-next-each="slots">
+                    <template>
+                    <li class="slot">
+                      <input type="hidden" data-next-field="properties.print" />
+                      <input type="hidden" data-next-field="properties.print_code" />
+                      <input type="hidden" data-next-field="properties.artwork" />
+                      <input type="hidden" data-next-field="properties.artwork_ref" />
+                      <span class="slot-thumb line-thumb" aria-hidden="true"></span>
+                      <div class="slot-body">
+                        <p class="slot-title">
+                          <b class="slot-n"></b>
+                          <span class="opt-value" aria-live="polite"><span data-next-each="variants.color"><template><span data-next-show="selected" data-next-query="name"></span></template></span> / <span data-next-each="variants.size"><template><span data-next-show="selected" data-next-query="name"></span></template></span></span>
+                        </p>
+                        <div class="slot-colors" role="group" aria-label="Color" data-next-field="variants.color"></div>
+                        <div class="slot-sizes" role="group" aria-label="Size" data-next-field="variants.size"></div>
+                      </div>
+                    </li>
+                    </template>
+                  </ol>
+                  <div class="pack-total">
+                    <p class="offer-price">
+                      <span class="price" data-next-query="total" data-next-empty="…"></span>
+                      <s class="was" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+                      <span class="save" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+                    </p>
+                  </div>
+                </div>
+                <div class="packs-sub">
+                  <h2 class="step-head"><b class="step-n">02</b> Color and size of each tee</h2>
+                </div>
+              </div>
+              <p class="opt-note">A crossed-out color or size is sold out in that combination.</p>
+            </div>
+            <p class="offer-code"><span>Code <code>TG4CJTHD</code> applied</span></p>
+            <div class="offer-actions">
+              <button type="button" class="cta" data-next-action="acceptUpsell" data-next-go="/next-shirt/thank-you/">Add to my order</button>
+              <button type="button" class="ghost" data-next-action="skipUpsell" data-next-go="/next-shirt/thank-you/">No thanks</button>
+            </div>
+            <p class="alert" role="alert" data-next-query="errors.order"></p>
+            <p class="t-note">Charged to the payment method you just used.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice after-ready" data-next-show="order.ref_id && !order.supports_upsells">
+        <h1>You are all set</h1>
+        <p class="lede">Nothing more can be added to this order.</p>
+        <button type="button" class="cta" data-next-action="skipUpsell" data-next-items="33" data-next-go="/next-shirt/thank-you/">See your order</button>
+      </div>
+    </main>
+  </body>
+</html>

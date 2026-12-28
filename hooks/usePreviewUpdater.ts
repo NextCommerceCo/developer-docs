@@ -6,6 +6,7 @@ import type { PlaygroundExample } from '@/lib/playground';
 export function usePreviewUpdater(
   onIframeSrcChange: (src: string) => void,
   currentExample: PlaygroundExample,
+  orderRef: () => string | null,
 ): {
   runPreview: (html: string, cfg: Config, lyt: string) => void;
 } {
@@ -17,10 +18,11 @@ export function usePreviewUpdater(
         html,
         cfg,
         currentExample.fullPage,
+        currentExample.readsOrder ? orderRef() : null,
       );
       onIframeSrcChange(url);
     },
-    [onIframeSrcChange, currentExample],
+    [onIframeSrcChange, currentExample, orderRef],
   );
 
   return { runPreview };

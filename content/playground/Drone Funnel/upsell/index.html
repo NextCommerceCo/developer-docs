@@ -1,0 +1,82 @@
+<!--
+title: 3. Upsell
+description: A post-purchase offer added to the paid order with acceptUpsell, or declined with skipUpsell.
+order: 3
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>One more thing · Drone Hawk</title>
+    <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="LLbBgtusfE2zopDcjnOY9NbrlN690zSjuedqQ04J"></script>
+  </head>
+  <body>
+    <header class="top top--line">
+      <a class="brand" href="/drone-funnel/landing/">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="3" /><circle cx="19" cy="6" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m7.5 8.5 9 7m0-7-9 7" /></svg>
+        Drone Hawk
+      </a>
+      <nav aria-label="Funnel steps">
+        <ol class="steps">
+          <li><span class="n">01</span><span class="t">Landing</span></li>
+          <li><span class="n">02</span><span class="t">Checkout</span></li>
+          <li aria-current="step"><span class="n">03</span><span class="t">Upsell</span></li>
+          <li><span class="n">04</span><span class="t">Thank you</span></li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="notice-wrap after-ready" data-next-hide="param.ref_id">
+      <div class="notice">
+        <h1>This page opens after checkout</h1>
+        <p class="lede">It adds one more product to a paid order, so it needs an order first.</p>
+        <a class="cta" href="/drone-funnel/landing/">Start at the landing page</a>
+      </div>
+    </div>
+
+    <main class="narrow" data-next-show="param.ref_id">
+      <p class="confirm wait">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+        <span>Order <span data-next-query="order.number" data-next-empty="…"></span> is paid.</span>
+      </p>
+
+      <div data-next-show="order.supports_upsells">
+        <p class="eyebrow upsell-head"><b>03</b> Before you go</p>
+        <h1><span data-next-query="order.user.first_name" data-next-empty="One more thing"></span>, protect your new drone</h1>
+        <p class="lede">Add the travel case to the order you just placed. One tap, no card details again, and it ships in the same box.</p>
+
+        <article class="offer" data-next-option="travel-case" data-next-items="4">
+          <img class="offer-img" data-next-query="lines.0.image" alt="" width="400" height="400" />
+          <div>
+            <h2 data-next-query="lines.0.product_title" data-next-empty="Travel case"></h2>
+            <ul>
+              <li>Hard shell with moulded foam</li>
+              <li>Fits the drone, controller and three batteries</li>
+              <li>Cabin-bag size</li>
+            </ul>
+            <p class="offer-price">
+              <span class="price" data-next-query="total" data-next-empty="…"></span>
+              <s class="was" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
+              <span class="save" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+            </p>
+            <div class="offer-actions">
+              <button type="button" class="cta" data-next-action="acceptUpsell" data-next-go="/drone-funnel/thank-you/">Add to my order</button>
+              <button type="button" class="ghost" data-next-action="skipUpsell" data-next-go="/drone-funnel/thank-you/">No thanks</button>
+            </div>
+            <p class="alert" role="alert" data-next-query="errors.order"></p>
+            <p class="t-note">Charged to the payment method you just used.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice after-ready" data-next-show="order.ref_id && !order.supports_upsells">
+        <h1>You are all set</h1>
+        <p class="lede">Nothing more can be added to this order.</p>
+        <button type="button" class="cta" data-next-action="skipUpsell" data-next-items="4" data-next-go="/drone-funnel/thank-you/">See your order</button>
+      </div>
+    </main>
+  </body>
+</html>

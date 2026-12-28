@@ -16,6 +16,8 @@ export interface PlaygroundExample {
    * buildPreviewUrl in ./utils.
    */
   fullPage?: boolean;
+  /** The page reads an order (upsell, receipt), so the preview keeps `?ref_id=`. */
+  readsOrder?: boolean;
 }
 
 const PLAYGROUND_DIR = path.join(process.cwd(), "content/playground");
@@ -109,6 +111,7 @@ export function loadPlaygroundExamples(): PlaygroundExample[] {
           layout: meta.layout ?? "full_page",
           code,
           fullPage: true,
+          readsOrder: /="order\.|Upsell"/.test(code),
         });
       }
       continue;

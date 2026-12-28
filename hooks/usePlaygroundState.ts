@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { decodeCode, normalizeApiHost } from '@/lib/playground/utils';
-import { DEFAULT_CONFIG } from '@/lib/playground/constants';
+import { decodeCode } from '@/lib/playground/utils';
+import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG } from '@/lib/playground/constants';
 import type { Config } from '@/lib/playground/types';
 import type { PlaygroundExample } from '@/lib/playground';
 
@@ -9,7 +9,6 @@ export interface PlaygroundState {
   code: string;
   layout: string;
   config: Config;
-  showConfig: boolean;
   iframeSrc: string;
   previewWidth: number | null;
   previewExpanded: boolean;
@@ -23,13 +22,28 @@ export interface PlaygroundStateActions {
   setCode: (c: string) => void;
   setLayout: (l: string) => void;
   setConfig: (c: Config) => void;
-  setShowConfig: (s: boolean) => void;
   setIframeSrc: (s: string) => void;
   setPreviewWidth: (w: number | null) => void;
   setPreviewExpanded: (e: boolean) => void;
   setEditorWidthPct: (p: number) => void;
   setIsDragging: (d: boolean) => void;
   setCopied: (c: boolean) => void;
+}
+
+function debugFromUrl(params: URLSearchParams): boolean | null {
+  const value = params.get('debug');
+  if (value === '1' || value === 'true') return true;
+  if (value === '0' || value === 'false') return false;
+  return null;
+}
+
+function storedDebug(): boolean {
+  try {
+    const stored = JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY) ?? 'null');
+    return stored?.debug === true;
+  } catch {
+    return DEFAULT_CONFIG.debug;
+  }
 }
 
 export function usePlaygroundState(
@@ -39,7 +53,6 @@ export function usePlaygroundState(
   const [code, setCode] = useState(examples[0].code);
   const [layout, setLayout] = useState(examples[0].layout);
   const [config, setConfig] = useState<Config>(DEFAULT_CONFIG);
-  const [showConfig, setShowConfig] = useState(false);
   const [iframeSrc, setIframeSrc] = useState('');
   const [previewWidth, setPreviewWidth] = useState<number | null>(null);
   // Editor hidden by default — revealed via the "Code" toggle in the preview bar.
@@ -73,47 +86,7 @@ export function usePlaygroundState(
     setCode(initialCode);
     setLayout(example.layout);
 
-    // Resolve config from localStorage + query-string overrides
-    try {
-      const isDebug = params.get('debug') === 'true';
-
-      // No debug=true → production mode, reset to defaults and clear any stored config.
-      // sdkVersion is still honoured from the URL so share links can pin a version.
-      if (!isDebug) {
-        localStorage.removeItem('next-playground-config');
-        const base: Config = { ...DEFAULT_CONFIG };
-        if (params.has('sdkVersion')) base.sdkVersion = params.get('sdkVersion')!;
-        setConfig(base);
-      } else {
-        const stored = localStorage.getItem('next-playground-config');
-        const base: Config = stored ? JSON.parse(stored) : DEFAULT_CONFIG;
-
-        const qs: Partial<Config> = {};
-        if (params.has('sdkVersion')) qs.sdkVersion = params.get('sdkVersion')!;
-        if (params.has('debugger')) qs.debugger = params.get('debugger') === 'true';
-        // ?debug=true is the gate and also flips the SDK debug flag on
-        qs.debug = true;
-
-        // sdkHost only applies in debug mode; opt-in, no auto-default to localhost
-        if (params.has('sdkHost')) qs.sdkHost = normalizeApiHost(params.get('sdkHost')!);
-
-        const resolvedConfig = { ...base, ...qs };
-        setConfig(resolvedConfig);
-        localStorage.setItem('next-playground-config', JSON.stringify(resolvedConfig));
-
-        // Remove config params from URL after applying them
-        if (Object.keys(qs).length > 0) {
-          const clean = new URL(window.location.href);
-          for (const key of ['sdkHost', 'sdkVersion', 'debugger']) {
-            clean.searchParams.delete(key);
-          }
-          window.history.replaceState({}, '', clean.toString());
-        }
-      }
-
-    } catch {
-      // fallback to default
-    }
+    setConfig({ debug: debugFromUrl(params) ?? storedDebug() });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -122,7 +95,6 @@ export function usePlaygroundState(
     code,
     layout,
     config,
-    showConfig,
     iframeSrc,
     previewWidth,
     previewExpanded,
@@ -136,7 +108,6 @@ export function usePlaygroundState(
     setCode,
     setLayout,
     setConfig,
-    setShowConfig,
     setIframeSrc,
     setPreviewWidth,
     setPreviewExpanded,

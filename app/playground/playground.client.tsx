@@ -2,18 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PlaygroundExample } from '@/lib/playground';
-import { ConfigModal } from '@/components/Playground/ConfigModal';
 import { Sidebar } from '@/components/Playground/Sidebar';
 import { TopBar } from '@/components/Playground/TopBar';
 import { EditorPanel } from '@/components/Playground/EditorPanel';
 import { PreviewPanel } from '@/components/Playground/PreviewPanel';
 import {
   encodeCode,
+  exampleIdOfPreview,
   pushPresetParam,
 } from '@/lib/playground/utils';
 import { useDarkMode } from '@/hooks/useDarkMode';
 import { usePlaygroundState } from '@/hooks/usePlaygroundState';
 import { usePreviewUpdater } from '@/hooks/usePreviewUpdater';
+import { CONFIG_STORAGE_KEY } from '@/lib/playground/constants';
 import type { Config } from '@/lib/playground/types';
 
 export function PlaygroundClient({
@@ -26,9 +27,15 @@ export function PlaygroundClient({
   const contentRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
 
+  // The order the visitor placed in the preview, and the page they walked to.
+  const orderRef = useRef<string | null>(null);
+  const walkedToRef = useRef<string | null>(null);
+  const readOrderRef = useCallback(() => orderRef.current, []);
+
   const { runPreview } = usePreviewUpdater(
     actions.setIframeSrc,
     state.currentExample,
+    readOrderRef,
   );
 
   // Track the code currently rendered in the preview so we can detect
@@ -50,6 +57,12 @@ export function PlaygroundClient({
   // Run preview on mount and whenever the example/config/layout changes.
   // Code edits no longer auto-trigger — the user clicks "Update Preview".
   useEffect(() => {
+    // A page the visitor walked to is already in the preview.
+    if (walkedToRef.current === state.currentExample.id) {
+      walkedToRef.current = null;
+      setAppliedCode(state.code);
+      return;
+    }
     applyPreview(state.code, state.config, state.layout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.currentExample.id, state.config, state.layout]);
@@ -65,23 +78,54 @@ export function PlaygroundClient({
     applyPreview(state.code, state.config, state.layout);
   }, [state.code, state.config, state.layout, applyPreview]);
 
-  // Handle example selection (also used by Reset with the current example)
-  const handleSelectExample = useCallback(
+  const showExample = useCallback(
     (example: PlaygroundExample) => {
-      // Clear all next-* session keys
-      Object.keys(sessionStorage).forEach((key) => {
-        if (key.startsWith('next-')) {
-          sessionStorage.removeItem(key);
-        }
-      });
       actions.setCurrentExample(example);
       actions.setCode(example.code);
       actions.setLayout(example.layout);
-      applyPreview(example.code, state.config, example.layout);
-      setReloadNonce((n) => n + 1);
       pushPresetParam(example.id);
     },
-    [state.config, actions, applyPreview],
+    [actions],
+  );
+
+  // The cart and the order stay, so each page of a funnel opens where the visitor is.
+  const handleSelectExample = useCallback(
+    (example: PlaygroundExample) => {
+      showExample(example);
+      setReloadNonce((n) => n + 1);
+    },
+    [showExample],
+  );
+
+  // Start over: forget what the SDK saved (cart, checkout fields, order) and open the first page.
+  const handleReset = useCallback(() => {
+    for (const store of [localStorage, sessionStorage]) {
+      Object.keys(store)
+        .filter((key) => key.startsWith('next:'))
+        .forEach((key) => store.removeItem(key));
+    }
+    orderRef.current = null;
+    const first =
+      examples.find((e) => e.category === state.currentExample.category) ?? state.currentExample;
+    showExample(first);
+    setReloadNonce((n) => n + 1);
+  }, [examples, state.currentExample, showExample]);
+
+  // The visitor moved inside the preview (landing → checkout → …): follow them.
+  const handlePreviewNavigate = useCallback(
+    (url: URL) => {
+      const ref = url.searchParams.get('ref_id');
+      if (ref) orderRef.current = ref;
+      const id = exampleIdOfPreview(
+        url.pathname,
+        examples.map((e) => e.id),
+      );
+      const example = examples.find((e) => e.id === id);
+      if (!example || example.id === state.currentExample.id) return;
+      walkedToRef.current = example.id;
+      showExample(example);
+    },
+    [examples, state.currentExample.id, showExample],
   );
 
   // Share button
@@ -93,19 +137,25 @@ export function PlaygroundClient({
     } else {
       url.searchParams.delete('code');
     }
-    if (state.config.sdkHost) url.searchParams.set('sdkHost', state.config.sdkHost);
-    if (state.config.sdkVersion) url.searchParams.set('sdkVersion', state.config.sdkVersion);
+    if (state.config.debug) url.searchParams.set('debug', '1');
+    else url.searchParams.delete('debug');
     navigator.clipboard.writeText(url.toString()).then(() => {
       actions.setCopied(true);
       setTimeout(() => actions.setCopied(false), 2000);
     });
   }, [state, actions]);
 
-  // Handle config save
-  const handleSaveConfig = useCallback(
-    (newConfig: Config) => {
-      actions.setConfig(newConfig);
-      localStorage.setItem('next-playground-config', JSON.stringify(newConfig));
+  const handleDebugChange = useCallback(
+    (debug: boolean) => {
+      const config: Config = { debug };
+      actions.setConfig(config);
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
+      // A `debug` param in the address bar would win over the saved choice on reload.
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('debug')) {
+        url.searchParams.delete('debug');
+        window.history.replaceState({}, '', url.toString());
+      }
     },
     [actions],
   );
@@ -141,9 +191,10 @@ export function PlaygroundClient({
       {/* Top bar */}
       <TopBar
         onMenuOpen={() => setMobileSidebarOpen(true)}
-        onReset={() => handleSelectExample(state.currentExample)}
+        onReset={handleReset}
         onShare={handleShare}
-        onConfigOpen={() => actions.setShowConfig(true)}
+        debug={state.config.debug}
+        onDebugChange={handleDebugChange}
         copied={state.copied}
       />
 
@@ -193,22 +244,13 @@ export function PlaygroundClient({
             previewWidth={state.previewWidth}
             onPreviewWidthChange={actions.setPreviewWidth}
             onExpandToggle={() => actions.setPreviewExpanded(!state.previewExpanded)}
+            onNavigate={handlePreviewNavigate}
             expanded={state.previewExpanded}
-            config={state.config}
             code={state.code}
             layout={state.layout}
           />
         </div>
       </div>
-
-      {/* Config modal */}
-      {state.showConfig && (
-        <ConfigModal
-          config={state.config}
-          onSave={handleSaveConfig}
-          onClose={() => actions.setShowConfig(false)}
-        />
-      )}
     </div>
   );
 }

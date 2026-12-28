@@ -2,9 +2,7 @@
 
 import { Code2, ExternalLink, RotateCcw } from 'lucide-react';
 import React, { useCallback, useRef, useState } from 'react';
-import { sdkHostLabel } from '@/lib/playground/utils';
 import { MIN_PREVIEW_WIDTH } from '@/lib/playground/constants';
-import type { Config } from '@/lib/playground/types';
 
 interface PreviewPanelProps {
   iframeSrc: string;
@@ -14,8 +12,8 @@ interface PreviewPanelProps {
   previewWidth: number | null;
   onPreviewWidthChange: (w: number | null) => void;
   onExpandToggle?: () => void;
+  onNavigate?: (url: URL) => void;
   expanded?: boolean;
-  config?: Config;
   code?: string;
   layout?: string;
 }
@@ -28,8 +26,8 @@ export function PreviewPanel({
   previewWidth,
   onPreviewWidthChange,
   onExpandToggle,
+  onNavigate,
   expanded,
-  config,
 }: PreviewPanelProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [resizing, setResizing] = useState(false);
@@ -104,14 +102,6 @@ export function PreviewPanel({
         </span>
 
         <div className="ml-auto flex items-center gap-2 justify-end shrink-0">
-          {config?.sdkHost && (
-            <span
-              title={`SDK Host: ${config.sdkHost}`}
-              className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300 font-mono hidden xl:inline truncate max-w-24"
-            >
-              {sdkHostLabel(config.sdkHost)}
-            </span>
-          )}
           {previewWidth !== null && (
             <button
               type="button"
@@ -161,6 +151,12 @@ export function PreviewPanel({
               key={`${iframeSrc}#${reloadNonce}`}
               src={iframeSrc}
               title="Preview"
+              onLoad={(e) => {
+                try {
+                  const href = e.currentTarget.contentWindow?.location.href;
+                  if (href) onNavigate?.(new URL(href));
+                } catch {}
+              }}
               className="w-full h-full border-0 rounded"
               style={isDragging || resizing ? { pointerEvents: 'none' } : undefined}
             />

@@ -5,7 +5,6 @@ import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
 import { Tabs, Tab } from 'fumadocs-ui/components/tabs';
 import { ExternalLink } from 'lucide-react';
 import { buildIframeHtml } from '@/lib/playground/utils';
-import { DEFAULT_CONFIG } from '@/lib/playground/constants';
 
 export interface CodePlaygroundUIProps {
   content?: string;
@@ -40,7 +39,7 @@ export function CodePlaygroundUI({
   }, []);
 
   useEffect(() => {
-    const fullHtml = buildIframeHtml(content, DEFAULT_CONFIG, layout);
+    const fullHtml = buildIframeHtml(content, layout);
     const blob = new Blob([fullHtml], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
 

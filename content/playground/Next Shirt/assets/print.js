@@ -81,11 +81,13 @@
   }
 
   /**
-   * Demo: the file stays in this tab and the reference is local. A store uploads the file to its own
-   * endpoint here and returns that URL, which is then sent as the line's `artwork_ref`.
+   * Demo: nothing is uploaded, the file stays in this tab, and the URL is made up. A store uploads the
+   * file to its own endpoint here and sends the URL it gets back as the line's `artwork_ref`.
    */
   async function saveArtwork(file) {
-    const ref = `local:${Math.random().toString(36).slice(2, 10)}`;
+    const id = Math.random().toString(36).slice(2, 10);
+    const name = slug(file.name.replace(/\.[^.]*$/, '')).replace(/^-+|-+$/g, '').slice(0, 40) || 'artwork';
+    const ref = `https://uploads.example.com/artwork/${id}/${name}.${TYPES[file.type].toLowerCase()}`;
     const url = URL.createObjectURL(file);
     await loadImage(url);
     live.set(ref, url);
@@ -495,6 +497,8 @@
         );
         note.append(Object.assign(document.createElement('code'), { textContent: line.properties.print_code }));
         if (line.properties.artwork) note.append(` · ${line.properties.artwork}`);
+        if (line.properties.artwork_ref)
+          note.append(Object.assign(document.createElement('small'), { textContent: line.properties.artwork_ref }));
       }
       return line.properties;
     });

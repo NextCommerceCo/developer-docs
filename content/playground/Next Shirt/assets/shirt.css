@@ -1781,6 +1781,10 @@ code {
   margin-left: 4px;
   color: var(--acc);
 }
+.line-print small {
+  display: block;
+  font: 12px/1.4 var(--mono);
+}
 .line-qty {
   color: var(--muted);
   font-variant-numeric: tabular-nums;

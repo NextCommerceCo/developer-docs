@@ -16,7 +16,7 @@ This page is for campaigns on Campaign Cart SDK 0.5.2 or later. The starter temp
 ## Before you test
 
 - **Test a production build on a preview hostname.** Deploy the output of `npm run build` to a [Development hostname](/docs/campaigns/hosting#verify-the-preview). The starter templates leave tracking out of `npm run dev`.
-- **Use a new private window for each test.** It starts a clean visit, with no ad details left over from an earlier test. To check Meta browser events, open the campaign from [Meta Test Events](/docs/campaigns/tracking/meta#verify-it-works) instead.
+- **Use a new private window for each test.** It starts a clean visit, with no ad details left over from an earlier test.
 - **Use a [test card](/docs/testing)** on the connected campaign with approval to place a test order. No money moves.
 - **Do not use `?ignore=true`.** It turns tracking off for that browser tab. On SDK 0.5.2 and later, set `ignore=false` in the URL to resume tracking. On 0.4.x, start a fresh private session.
 
@@ -35,7 +35,7 @@ Store apps handle test orders in their own way:
 
 ## Run a test order
 
-1. Open your campaign in a new private window, with test details on the link. To check Meta browser events, open the same link from Meta **Test Events** instead:
+1. Open your campaign in a new private window, with test details on the link. To check Meta browser events, open the same link from [Meta Test Events](/docs/campaigns/tracking/meta#verify-it-works) instead:
 
 ```text
 https://campaign.example.com/?utm_source=test&utm_medium=cpc&utm_campaign=tracking-test&gclid=TEST&fbclid=TEST

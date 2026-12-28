@@ -18,7 +18,7 @@ Subscription management actions most often times will only affect future renewal
 Subscriptions can be created directly through the [subscriptionsCreate](/docs/admin-api/reference/subscriptions/subscriptionsCreate) Admin API endpoint for scenarios such as custom order flows or importing subscriptions from another platform.
 
 <Callout type="warn">
-A subscription is active as soon as you create it, and is charged on its `next_renewal_date`. A past date is replaced with one full interval from now.
+A subscription is active as soon as you create it, and is charged on its `next_renewal_date`. A past date is replaced with a date one full interval from now.
 
 To migrate subscribers from another platform, contact NEXT first so their saved cards can be imported. Stop the old platform's billing before each `next_renewal_date`, or the customer can be charged twice.
 </Callout>
@@ -37,7 +37,7 @@ To migrate subscribers from another platform, contact NEXT first so their saved 
     "shipping_price": "3.99", // shipping price for renewal orders
     "interval": "day", // subscription renewal interval
     "interval_count": 30, // subscription renewal interval count
-    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS+07:00>", // first renewal date, must be in the future
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>", // first renewal date
     "user": {
         "email": "john@smiths.com", // get or create a customer based on email address
         "first_name": "John",
@@ -98,7 +98,7 @@ Changing the renewal schedule of a subscription can be achieved with a PATCH req
 {
     "interval": "day",
     "interval_count": 30,
-    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS-05:00>" // optional, must be in the future
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>" // optional, must be in the future
 }
 ```
 
@@ -112,7 +112,7 @@ Always send a future date. A past date can skip a billing cycle or charge the cu
 
 ```json title="Update Next Renewal Date" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/"
 {
-    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS-05:00>" // must be in the future
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>"
 }
 ```
 
@@ -228,7 +228,7 @@ To temporarily stop renewals on an active subscription without cancelling it, us
 
 ```json title="Pause Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/pause/"
 {
-  "pause_until": "<YYYY-MM-DD>" // optional future date to auto-resume on
+  "pause_until": "<YYYY-MM-DD>" // optional date to auto-resume on, must be in the future
 }
 ```
 
@@ -242,7 +242,7 @@ To resume a paused subscription before its `pause_until` date — or to reactiva
 
 ```json title="Resume Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/resume/"
 {
-  "next_renewal_date": "<YYYY-MM-DD>" // required, must be a future date
+  "next_renewal_date": "<YYYY-MM-DD>" // required, must be in the future
 }
 ```
 
@@ -271,7 +271,7 @@ For operations that affect a cohort of subscriptions, iterate the endpoint that 
 
 ```json title="Pause Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/pause/"
 {
-    "pause_until": "<YYYY-MM-DD>" // must be a future date
+    "pause_until": "<YYYY-MM-DD>" // must be in the future
 }
 ```
 
@@ -283,7 +283,7 @@ Do not bulk pause by PATCHing `status: "paused"`. Use the pause endpoint so the 
 
 ```json title="Shift Next Renewal Date" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/"
 {
-    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS-04:00>" // must be in the future
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>" // must be in the future
 }
 ```
 

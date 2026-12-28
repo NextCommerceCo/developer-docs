@@ -20,11 +20,13 @@ All merchant uploaded media assets and theme assets are loaded from our CDN for 
 
 ## Full Page Caching
 
-Storefront pages are cached when all of these are true:
+Storefront pages are cached for up to 30 minutes when all of these are true:
 
-- The visitor is not signed in to the dashboard. Shoppers signed in to a customer account also get cached pages, so never render customer details in a cached template.
+- The visitor is not signed in to the dashboard.
 - Domain is a merchant mapped domain. 
 - Page is not dynamic, ie `/cart/`, `/checkout/`, `/accounts/` do not use full page caching. 
+
+Shoppers signed in to a customer account also get cached pages. Do not render customer details in cached templates.
 
 
 <Callout type="idea" title="Verify the Network Domain First">

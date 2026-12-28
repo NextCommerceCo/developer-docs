@@ -177,16 +177,9 @@ Webhook requests include a header `X-29Next-Signature`. Its value is the hex-enc
 import hashlib
 import hmac
 
-webhook_secret = "<YOUR WEBHOOK SIGNING SECRET>"
-
-def webhook_payload_validator(request):
-    request_sig = request.headers.get("X-29Next-Signature") or ""
-    expected_sig = hmac.new(
-        webhook_secret.encode(),
-        request.body,  # raw bytes, not parsed JSON
-        hashlib.sha256,
-    ).hexdigest()
-    return hmac.compare_digest(expected_sig.encode(), request_sig.encode())
+def verify_signature(raw_body: bytes, signature: str, signing_secret: str) -> bool:
+    expected = hmac.new(signing_secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected.encode(), signature.encode())
 ```
 
 <Callout type="idea">

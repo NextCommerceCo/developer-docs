@@ -75,13 +75,13 @@ Work from a copy of an existing theme rather than an empty directory — a compl
 
 <Callout type="warn" title="Check which theme is live first">
 Every `ntk push`, and every file you save or delete while `ntk watch` runs, changes the theme whose ID is in `config.yml`. If that theme is active, your live storefront changes. Run `ntk list` to see which theme is marked `(Active)`.
+</Callout>
 
 To work on the active theme safely:
 
 1. Check it out, then run `ntk init --name="My Theme Copy"` in the same folder to create a new theme.
 2. Check that `theme_id` in `config.yml` is the new theme's ID.
 3. Run `ntk push`, preview the new theme, and select **Activate** under **Storefront > Themes**.
-</Callout>
 
 **Work on a theme already on the store** — `ntk checkout` downloads the theme into your current directory and writes `config.yml`:
 

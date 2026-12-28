@@ -57,7 +57,7 @@ For a product with variants, `product.data` has this shape:
       "id": 11,
       "variant_attribute_values": [{ "code": "color", "name": "Color", "id": 1, "text": "Blue" }],
       "purchase_info": {
-        "availability": "...",
+        "availability": "instock",
         "price": { "currency": "USD", "price": "20.00", "format": "$20.00" }
       }
     }
@@ -65,5 +65,9 @@ For a product with variants, `product.data` has this shape:
 }
 ```
 
-Each `attr_<code>` select holds an option `id`. Find the child whose `variant_attribute_values` ids match every selected option, then replace the product ID in the form's `{% url 'cart:add' pk=product.pk %}` action with the child `id`, or pass it as `productPk` to `addCartLines`. The parent product cannot be bought. Keep any language prefix in the action, such as `/fr/`. See full example in our Base Theme.
+The parent product cannot be bought. To add the chosen variant:
+
+1. Read the option `id` from each `attr_<code>` select.
+2. Find the child whose `variant_attribute_values` ids match every selected option.
+3. In the form's `{% url 'cart:add' pk=product.pk %}` action, replace the product ID with the child `id`. Keep any language prefix, such as `/fr/`. With GraphQL, pass the child `id` as `productPk` to `addCartLines`.
 

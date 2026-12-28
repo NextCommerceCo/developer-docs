@@ -83,7 +83,7 @@ function header(): string {
     '',
     '## Domain bundles',
     '',
-    'Fetch the bundle for your question before the full corpus. Each is plain Markdown: the capability records for one domain followed by the text of the developer pages they cite. If a step looks incomplete, open the page URL.',
+    'Fetch the bundle for your question before the full corpus. Each is plain Markdown: the capability records for one domain followed by the text of the developer pages they cite. Some shared sections, such as Receiving Order Data on payment pages, are left out. Open the page URL for them.',
     '',
     ...capabilityMap.bundles.map((b) => `- [${linkText(b.title)}](${b.url}): ${oneLine(b.intro)}`),
     `- [Full corpus](${SITE}/llms-full.txt): every guide in one file (large, about 1.7 MB). Admin API, Campaigns API and webhook reference pages appear as titles only. For request fields, responses and webhook payloads, use the OpenAPI files listed above. Use a bundle or a page URL instead unless you need everything`,

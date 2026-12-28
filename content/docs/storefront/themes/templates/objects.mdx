@@ -812,7 +812,7 @@ Use the [`purchase_info_for_product`](/docs/storefront/themes/templates/tags#pur
 </Callout>
 
 <Callout type="warn">
-**In cached templates, cart and user data must use the [Storefront GraphQL API](/docs/storefront/graphql).** On your public domain, home, product, category, search, blog, support and content pages are cached per language and currency, including for signed-in customers. Cart contents, sign-in state or wishlists rendered in those templates, or in a layout or partial they share, would be served to other visitors. The cart page is not cached, so `templates/cart.html` can render its own `formset`.
+**In cached templates, load cart and user data with the [Storefront GraphQL API](/docs/storefront/graphql).** On your public domain, home, product, category, search, blog, support and content pages are cached and shared between visitors, including signed-in customers. Cart or account data rendered in them, or in their layouts and partials, is served to other visitors. The cart page is not cached.
 </Callout>
 
 

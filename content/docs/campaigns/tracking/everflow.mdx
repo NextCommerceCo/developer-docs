@@ -148,7 +148,7 @@ Some partners want their own Everflow conversion tag in GTM as well as the app. 
 ```js
 var next = window.next;
 var everflowId = next && typeof next.context === 'function'
-  ? next.context().attribution.everflow_transaction_id // SDK 0.5
+  ? next.context().attribution.everflow_transaction_id // SDK 0.5.0 and later
   : localStorage.getItem('evclid'); // SDK 0.4.x
 
 if (everflowId) {
@@ -184,16 +184,12 @@ If the second network's ID ends up in `evclid`, its sales are sent to the first 
 
 ## Verify it works
 
-<Callout type="warn" title="A test conversion can pay an affiliate">
-Everflow receives the test order as a normal conversion. Canceling the order in NEXT does not reject it. You must reject it in Everflow.
-</Callout>
-
 1. Turn on **Enable S2S Postback for test orders** in the app.
 2. Open your campaign through an Everflow test link, in a new private window.
 3. Place an order with a [test card](/docs/testing).
 4. Open the order in your store dashboard. Its attribution should show an Everflow transaction ID.
 5. In Everflow, search for that transaction ID. You should see one conversion with your order number as the Order ID.
-6. **Reject the test conversion in Everflow.**
+6. **Reject the test conversion in Everflow.** Otherwise the affiliate can be paid. Canceling the order in NEXT does not reject it.
 7. Turn **Enable S2S Postback for test orders** off again.
 
 ## Comparing your numbers with your partner's

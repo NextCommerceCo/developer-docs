@@ -472,7 +472,13 @@ Metadata keys must be defined first with the [metadataCreate](/docs/admin-api/re
 
 ## Retire a Product
 
-To stop selling a product without losing its order history, set `is_public` to `false` and remove it from the campaigns and offers that reference it. [Checkout links](/docs/storefront/checkout-links) that include it keep working. To block them, set `track_stock` to `true` and `allow_backorders` to `false` on each variant with [productsVariantsPartialUpdate](/docs/admin-api/reference/products/productsVariantsPartialUpdate), then set `num_in_stock` to `0` on each of its stockrecords with [stockrecordsPartialUpdate](/docs/admin-api/reference/products/stockrecordsPartialUpdate). A variant that has been purchased should be kept for the same reason. Remove its variant attribute values instead of deleting it so it no longer appears as a selectable option.
+To stop selling a product without losing its order history:
+
+1. Set `is_public` to `false`.
+2. Remove the product from the campaigns and offers that reference it.
+3. [Checkout links](/docs/storefront/checkout-links) keep working. To block them, set `track_stock` to `true` and `allow_backorders` to `false` on each variant with [productsVariantsPartialUpdate](/docs/admin-api/reference/products/productsVariantsPartialUpdate), then set `num_in_stock` to `0` on each stockrecord with [stockrecordsPartialUpdate](/docs/admin-api/reference/products/stockrecordsPartialUpdate).
+
+Do not delete a variant that has been purchased. Remove its variant attribute values so it no longer appears as an option.
 
 ```json title="Retire Product" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/products/{id}/"
 {

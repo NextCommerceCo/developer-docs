@@ -18,7 +18,7 @@ Moving fulfillment order items is a 2-step process:
 2. Move fulfilllment order line items to a new location using the  [fulfillmentOrdersMove](/docs/admin-api/reference/fulfillment/fulfillmentOrdersMove) endpoint.
 
 <Callout type="info">
-You can move a fulfillment order when its `supported_actions` includes `move`. If its `status` is `processing`, send a [cancellationRequestSend](/docs/admin-api/reference/fulfillment/cancellationRequestSend) request first. Once `request_status` is `cancel_accepted`, retrieve the order's fulfillment orders again and move the one at that location that lists `move`.
+You can move a fulfillment order when its `supported_actions` includes `move`. If its `status` is `processing`, send a [cancellationRequestSend](/docs/admin-api/reference/fulfillment/cancellationRequestSend) request first. Once `request_status` is `cancel_accepted`, retrieve the fulfillment orders again and move the one for the same location whose `supported_actions` includes `move`.
 </Callout>
 ### Retrieve Available Locations
 

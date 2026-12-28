@@ -152,9 +152,14 @@ order: 2
                 PayPal
                 <span class="icons"><img src="/next-shirt/assets/cards/paypal.svg" alt="" width="35" height="22" /></span>
               </label>
-              <p class="method-body" data-next-show="checkout.payment_method == paypal">
-                After you select Pay now, you finish the payment at PayPal.
-              </p>
+              <div class="method-body redirect" data-next-show="checkout.payment_method == paypal">
+                <div class="redirect-art" aria-hidden="true">
+                  <svg width="96" height="56" viewBox="0 0 96 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="60" height="46" rx="5" /><path d="M1 16h60" /><path d="M8 10.5h.01M14 10.5h.01M20 10.5h.01" stroke-width="2.5" /><path d="M10 25h30M10 32h20" /><rect class="redirect-go" x="10" y="39" width="24" height="6" rx="2" /><path class="redirect-go" d="M70 28h22m-7-7 7 7-7 7" /></svg>
+                  <img src="/next-shirt/assets/cards/paypal.svg" alt="" width="54" height="36" />
+                </div>
+                <p class="redirect-title">Select Pay now to continue to PayPal</p>
+                <p class="redirect-note">You approve the payment at PayPal, then come back to this store.</p>
+              </div>
             </div>
             </div>
             <p class="alert" role="alert" data-next-query="checkout.errors.payment"></p>

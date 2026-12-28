@@ -2380,13 +2380,31 @@ input[type="radio"] {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 58px;
+  min-height: 60px;
   margin: 0;
   padding: 0 16px;
+  color: var(--muted);
   font: 500 15px/1.3 var(--sans);
   letter-spacing: 0;
   text-transform: none;
   cursor: pointer;
+  transition:
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.method-head:hover,
+.method-head:has(input:checked) {
+  color: var(--ink);
+}
+.method-head:has(input:checked) {
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+.method-head:has(input:focus-visible) {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+.method-head input:focus-visible {
+  outline: 0;
 }
 .method-body {
   margin: 0;
@@ -2395,6 +2413,56 @@ input[type="radio"] {
   background: var(--raised);
   color: var(--muted);
   font-size: 15px;
+  animation: method-open 0.2s ease-out;
+}
+@keyframes method-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.redirect {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 20px 30px;
+  text-align: center;
+}
+.redirect-art {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--line-strong);
+}
+.redirect-art svg rect {
+  rx: 0;
+}
+.redirect-art img {
+  display: block;
+  width: 54px;
+  height: 36px;
+}
+.redirect-go {
+  stroke: var(--acc);
+}
+rect.redirect-go {
+  fill: var(--acc);
+}
+.redirect-title {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--ink);
+  font: 500 16px/1.35 var(--sans);
+  text-wrap: balance;
+}
+.redirect-note {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--muted);
+  font: 400 12px/1.5 var(--mono);
+  letter-spacing: 0.02em;
+  text-wrap: balance;
 }
 .method-body label,
 .method-body .label {

@@ -416,8 +416,8 @@
   /* Lines: the tee's color and its print on every bag, summary and receipt row */
 
   function dressRow(row, properties) {
-    const variant = $('.line-variant', row)?.textContent ?? '';
-    const words = `-${slug(variant)}-`;
+    const title = $('.line-variant', row);
+    const words = `-${slug(title?.textContent.trim() || title?.nextElementSibling?.textContent || '')}-`;
     const tone = [...TONES].sort((a, b) => b.length - a.length).find((name) => words.includes(`-${name}-`));
     if (tone && row.dataset.tone !== tone) row.dataset.tone = tone;
     const holder = $('.line-thumb', row);

@@ -1,31 +1,9 @@
-import { Callout } from 'fumadocs-ui/components/callout';
+After payment, the customer's browser sends a POST request to your `payment_return_url`. The body is form-encoded (`application/x-www-form-urlencoded`), with the order data as a JSON string in the `response` field.
 
-After the customer has completed their payment, they will be redirected to your application with a POST request containing data in the `response` key comprising all of the order information as a string.
+The request comes from the store's domain, so exempt this URL from any cross-site request (CSRF) protection. Your response is the page the customer sees.
 
-The POST comes from the customer's browser, so your response is the page they see. Allow a cross-site POST to this URL. Before you treat the order as paid, retrieve it by number with [ordersRetrieve](/docs/admin-api/reference/orders/ordersRetrieve).
+Parse `response` and check what it contains:
 
-<Callout type="warn">
-Order data structure follows Admin Order API and is application/x-www-form-urlencoded in  a variable called response. If payment collection was unsuccessful, no order was created. The data is then an empty dictionary `{}`, or has `payment_details` with the error `key` and `message` instead of an order.
-</Callout>
-
-```python title="Example Parsing of Order Data"
-import json
-
-from django.http import HttpResponseBadRequest
-from django.shortcuts import redirect
-from django.views.decorators.csrf import csrf_exempt
-
-@csrf_exempt  # the POST comes from the store's domain
-def order_receiver_view(request):
-    try:
-        data = json.loads(request.POST["response"])
-        if data == {} or ("payment_details" in data and "number" not in data):
-            return redirect("/checkout/")  # payment failed, no order was created
-        number = data["number"]
-    except (KeyError, TypeError, ValueError):
-        # outcome unknown: do not ask the customer to pay again
-        return HttpResponseBadRequest("We could not confirm your order. Contact support before you pay again.")
-    if not order_is_paid(number):  # your function: check the order with ordersRetrieve
-        return redirect("/order-pending/")
-    return redirect("/confirmation/")
-```
+- **An order `number`**: the order was created. The data has the same structure as an Admin API order. Retrieve the order with [ordersRetrieve](/docs/admin-api/reference/orders/ordersRetrieve) before you treat it as paid.
+- **`{}`, or `payment_details` with an error `key` and `message` and no `number`**: payment was not completed and there is no order. Send the customer back to checkout.
+- **Anything else**: do not ask the customer to pay again until you have checked for an order.

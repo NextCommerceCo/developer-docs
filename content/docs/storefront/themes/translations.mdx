@@ -11,9 +11,9 @@ Theme templates can be fully localized with translations so that your store visi
 
 The `t` tag accepts an initial argument that is the key reference to the translation string in a locale file.
 
-A `t` key must have exactly three parts: `group.subgroup.key`. The storefront treats any other key as missing. For plurals, the third part holds the object with the `one`, `other` and other plural forms.
+A key must have exactly three parts: `group.subgroup.key`. For plurals, the key's value is an object of plural forms.
 
-A missing key returns nothing. On a page in a non-default language, it also makes every later `t` on that page show the default language. Every key a template looks up should therefore exist in every locale file. Use an empty string where there is no text.
+If a key is missing from the current language's locale file, `t` uses the default locale file. If it is missing there too, `t` outputs nothing. Include every key in every locale file so that pages don't mix languages.
 
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 

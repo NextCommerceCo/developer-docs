@@ -1,9 +1,4 @@
-After payment, the customer's browser sends a POST request to your `payment_return_url`. The body is form-encoded (`application/x-www-form-urlencoded`), with the order data as a JSON string in the `response` field.
+After payment, the customer's browser sends a form-encoded POST request to your `payment_return_url`, with the order data as a JSON string in the `response` field. Exempt this URL from cross-site request (CSRF) protection, and respond with the page the customer should see.
 
-The request comes from the store's domain, so exempt this URL from any cross-site request (CSRF) protection. Your response is the page the customer sees.
-
-Parse `response` and check what it contains:
-
-- **An order `number`**: the order was created. The data has the same structure as an Admin API order. Retrieve the order with [ordersRetrieve](/docs/admin-api/reference/orders/ordersRetrieve) before you treat it as paid.
-- **`{}`, or `payment_details` with an error `key` and `message` and no `number`**: payment was not completed and there is no order. Send the customer back to checkout.
-- **Anything else**: do not ask the customer to pay again until you have checked for an order.
+- **`response` has an order `number`**: the order was created. The data has the same structure as an Admin API order. Retrieve the order with [ordersRetrieve](/docs/admin-api/reference/orders/ordersRetrieve) before you treat it as paid.
+- **`response` has no `number`**: payment was not completed and there is no order. `payment_details`, when present, holds the error `key` and `message`. Send the customer back to checkout.

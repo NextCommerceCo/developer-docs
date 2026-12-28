@@ -65,7 +65,7 @@ To stop the campaign reporting purchases to a platform, add its line to your cam
 
 ## Verify a synced order
 
-A checkout test alone cannot confirm delivery to Shopify, because test orders are not sent automatically. **If you are only testing checkout or tracking, do not request fulfillment.** A manual request sends even a [test order](https://docs.nextcommerce.com/docs/manage/orders/test-orders#test-order-concepts) to Shopify, where a connected warehouse could ship it. Testing delivery to Shopify is a separate check. The store operator runs it after warning the warehouse and pausing automatic shipping.
+A checkout test alone cannot confirm delivery to Shopify, because test orders are not sent automatically. **Do not request fulfillment during a checkout test.** A manual request sends even a [test order](https://docs.nextcommerce.com/docs/manage/orders/test-orders#test-order-concepts) to Shopify, where a connected warehouse could ship it.
 
 Ask the store operator to check an order already sent for fulfillment. Match the order tagged `NEXT` in Shopify to the sale and confirm that each destination counts it once. [Triple Whale](/docs/campaigns/tracking/triple-whale#verify-it-works) requires a real order to verify attribution.
 
@@ -77,7 +77,7 @@ Shop Sync does not copy ad details to Shopify by itself. You can map individual 
 
 1. In NEXT, open **Settings > Metadata** and choose **Add Metadata Definition**. Create a field with object `attribution`, type `text` and a key from the table below. See [Metadata](https://docs.nextcommerce.com/docs/build-a-store/technical-settings/metadata-fields-and-tags#metadata).
 2. In Shopify admin, create an **Orders** metafield definition of type `single_line_text_field`.
-3. In Shop Sync, choose **Add Metadata Sync**. Pick the NEXT field under **Next Commerce Metadata** and the Shopify field under **Shopify Order Metafield**, then save. If the two types do not match, Shop Sync shows an error and does not save.
+3. In Shop Sync, choose **Add Metadata Sync**. Pick the NEXT field under **Next Commerce Metadata** and the Shopify field under **Shopify Order Metafield**, then save.
 
 | Value | Key |
 | --- | --- |
@@ -86,6 +86,6 @@ Shop Sync does not copy ad details to Shopify by itself. You can map individual 
 | Generic click ID | `clickid` |
 | Everflow ID | `everflow_transaction_id` |
 
-Shop Sync writes these values once, when it creates the Shopify order. For a subscription renewal, it uses the metadata on the renewal order. To put a value there, set it in the subscription's attribution metadata through the [Admin API](/docs/admin-api/reference/subscriptions/subscriptionsPartialUpdate). The update replaces all existing attribution metadata, so include every key you want to keep.
+Shop Sync writes these values once, when it creates the Shopify order. To send a value with subscription renewals, set it in the subscription's attribution metadata through the [Admin API](/docs/admin-api/reference/subscriptions/subscriptionsPartialUpdate). The update replaces all existing attribution metadata, so include every key you want to keep.
 
-The Google click ID (`gclid`) is saved on the NEXT order, but not as metadata, so you cannot map it this way without extra code on your landing page.
+The Google click ID (`gclid`) is not saved as metadata, so you cannot map it this way.

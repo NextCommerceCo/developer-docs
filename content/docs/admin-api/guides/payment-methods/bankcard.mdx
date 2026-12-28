@@ -302,7 +302,7 @@ Always assign `onValidation`. Without it, `submit()` skips the check and sends t
 ```js title="Retrieve Card Token"
 payment.onTokenized = (result) => {
   const payment_method = result.tokenResponse.payment_method;
-  // your function: your backend sends this to the Admin API as card_token
+  // your backend passes this to the Admin API as card_token
   sendTokenToBackend(payment_method.token);
 };
 ```

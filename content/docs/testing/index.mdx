@@ -8,7 +8,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 You can test checkout, upsells, subscriptions and webhooks on a live NEXT store without changing payment settings. Test cards create **Test Orders** without charging a customer. You can delete them after testing.
 
 <Callout type="info" title="No separate sandbox needed">
-There is no separate sandbox environment to provision. Test cards work on live stores and live integrations, so you test the same checkout your customers will use. Test cards skip the payment gateway, so a successful test order does not show that your live gateway works.
+There is no separate sandbox environment to provision. Test cards work on live stores and live integrations, so you test the same checkout your customers will use. Test cards skip the payment gateway, so they do not verify your live gateway.
 </Callout>
 
 ## Test Cards
@@ -37,7 +37,7 @@ For [post-purchase upsells](/docs/campaigns/api#adding-upsells), check `supports
 NEXT test cards skip the payment gateway. To test gateway behavior, including declines, captures and refunds, use the **Test Gateway** under **Settings → Payments → Add Gateway**.
 
 <Callout type="warn">
-When you add the Test Gateway, **Add to Default Gateway Group** is ticked by default, so real checkouts could be sent to it. On stores with live traffic, prefer test cards. If you need the Test Gateway, untick that box and target the gateway by ID through the API. See [Test Gateway setup](/docs/admin-api/guides/testing-guide).
+On stores with live traffic, prefer test cards. If you need the Test Gateway, untick **Add to Default Gateway Group** when you add it, and target it by ID through the API. Orders sent to it are not charged. See [Test Gateway setup](/docs/admin-api/guides/testing-guide).
 </Callout>
 
 ## Testing Subscriptions and Renewals
@@ -60,4 +60,4 @@ You can [delete test orders](https://docs.nextcommerce.com/docs/manage/orders/te
 
 This removes **all test orders in the store**, even if you've filtered the list. Review the count and confirm that nobody needs those records before proceeding.
 
-If you added the Test Gateway to a gateway group, add your live gateway to that group first. Then open the Test Gateway in **Settings → Payments** and choose **Deactivate**. Do both before the store takes live orders. Without a live gateway in the group, checkout cannot take payments.
+If the Test Gateway is in a gateway group, add your live gateway to that group before launch, then open the Test Gateway in **Settings → Payments** and choose **Deactivate**.

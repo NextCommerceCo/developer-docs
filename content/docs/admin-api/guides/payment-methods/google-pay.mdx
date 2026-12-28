@@ -37,7 +37,7 @@ When creating a new order using Google Pay, you’ll need to specify the `paymen
 ```
 
 <Callout type="idea">
-To test Google Pay without a charge, add the [Test Gateway](/docs/admin-api/guides/testing-guide#test-gateway), link your Google Pay account to it, and pass its ID as `payment_gateway`. Without that ID, the order can go to a live gateway and charge your real card.
+To test Google Pay without a charge, add the [Test Gateway](/docs/admin-api/guides/testing-guide#test-gateway), link your Google Pay account to it, and pass its ID as `payment_gateway`. Without the ID, your card can be charged.
 </Callout>
 ## Redirect Customer to Payment Complete URL
 The response when creating the order will provide a payment_complete_url. Your application should redirect the customer to this URL for completing the payment on the store's Google Pay Checkout page.

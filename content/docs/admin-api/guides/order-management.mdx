@@ -121,7 +121,7 @@ Orders can have an outstanding balance owed by the customer as a result of chang
 Order management actions that require refunding and removing items from an order can be done through the refund flow. The refund flow is especially useful when creating partial refunds or creating refunds for items that have already shipped to the customer.
 
 <Callout type="warn" title="Stores using Shop Sync">
-Refund in the connected Shopify store. Refunds made through the API do not reach Shopify. Use the API only for orders or items that can't be refunded there, after checking that neither side already shows a refund.
+Refund in the connected Shopify store. API refunds do not reach Shopify, so use them only for items that can't be refunded there.
 </Callout>
 
 ### Refund Flow
@@ -223,7 +223,7 @@ When an order has [split fulfillment](#split-fulfillment-orders) across multiple
 
 ### Create Refund
 
-Create the refund with the [ordersRefundCreate](/docs/admin-api/reference/orders/ordersRefundCreate) endpoint. Send the lines, shipping, and transaction amounts from the calculate step. The API does not check that they match.
+Create the refund with the [ordersRefundCreate](/docs/admin-api/reference/orders/ordersRefundCreate) endpoint, using the lines, shipping, and transaction amounts from the calculate step.
 
 ```json title="Order Create Refund Request" http-method="POST" http-target="https://{store}.29next.store/api/admin/orders/{number}/refund/"
 {
@@ -286,7 +286,7 @@ Updating an order shipping address is a common task that can be done with a PATC
 Update the address **before** the order is sent to a fulfillment location. If a location has already accepted it:
 
 1. Send a [cancellationRequestSend](/docs/admin-api/reference/fulfillment/cancellationRequestSend) request for each accepted fulfillment order.
-2. Wait until each `request_status` is `cancel_accepted`. If one is `cancel_rejected`, that location can still ship to the old address, so contact it.
+2. Wait until each `request_status` is `cancel_accepted`. A location that returns `cancel_rejected` can still ship to the old address.
 3. Update the address, then send [fulfillmentRequestSend](/docs/admin-api/reference/fulfillment/fulfillmentRequestSend) for each fulfillment order that lists `request_fulfillment` in `supported_actions`.
 </Callout>
 ## Request Fulfillment
@@ -385,7 +385,7 @@ To cancel an entire order, send a request to the [ordersCancelCreate](/docs/admi
 ```json title="Cancel Order Request" http-method="POST" http-target="https://{store}.29next.store/api/admin/orders/{number}/cancel/"
 {
   "cancel_reason": "Customer wants to cancel", // Appropriate cancel reason message
-  "full_refund": true, // refund all remaining payments (default false)
+  "full_refund": true, // refund all remaining payments
   "send_cancel_notification": true // Send the customer a notification or not
 }
 ```

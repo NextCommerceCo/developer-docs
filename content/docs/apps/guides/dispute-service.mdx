@@ -236,7 +236,7 @@ Setting `is_external: true` on a refund will create the refund without attemptin
 To resolve a dispute, send the appropriate [resolution](#dispute-resolutions) for the dispute type to the [disputesResolveCreate](/docs/admin-api/reference/payments/disputesResolveCreate) Admin API.
 
 <Callout type="warn" title="Resolving does not refund the customer">
-`resolution` only records the outcome. If the customer is owed a refund, create it first. See [Creating Refunds](#creating-refunds).
+`resolution` only records the outcome. To refund the customer, create the refund first. See [Creating Refunds](#creating-refunds).
 </Callout>
 
 ```json title="Resolve a dispute" http-method="POST" http-target="https://{store}.29next.store/api/admin/disputes/{id}/resolve/"
@@ -245,4 +245,4 @@ To resolve a dispute, send the appropriate [resolution](#dispute-resolutions) fo
 }
 ```
 
-To also log a refund that was already made outside the store, add `"create_external_refund": true`. It logs the full amount still refundable on the payment, moves no money, and can send the customer a refund email. It works only with the `previously_refunded_nothing_to_do`, `accepted`, and `lost` resolutions. Leave it out if you already logged the refund with `is_external: true`.
+To also record a refund made outside the store, add `"create_external_refund": true`. It records the full remaining refundable amount without moving money, and can send the customer a refund email. It works only with the `previously_refunded_nothing_to_do`, `accepted`, and `lost` resolutions. Omit it if you already created the refund with `is_external: true`.

@@ -65,7 +65,7 @@ Cart and order responses return `discounts`, `total_discounts`, and per-line dis
 
 To get started, create a new campaign with a package mapped to a product in your store. Use the examples below with your **Campaign API Key** to get started using the Campaign Cart API.
 
-Browser calls work only from localhost, `127.0.0.1` and the hosts registered under [Domains](/docs/campaigns#domains) (a registered host also covers its subdomains). Before you deploy, open **Domains → Add Domain** in Campaigns. Add each preview host with **Environment** set to **Development**, and the live host as **Production**. Calls from your own server that send no `Origin` header are not checked.
+Browser calls work only from `localhost`, `127.0.0.1` and hosts registered under [Domains](/docs/campaigns#domains), including their subdomains. Register your preview and live hosts before you deploy.
 
 ### Add Session Tracking
 

@@ -191,8 +191,8 @@ def webhook_payload_validator(request):
 
 <Callout type="idea">
 
-Find the secret in **Settings > Webhooks**. Select **View** on the webhook and look for **Signing Secret**. To set your own, send it as `secret_key` when you create the webhook with [webhooksCreate](/docs/admin-api/reference/webhooks/webhooksCreate). If you leave it out, NEXT generates one.
+Find the **Signing Secret** in **Settings > Webhooks** by selecting **View** on the webhook. To set your own, send `secret_key` when you create the webhook with [webhooksCreate](/docs/admin-api/reference/webhooks/webhooksCreate). Otherwise NEXT generates one.
 
-For a webhook created by an OAuth app, the dashboard and later API reads do not show the secret. Set your own, or store the `secret_key` returned when you create the webhook.
+For a webhook created by an OAuth app, store the `secret_key` returned on creation. It is not shown again.
 
 </Callout>

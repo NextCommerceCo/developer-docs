@@ -18,9 +18,9 @@ Subscription management actions most often times will only affect future renewal
 Subscriptions can be created directly through the [subscriptionsCreate](/docs/admin-api/reference/subscriptions/subscriptionsCreate) Admin API endpoint for scenarios such as custom order flows or importing subscriptions from another platform.
 
 <Callout type="warn">
-Moving subscribers from another platform? Contact NEXT before you start. Their saved cards must be imported first.
+A subscription is active as soon as you create it, and is charged on its `next_renewal_date`. A past date is replaced with one full interval from now.
 
-A subscription is active as soon as you create it, and is charged on its `next_renewal_date`. Set that to the first renewal your old platform will not collect, and stop the old platform's billing for that subscriber before then. Otherwise the customer can be charged twice. A past date is not rejected. It is replaced with a date one full interval from now.
+To migrate subscribers from another platform, contact NEXT first so their saved cards can be imported. Stop the old platform's billing before each `next_renewal_date`, or the customer can be charged twice.
 </Callout>
 
 ```json title="Create Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/"
@@ -37,7 +37,7 @@ A subscription is active as soon as you create it, and is charged on its `next_r
     "shipping_price": "3.99", // shipping price for renewal orders
     "interval": "day", // subscription renewal interval
     "interval_count": 30, // subscription renewal interval count
-    "next_renewal_date": "<future date-time, YYYY-MM-DDTHH:MM:SS+07:00>", // first renewal date; a past date is replaced with one interval from now
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS+07:00>", // first renewal date, must be in the future
     "user": {
         "email": "john@smiths.com", // get or create a customer based on email address
         "first_name": "John",
@@ -47,7 +47,7 @@ A subscription is active as soon as you create it, and is charged on its `next_r
     "use_default_shipping_address": true, // alternatively pass full shipping_address
     "payment_method": "card_token",
     "payment_details": {
-        "card_token": "<Card Token>" // see card tokenization iFrame guide; for a migration, the subscriber's imported card token
+        "card_token": "<Card Token>" // see card tokenization iFrame guide
     }
 }
 ```
@@ -98,7 +98,7 @@ Changing the renewal schedule of a subscription can be achieved with a PATCH req
 {
     "interval": "day",
     "interval_count": 30,
-    "next_renewal_date": "<future date-time, YYYY-MM-DDTHH:MM:SS-05:00>" // optional next renewal date, must be in the future
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS-05:00>" // optional, must be in the future
 }
 ```
 
@@ -107,14 +107,12 @@ Changing the renewal schedule of a subscription can be achieved with a PATCH req
 Changing the next renewal date of a subscription can be achieved through updating the `next_renewal_date` key on the subscription object with a PATCH request to the [subscriptionsPartialUpdate](/docs/admin-api/reference/subscriptions/subscriptionsPartialUpdate) endpoint with your new renewal date and time.
 
 <Callout type="warn">
-Always send a future date. A past date can skip a billing cycle or, on a subscription with [scheduled phases](https://docs.nextcommerce.com/docs/manage/subscriptions-guide/subscription-phases), charge the customer at the next renewal run.
-
-To charge now, use [Trigger a Renewal](#triggering-a-renewal). Scheduled renewals skip test subscriptions. See [Testing Subscriptions and Renewals](/docs/testing#testing-subscriptions-and-renewals).
+Always send a future date. A past date can skip a billing cycle or charge the customer at the next renewal run. To charge now, use [Triggering a Renewal](#triggering-a-renewal).
 </Callout>
 
 ```json title="Update Next Renewal Date" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/"
 {
-    "next_renewal_date": "<future date-time, YYYY-MM-DDTHH:MM:SS-05:00>" // next renewal date & time
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS-05:00>" // must be in the future
 }
 ```
 
@@ -230,7 +228,7 @@ To temporarily stop renewals on an active subscription without cancelling it, us
 
 ```json title="Pause Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/pause/"
 {
-  "pause_until": "<future date, YYYY-MM-DD>" // optional date to auto-resume on
+  "pause_until": "<YYYY-MM-DD>" // optional future date to auto-resume on
 }
 ```
 
@@ -244,7 +242,7 @@ To resume a paused subscription before its `pause_until` date — or to reactiva
 
 ```json title="Resume Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/resume/"
 {
-  "next_renewal_date": "<future date, YYYY-MM-DD>" // required, must be a future date
+  "next_renewal_date": "<YYYY-MM-DD>" // required, must be a future date
 }
 ```
 
@@ -273,7 +271,7 @@ For operations that affect a cohort of subscriptions, iterate the endpoint that 
 
 ```json title="Pause Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/pause/"
 {
-    "pause_until": "<future date, YYYY-MM-DD>"
+    "pause_until": "<YYYY-MM-DD>" // must be a future date
 }
 ```
 
@@ -285,7 +283,7 @@ Do not bulk pause by PATCHing `status: "paused"`. Use the pause endpoint so the 
 
 ```json title="Shift Next Renewal Date" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/"
 {
-    "next_renewal_date": "<future date-time, YYYY-MM-DDTHH:MM:SS-04:00>" // must be in the future
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS-04:00>" // must be in the future
 }
 ```
 
@@ -295,4 +293,4 @@ When computing the new date, preserve the store-local timezone offset returned b
 
 **Bulk cancellation.** Loop [subscriptionsCancelCreate](/docs/admin-api/reference/subscriptions/subscriptionsCancelCreate) across the list, passing the same `cancel_reason` for the cohort. Suppress the customer email with `send_cancel_notification: false` if you're handling communications separately.
 
-**Bulk gateway migration.** Do not send `payment_details.gateway.id`: it is ignored, and the subscription stays on the old gateway. When a gateway is being retired, send a PATCH for each affected bankcard subscription with the new gateway's ID in `payment_details.payment_gateway`, as shown in [Changing Payment Gateway](#changing-payment-gateway). Then check that `payment_details.gateway.id` in each response is the new one.
+**Bulk gateway migration.** When a gateway is being retired, send a PATCH for each affected bankcard subscription with the new gateway's ID in `payment_details.payment_gateway`. See [Changing Payment Gateway](#changing-payment-gateway).

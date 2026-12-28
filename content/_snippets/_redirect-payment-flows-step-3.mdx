@@ -1,4 +1,4 @@
-After payment, the customer's browser sends a form-encoded POST request to your `payment_return_url`, with the order data as a JSON string in the `response` field. Exempt this URL from CSRF protection and respond with the page the customer should see.
+After payment, the customer's browser sends a form-encoded POST request to your `payment_return_url`, with the order data as a JSON string in the `response` field. If your framework has CSRF protection, exempt this URL.
 
 - **`response` has an order `number`**: the order was created. The data has the same structure as an Admin API order. Show the confirmation page.
 - **`response` has no `number`**: payment was not completed and there is no order. `payment_details`, when present, holds the error `key` and `message`. Send the customer back to checkout.

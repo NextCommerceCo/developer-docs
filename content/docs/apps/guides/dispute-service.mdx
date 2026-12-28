@@ -244,5 +244,3 @@ To resolve a dispute, send the appropriate [resolution](#dispute-resolutions) fo
   "resolution": "issued_full_refund"
 }
 ```
-
-To also record a refund made outside the store, add `"create_external_refund": true`. It records the full remaining refundable amount without moving money, and can send the customer a refund email. It works only with the `previously_refunded_nothing_to_do`, `accepted`, and `lost` resolutions. Omit it if you already created the refund with `is_external: true`.

@@ -79,9 +79,8 @@ Every `ntk push`, and every file you save or delete while `ntk watch` runs, chan
 
 To work on the active theme safely:
 
-1. Check it out, then run `ntk init --name="My Theme Copy"` in the same folder to create a new theme.
-2. Check that `theme_id` in `config.yml` is the new theme's ID.
-3. Run `ntk push`, preview the new theme, and select **Activate** under **Storefront > Themes**.
+1. Check it out, then run `ntk init --name="My Theme Copy"` in the same folder. This creates a new theme and points `config.yml` to it.
+2. Run `ntk push`, preview the new theme, and select **Activate** under **Storefront > Themes**.
 
 **Work on a theme already on the store** — `ntk checkout` downloads the theme into your current directory and writes `config.yml`:
 

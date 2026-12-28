@@ -283,11 +283,7 @@ Updating an order shipping address is a common task that can be done with a PATC
 ```
 <Callout type="info" title="Before Fulfillment Processing">
 
-Update the address **before** the order is sent to a fulfillment location. If a location has already accepted it:
-
-1. Send a [cancellationRequestSend](/docs/admin-api/reference/fulfillment/cancellationRequestSend) request for each accepted fulfillment order.
-2. Wait until each `request_status` is `cancel_accepted`. A location that returns `cancel_rejected` can still ship to the old address.
-3. Update the address, then send [fulfillmentRequestSend](/docs/admin-api/reference/fulfillment/fulfillmentRequestSend) for each fulfillment order that lists `request_fulfillment` in `supported_actions`.
+Update the address **before** the order is sent to a fulfillment location. If a location has already accepted it, send a [cancellationRequestSend](/docs/admin-api/reference/fulfillment/cancellationRequestSend) request. Once the location accepts, update the address and send a new [fulfillmentRequestSend](/docs/admin-api/reference/fulfillment/fulfillmentRequestSend) request.
 </Callout>
 ## Request Fulfillment
 

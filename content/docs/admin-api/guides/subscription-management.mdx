@@ -18,7 +18,7 @@ Subscription management actions most often times will only affect future renewal
 Subscriptions can be created directly through the [subscriptionsCreate](/docs/admin-api/reference/subscriptions/subscriptionsCreate) Admin API endpoint for scenarios such as custom order flows or importing subscriptions from another platform.
 
 <Callout type="warn">
-A subscription is active as soon as you create it, and is charged on its `next_renewal_date`. A past date is replaced with a date one full interval from now.
+A subscription is active as soon as you create it, and is charged on its `next_renewal_date`.
 
 To migrate subscribers from another platform, contact NEXT first so their saved cards can be imported. Stop the old platform's billing before each `next_renewal_date`, or the customer can be charged twice.
 </Callout>
@@ -37,7 +37,7 @@ To migrate subscribers from another platform, contact NEXT first so their saved 
     "shipping_price": "3.99", // shipping price for renewal orders
     "interval": "day", // subscription renewal interval
     "interval_count": 30, // subscription renewal interval count
-    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>", // first renewal date
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>", // first renewal date, must be in the future
     "user": {
         "email": "john@smiths.com", // get or create a customer based on email address
         "first_name": "John",

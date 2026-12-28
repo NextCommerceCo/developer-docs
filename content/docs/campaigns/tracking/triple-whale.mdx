@@ -36,7 +36,7 @@ The campaign does not send the purchase itself. Triple Whale gets the sale from 
 
 1. In Triple Whale, open **Settings**, then **Business Configurations**, then **Pixel Settings**, and select the **Pixel Installation** tab. Save a **Shopify Headless** Account Setup to see the **Headless Installation** snippet.
 2. In the snippet, find `TripleName`. It is your `myshopify.com` domain, for example `your-store.myshopify.com`. Copy it. Do not paste the snippet into your pages; the template already includes it.
-3. In `_data/campaigns.json`, add these four lines to your campaign:
+3. In `_data/campaigns.json`, add these lines to your campaign. `triplewhale_contact_enabled` is optional:
 
 ```json title="_data/campaigns.json"
 {

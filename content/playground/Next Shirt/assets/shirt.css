@@ -2140,6 +2140,12 @@ select,
   --next-card-background: var(--field);
   --next-card-color: var(--field-ink);
   --next-card-placeholder-color: #484843;
+  --next-card-font-family: var(--sans);
+  --next-card-font-size: 16px;
+  --next-card-padding: 0;
+}
+[data-next-field="card.number"] {
+  --next-card-padding: 0 40px 0 0;
 }
 .next-address-control {
   padding-top: 18px !important;

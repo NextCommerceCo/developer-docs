@@ -1553,6 +1553,12 @@ input[type="radio"] {
   --next-card-background: var(--field);
   --next-card-color: var(--field-ink);
   --next-card-placeholder-color: var(--field-muted);
+  --next-card-font-family: var(--body);
+  --next-card-font-size: 16px;
+  --next-card-padding: 0;
+}
+[data-next-field="card.number"] {
+  --next-card-padding: 0 40px 0 0;
 }
 .alert {
   margin-top: 16px;

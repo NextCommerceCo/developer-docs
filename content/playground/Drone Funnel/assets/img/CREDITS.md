@@ -2,7 +2,7 @@
 
 | File               | Source                                                                    | Author        |
 | ------------------ | ------------------------------------------------------------------------- | ------------- |
-| `drone-hawk.webp`  | This repository, `public/assets/mockup/drone.jpg` (re-encoded)            | Next Commerce |
+| `drone-hawk.webp`  | Supplied for this demo, on a transparent background (resized, re-encoded) | Next Commerce |
 | `hero-dusk.webp`   | https://pixabay.com/photos/sunset-drone-dusk-sky-orange-7161233/          | Cannon_Fodder |
 | `hero-drone.webp`  | Cut out of `hero-dusk.webp` (same source), so the title can sit behind it | Cannon_Fodder |
 | `night-road.webp`  | https://pixabay.com/photos/road-landscape-curvy-mountains-9990143/        | sanoojck      |

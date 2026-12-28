@@ -628,7 +628,6 @@ h2 {
   width: min(100%, 420px);
   height: auto;
   margin: 28px auto -8px;
-  mix-blend-mode: multiply;
   object-fit: contain;
 }
 .tile--studio .tile-no {

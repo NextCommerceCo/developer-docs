@@ -171,30 +171,21 @@ Your app can add handling logic using the `api_version` key when receiving and p
 
 Webhook endpoints are generally open to the internet and therefore it's a best practice to verify the payload data.
 
-Webhook requests include a header `X-29Next-Signature`, the value is a signature of the webhook payload signed using the webhook signing secret. Your application can use the signature to verify the payload authenticity, see an example below.
+Webhook requests include a header `X-29Next-Signature`. Its value is the hex-encoded HMAC-SHA256 of the raw request body, keyed with the webhook's **Signing Secret**. Compute the same value from the raw body, before you parse the JSON, and reject the request if the two do not match.
 
 ```python title="Verifying Webhook Payload"
-import json
+import hashlib
+import hmac
 
-webhook_secret = <YOUR WEBHOOK SIGNING SECRET>
-
-def webhook_payload_validator(request):
-
-    request_sig = request.headers.get('X-29Next-Signature', None)
-    webhook_data = json.loads(request.body)
-
-    expected_sig = hmac.new(
-        webhook_secret.encode(),
-        json.dumps(webhook_data).encode(), hashlib.sha256
-    ).hexdigest()
-
-    return True if expected_sig == request_sig else False
+def verify_signature(raw_body: bytes, signature: str, signing_secret: str) -> bool:
+    expected = hmac.new(signing_secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected.encode(), signature.encode())
 ```
-
-As shown above, we can verify the data by generating the same signature with the webhook secret.
 
 <Callout type="idea">
 
-When creating webhooks on the API, you can provide your own signing secret to simplify the signature verification process for webhook payloads.
+Find the **Signing Secret** in **Settings > Webhooks** by selecting **View** on the webhook. To set your own, send `secret_key` when you create the webhook with [webhooksCreate](/docs/admin-api/reference/webhooks/webhooksCreate). Otherwise NEXT generates one.
+
+For a webhook created by an OAuth app, store the `secret_key` returned on creation. It is not shown again.
 
 </Callout>

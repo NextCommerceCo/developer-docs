@@ -101,7 +101,7 @@ If the order is not yet fulfilled, it may be ideal to cancel the order or cancel
 
 ### Step 9 - Dispute service resolves dispute
 
-Once the dispute is resolved, the dispute service should set the dispute resolution using the [disputesUpdate](/docs/admin-api/reference/payments/disputesUpdate) Admin API. See [Dispute Resolutions](#dispute-resolutions) and [Resolve a Dispute](#resolving-disputes) detail below.
+Once the dispute is resolved, the dispute service should set the dispute resolution using the [disputesResolveCreate](/docs/admin-api/reference/payments/disputesResolveCreate) Admin API. See [Dispute Resolutions](#dispute-resolutions) and [Resolve a Dispute](#resolving-disputes) detail below.
 
 
 ## Creating Disputes
@@ -228,13 +228,18 @@ Setting `is_external: true` on a refund will create the refund without attemptin
 **Chargeback Resolutions**
 - `won` - The chargeback representment process was successful and was resolved in favor of the merchant.
 - `lost` - The chargeback representment process was unsuccessful.
+- `accepted` - You accepted the chargeback without contesting it.
 
 
 ## Resolving Disputes
 
-To resolve a dispute, update the dispute with the appropriate [resolution](#dispute-resolutions) for the dispute type.
+To resolve a dispute, send the appropriate [resolution](#dispute-resolutions) for the dispute type to the [disputesResolveCreate](/docs/admin-api/reference/payments/disputesResolveCreate) Admin API.
 
-```json title="Resolve a dispute" http-method="POST" http-target="https://{store}.29next.store/api/admin/disputes/{id}/"
+<Callout type="warn" title="Resolving does not refund the customer">
+`resolution` only records the outcome. To refund the customer, create the refund first. See [Creating Refunds](#creating-refunds).
+</Callout>
+
+```json title="Resolve a dispute" http-method="POST" http-target="https://{store}.29next.store/api/admin/disputes/{id}/resolve/"
 {
   "resolution": "issued_full_refund"
 }

@@ -10,6 +10,10 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 In this guide we'll cover the best practices when building an external checkout flow using the Next Commerce Admin API. Using the API gives you the most flexibility of data and functionality across the platform and external integrations.
 
+<Callout type="warn">
+Call the Admin API from your server. Never put an Admin API token in browser code. For a funnel without a backend, use the [Campaigns API](/docs/campaigns/api).
+</Callout>
+
 ```mermaid
 stateDiagram-v2
     direction LR

@@ -120,6 +120,10 @@ Orders can have an outstanding balance owed by the customer as a result of chang
 
 Order management actions that require refunding and removing items from an order can be done through the refund flow. The refund flow is especially useful when creating partial refunds or creating refunds for items that have already shipped to the customer.
 
+<Callout type="warn" title="Stores using Shop Sync">
+Refund in the connected Shopify store. API refunds do not reach Shopify, so use them only for items that are not in Shopify.
+</Callout>
+
 ### Refund Flow
 ```mermaid
 stateDiagram-v2
@@ -219,7 +223,7 @@ When an order has [split fulfillment](#split-fulfillment-orders) across multiple
 
 ### Create Refund
 
-We're now ready to create a refund using the [ordersRefundCreate](/docs/admin-api/reference/orders/ordersRefundCreate) endpoint, see request details below.
+Create the refund with the [ordersRefundCreate](/docs/admin-api/reference/orders/ordersRefundCreate) endpoint, using the lines, shipping, and transaction amounts from the calculate step.
 
 ```json title="Order Create Refund Request" http-method="POST" http-target="https://{store}.29next.store/api/admin/orders/{number}/refund/"
 {
@@ -228,13 +232,7 @@ We're now ready to create a refund using the [ordersRefundCreate](/docs/admin-ap
     {
       "line_id": 1000, // line item being refunded
       "quantity": 1, // number of items being refunded
-      "restock_type": "no_restock", // restock action (from calculate step)
-    },
-    {
-      "line_id": 1001,
-      "quantity": 2,
-      "restock_type": "cancel", // restocks, so location_id is required
-      "location_id": 12 // where the items are restocked (from calculate step)
+      "restock_type": "no_restock" // restock action (from calculate step)
     }
   ],
   "refund_shipping": {
@@ -269,7 +267,7 @@ Depending on the product type and status of the line items being refunded, there
 </Callout>
 ## Update Shipping Address
 
-Updating an order shipping address is a common task that can be done with a PATCH request to the [ordersUpdate](/docs/admin-api/reference/orders/ordersUpdate) endpoint.
+Updating an order shipping address is a common task that can be done with a PATCH request to the [ordersPartialUpdate](/docs/admin-api/reference/orders/ordersPartialUpdate) endpoint.
 
 
 ```json title="Update Order Shipping Address" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/orders/{number}/"
@@ -285,7 +283,7 @@ Updating an order shipping address is a common task that can be done with a PATC
 ```
 <Callout type="info" title="Before Fulfillment Processing">
 
-Updating an order shipping address should be done **before** the order is sent to a fulfillment location for fulfillment. If the order has already been accepted and processing, send a a [cancellationRequestSend](/docs/admin-api/reference/fulfillment/cancellationRequestSend) request and then [fulfillmentRequestSend](/docs/admin-api/reference/fulfillment/fulfillmentRequestSend) after you've updated the shipping address.
+Update the address **before** the order is sent to a fulfillment location. If a location has already accepted it, send a [cancellationRequestSend](/docs/admin-api/reference/fulfillment/cancellationRequestSend) request. Once the location accepts, update the address and send a new [fulfillmentRequestSend](/docs/admin-api/reference/fulfillment/fulfillmentRequestSend) request.
 </Callout>
 ## Request Fulfillment
 
@@ -313,8 +311,8 @@ Holding fulfillment for an order while waiting for additional review or making a
 stateDiagram-v2
     direction LR
     retrieveFulfillmentOrders: Retrieve Fulfillment Orders
-    sendFulfillmentCancelRequest: Send Fulfillment Cancel Request
-    retrieveFulfillmentOrders --> sendFulfillmentCancelRequest
+    holdFulfillmentOrders: Hold Fulfillment Orders
+    retrieveFulfillmentOrders --> holdFulfillmentOrders
 ```
 1. Retrieve all fulfillment Orders using the [ordersFulfillmentOrdersRetrieve](/docs/admin-api/reference/orders/ordersFulfillmentOrdersRetrieve) endpoint.
 2. Send a [fulfillmentOrdersHold](/docs/admin-api/reference/fulfillment/fulfillmentOrdersHold) request for each fulfillment order to hold.
@@ -378,12 +376,12 @@ The `tracking_info` field accepts an array, allowing you to add multiple trackin
 
 ## Cancel Order
 
-Canceling an order is a common order management task when you need to cancel the entire order and refund all payment transactions. To cancel an order, send a request to the [ordersCancelCreate](/docs/admin-api/reference/orders/ordersCancelCreate) endpoint.
+To cancel an entire order, send a request to the [ordersCancelCreate](/docs/admin-api/reference/orders/ordersCancelCreate) endpoint. Canceling does not refund the customer unless you set `full_refund` to `true`.
 
 ```json title="Cancel Order Request" http-method="POST" http-target="https://{store}.29next.store/api/admin/orders/{number}/cancel/"
 {
   "cancel_reason": "Customer wants to cancel", // Appropriate cancel reason message
-  "full_refund": true, // Refund all remaining payments or not
+  "full_refund": true, // refund all remaining payments
   "send_cancel_notification": true // Send the customer a notification or not
 }
 ```

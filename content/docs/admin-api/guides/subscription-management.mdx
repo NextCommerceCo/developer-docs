@@ -17,6 +17,12 @@ Subscription management actions most often times will only affect future renewal
 
 Subscriptions can be created directly through the [subscriptionsCreate](/docs/admin-api/reference/subscriptions/subscriptionsCreate) Admin API endpoint for scenarios such as custom order flows or importing subscriptions from another platform.
 
+<Callout type="warn">
+A subscription is active as soon as you create it, and is charged on its `next_renewal_date`.
+
+To migrate subscribers from another platform, contact NEXT first so their saved cards can be imported. Stop the old platform's billing before each `next_renewal_date`, or the customer can be charged twice.
+</Callout>
+
 ```json title="Create Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/"
 {
     "lines": [ // subscription line item products and pricing
@@ -31,7 +37,7 @@ Subscriptions can be created directly through the [subscriptionsCreate](/docs/ad
     "shipping_price": "3.99", // shipping price for renewal orders
     "interval": "day", // subscription renewal interval
     "interval_count": 30, // subscription renewal interval count
-    "next_renewal_date": "2022-2-28T08:41:37+07:00", // first renewal date
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>", // first renewal date, use a future date
     "user": {
         "email": "john@smiths.com", // get or create a customer based on email address
         "first_name": "John",
@@ -42,17 +48,17 @@ Subscriptions can be created directly through the [subscriptionsCreate](/docs/ad
     "payment_method": "card_token",
     "payment_details": {
         "card_token": "<Card Token>" // see card tokenization iFrame guide
-    },
+    }
 }
 ```
 
 ## Updating Products & Pricing
 
-Updating subscription recurring items and pricing can be done through [subscriptionLinesCreate](/docs/admin-api/reference/subscriptions/subscriptionsLinesCreate), [subscriptionLinesUpdate](/docs/admin-api/reference/subscriptions/subscriptionsLinesUpdate), and [subscriptionsLinesDestroy](/docs/admin-api/reference/subscriptions/subscriptionsLinesDestroy) endpoints.
+Updating subscription recurring items and pricing can be done through [subscriptionsLinesCreate](/docs/admin-api/reference/subscriptions/subscriptionsLinesCreate), [subscriptionsLinesUpdate](/docs/admin-api/reference/subscriptions/subscriptionsLinesUpdate), and [subscriptionsLinesDestroy](/docs/admin-api/reference/subscriptions/subscriptionsLinesDestroy) endpoints.
 
 ### Adding an Additional Product
 
-To add a new product to a subscription, use the [subscriptionLinesCreate](/docs/admin-api/reference/subscriptions/subscriptionsLinesCreate) Admin API endpoint with the product, price, and quantity details.
+To add a new product to a subscription, use the [subscriptionsLinesCreate](/docs/admin-api/reference/subscriptions/subscriptionsLinesCreate) Admin API endpoint with the product, price, and quantity details.
 
 ```json title="Adding an Additional Product" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/lines/"
 {
@@ -92,7 +98,7 @@ Changing the renewal schedule of a subscription can be achieved with a PATCH req
 {
     "interval": "day",
     "interval_count": 30,
-    "next_renewal_date": "2025-06-29T03:28:59.193252-05:00" // optional next renewal date
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>" // optional, must be in the future
 }
 ```
 
@@ -100,15 +106,15 @@ Changing the renewal schedule of a subscription can be achieved with a PATCH req
 
 Changing the next renewal date of a subscription can be achieved through updating the `next_renewal_date` key on the subscription object with a PATCH request to the [subscriptionsPartialUpdate](/docs/admin-api/reference/subscriptions/subscriptionsPartialUpdate) endpoint with your new renewal date and time.
 
+<Callout type="warn">
+Always send a future date. A past date can skip a billing cycle or charge the customer at the next renewal run. To charge now, use [Triggering a Renewal](#triggering-a-renewal).
+</Callout>
+
 ```json title="Update Next Renewal Date" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/"
 {
-    "next_renewal_date": "2025-06-29T03:28:59.193252-05:00" // next renewal date & time
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>"
 }
 ```
-
-<Callout type="idea">
-For an active live subscription, setting a date in the past can trigger a renewal attempt within 30 minutes and charge the customer. Scheduled renewals skip test subscriptions. See [Testing Subscriptions and Renewals](/docs/testing#testing-subscriptions-and-renewals).
-</Callout>
 
 ## Triggering a Renewal
 
@@ -222,7 +228,7 @@ To temporarily stop renewals on an active subscription without cancelling it, us
 
 ```json title="Pause Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/pause/"
 {
-  "pause_until": "2026-08-01" // optional date (YYYY-MM-DD) to auto-resume on
+  "pause_until": "<YYYY-MM-DD>" // optional date to auto-resume on, must be in the future
 }
 ```
 
@@ -236,7 +242,7 @@ To resume a paused subscription before its `pause_until` date — or to reactiva
 
 ```json title="Resume Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/resume/"
 {
-  "next_renewal_date": "2026-06-15" // required, must be a future date
+  "next_renewal_date": "<YYYY-MM-DD>" // required, must be in the future
 }
 ```
 
@@ -265,7 +271,7 @@ For operations that affect a cohort of subscriptions, iterate the endpoint that 
 
 ```json title="Pause Subscription" http-method="POST" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/pause/"
 {
-    "pause_until": "2026-08-01"
+    "pause_until": "<YYYY-MM-DD>" // must be in the future
 }
 ```
 
@@ -277,7 +283,7 @@ Do not bulk pause by PATCHing `status: "paused"`. Use the pause endpoint so the 
 
 ```json title="Shift Next Renewal Date" http-method="PATCH" http-target="https://{store}.29next.store/api/admin/subscriptions/{id}/"
 {
-    "next_renewal_date": "2026-08-17T10:09:01-04:00"
+    "next_renewal_date": "<YYYY-MM-DDTHH:MM:SS±HH:MM>" // must be in the future
 }
 ```
 
@@ -287,4 +293,4 @@ When computing the new date, preserve the store-local timezone offset returned b
 
 **Bulk cancellation.** Loop [subscriptionsCancelCreate](/docs/admin-api/reference/subscriptions/subscriptionsCancelCreate) across the list, passing the same `cancel_reason` for the cohort. Suppress the customer email with `send_cancel_notification: false` if you're handling communications separately.
 
-**Bulk gateway migration.** When a gateway is being retired, iterate PATCH calls that update `payment_details.gateway.id` on each affected bankcard subscription.
+**Bulk gateway migration.** When a gateway is being retired, send a PATCH for each affected bankcard subscription with the new gateway's ID in `payment_details.payment_gateway`. See [Changing Payment Gateway](#changing-payment-gateway).

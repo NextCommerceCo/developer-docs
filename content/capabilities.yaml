@@ -162,6 +162,7 @@ capabilities:
       - /docs/features/payments/authorize-and-capture-payments
       - /docs/features/payments/3ds2-payments
       - /docs/features/payments/external-payment-methods
+      - /docs/features/payments/shop-pay
       - /docs/features/payments/risk-screening
       - /docs/features/payments/transaction-response-codes
     developer_docs:
@@ -179,6 +180,7 @@ capabilities:
       - /docs/admin-api/guides/payment-methods/sepa-debit
       - /docs/admin-api/guides/payment-methods/swish
       - /docs/admin-api/guides/payment-methods/twint
+      - /docs/admin-api/guides/payment-methods/shop-pay
     api_operations:
       - gatewayGroupsList
       - gatewayGroupsRetrieve

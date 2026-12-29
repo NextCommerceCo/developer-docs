@@ -45,11 +45,11 @@ A manifest.json file specifies the configuration and metadata needed to install 
 
 ## App Kit
 
-App Kit is a tool you install on your local machine to assist with bundling your app files and pushing them to the platform so they can be installed on a store.
+App Kit is a tool you install on your local machine to assist with bundling your app files and pushing them to the platform so they can be installed on a store. Install it with `pip install next-app-kit`. See [App Kit](/docs/apps/app-kit) for requirements.
 
 
 ## Setup App
-Now that you have your app files, it's time to configure your app on your local to link it to your App `Client ID`.
+From your app directory, run `nak setup` to link the folder to your app. It asks for:
 
 
 
@@ -77,3 +77,5 @@ Now, push your app to your our platform using your username and password credent
 ```bash title="Push App"
 nak push
 ```
+
+A push updates your development stores only. To update other stores, create a [release](/docs/apps/app-development-flow#releases).

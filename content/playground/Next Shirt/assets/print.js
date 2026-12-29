@@ -57,6 +57,52 @@
   const designOf = (code) => DESIGNS.find((d) => d.code === code);
   const ready = (fn) => (window.nextReady ||= []).push(fn);
 
+  /* Texts: `nextConfig.translations` in the page's language (`xx-YY`, then `xx`), else the English written here. */
+
+  const TEXTS = Object.fromEntries(
+    Object.entries(window.nextConfig?.translations ?? {}).map(([code, texts]) => [code.toLowerCase(), texts]),
+  );
+  let lang = new URLSearchParams(location.search).get('lang') || window.nextConfig?.locale || '';
+  const baseLang = () => lang.toLowerCase().split(/[-_]/)[0];
+  const t = (key, fallback, vars = {}) =>
+    (TEXTS[lang.toLowerCase()]?.[key] ?? TEXTS[baseLang()]?.[key] ?? fallback)?.replace(
+      /\{\{(\w+)\}\}/g,
+      (match, name) => vars[name] ?? match,
+    );
+
+  /** `data-next-i18n` on an element the SDK rendered from a `<template>`, which its own binding does not reach. */
+  function localize(el) {
+    for (const part of el.getAttribute('data-next-i18n').split(';')) {
+      const [, attribute, key] = /^\s*(?:\[([^\]]*)\])?(.*)$/.exec(part);
+      const text = t(key.trim());
+      if (text === undefined) continue;
+      if (attribute) {
+        if (el.getAttribute(attribute) !== text) el.setAttribute(attribute, text);
+      } else if (!el.children.length && el.textContent !== text) el.textContent = text;
+    }
+  }
+  const localizeIn = (root) => {
+    if (root.matches('[data-next-i18n]')) localize(root);
+    $$('[data-next-i18n]', root).forEach(localize);
+  };
+
+  /** The texts and links this script owns outside the print picker. */
+  function pageTexts() {
+    if (lang) document.documentElement.lang = lang;
+    document.documentElement.style.setProperty('--tee-word', JSON.stringify(t('page.print.tee', 'Tee')));
+    for (const plate of $$('[data-print-pick]')) {
+      const design = designOf(plate.dataset.printPick);
+      if (design) plate.setAttribute('aria-label', t('page.print.choose_design', 'Choose {{name}}, {{code}}', design));
+    }
+    for (const link of $$('.langs a')) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', link.hreflang);
+      link.href = url.href;
+      if (link.hreflang === baseLang()) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
   /* Artwork */
 
   const live = new Map();
@@ -100,10 +146,16 @@
     const megabytes = (file.size / 1024 / 1024).toFixed(1);
     if (!TYPES[file.type]) {
       const ext = (file.name.split('.').pop() || 'file').toUpperCase();
-      return `"${file.name}" is a ${ext} file. Use a PNG, JPG, SVG or WebP image.`;
+      return t('page.print.wrong_type', '"{{name}}" is a {{type}} file. Use a PNG, JPG, SVG or WebP image.', {
+        name: file.name,
+        type: ext,
+      });
     }
     if (file.size > MAX_BYTES)
-      return `"${file.name}" is ${megabytes} MB. The limit is 8 MB: export it smaller and try again.`;
+      return t('page.print.too_large', '"{{name}}" is {{size}} MB. The limit is 8 MB: export it smaller and try again.', {
+        name: file.name,
+        size: megabytes,
+      });
     return '';
   }
 
@@ -188,7 +240,7 @@
     const key = `${pick.code}|${pick.ref ?? ''}`;
     if (shownPrint && shownPrint !== key) for (const el of $$('.mock, .stage')) replay(el, 'data-inking');
     shownPrint = key;
-    for (const el of $$('[data-print-name]')) el.textContent = design ? design.name : 'Your artwork';
+    for (const el of $$('[data-print-name]')) el.textContent = design ? design.name : t('page.print.your_artwork', 'Your artwork');
     for (const el of $$('[data-print-code]')) el.textContent = pick.code;
     for (const plate of $$('[data-print-pick]'))
       plate.setAttribute('aria-pressed', String(plate.dataset.printPick === pick.code));
@@ -250,7 +302,9 @@
         error.textContent = '';
         render();
       } catch {
-        error.textContent = `"${picked.name}" could not be read as an image. Try another file.`;
+        error.textContent = t('page.print.unreadable', '"{{name}}" could not be read as an image. Try another file.', {
+          name: picked.name,
+        });
       }
     };
 
@@ -358,7 +412,10 @@
         drawPrint($('.slot-thumb', row), properties);
         for (const code of CODES) {
           const group = $(`[data-next-field="variants.${code}"]`, row);
-          const label = `Tee ${index + 1} ${code}`;
+          const label =
+            code === 'color'
+              ? t('page.print.tee_color', 'Tee {{n}} color', { n: index + 1 })
+              : t('page.print.tee_size', 'Tee {{n}} size', { n: index + 1 });
           if (group && group.getAttribute('aria-label') !== label) group.setAttribute('aria-label', label);
           const has = valueOf(row, code)?.dataset.nextValueRaw;
           const want = kept[index]?.[code];
@@ -490,9 +547,13 @@
       const note = $('[data-line-print]', row);
       if (note && line.properties.print && !note.textContent) {
         note.hidden = false;
+        const print =
+          line.properties.print_code === CUSTOM
+            ? t('page.print.custom_artwork', 'Custom artwork')
+            : line.properties.print;
         note.append(
-          'Back print: ',
-          Object.assign(document.createElement('b'), { textContent: line.properties.print }),
+          `${t('page.print.back_print_label', 'Back print:')} `,
+          Object.assign(document.createElement('b'), { textContent: print }),
           ' ',
         );
         note.append(Object.assign(document.createElement('code'), { textContent: line.properties.print_code }));
@@ -538,7 +599,9 @@
     next.on('promotion.clicked', (promotion) => {
       const status = $('[data-exit-status]');
       if (promotion.type === 'exit_intent' && promotion.coupon_code && status)
-        status.textContent = `Code ${promotion.coupon_code} is saved: its discount shows in the total.`;
+        status.textContent = t('page.print.code_saved', 'Code {{code}} is saved: its discount shows in the total.', {
+          code: promotion.coupon_code,
+        });
     });
     next.on('promotion.closed', (promotion) => {
       if (promotion.type !== 'exit_intent') return;
@@ -550,6 +613,19 @@
   }
 
   /* Page */
+
+  pageTexts();
+  if (lang) localizeIn(document.body);
+  else
+    ready((next) => {
+      lang = next.snapshot().campaign?.language || '';
+      pageTexts();
+      localizeIn(document.body);
+    });
+  new MutationObserver((records) => {
+    for (const record of records)
+      for (const node of record.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) localizeIn(node);
+  }).observe(document.body, { childList: true, subtree: true });
 
   const root = $('[data-print-config]');
   const config = root && configurator(root);

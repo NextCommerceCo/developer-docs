@@ -1082,6 +1082,39 @@ h2 {
   color: inherit;
 }
 
+/* Language switcher: a strip under the page, the footer's first row on the landing page */
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 20px var(--gutter) 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 11px/1.6 var(--mono);
+  letter-spacing: 0.1em;
+}
+.langs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: inherit;
+  text-decoration: none;
+  text-transform: none;
+}
+.langs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.foot .langs {
+  flex-basis: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 12px;
+  border-top: 0;
+}
+
 /* Page frames: checkout, upsell, thank you */
 .page {
   display: grid;

@@ -9,43 +9,44 @@ order: 4
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>Thank you · Next Shirt</title>
+    <title data-next-i18n="page.thankyou.title">Thank you · Next Shirt</title>
     <link rel="stylesheet" href="/next-shirt/assets/shirt.css" />
+    <script src="/next-shirt/assets/i18n.js"></script>
     <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="Lj41tZAXbaw9H6ZEruZ36w8ExL5sdhkCznBsS5mq"></script>
     <script defer src="/next-shirt/assets/print.js"></script>
   </head>
   <body>
     <header class="top">
       <a class="brand" href="/next-shirt/landing/" aria-label="Next Shirt"><i>Next</i><b>Shirt</b></a>
-      <nav aria-label="Funnel steps">
+      <nav aria-label="Funnel steps" data-next-i18n="[aria-label]page.common.funnel_steps">
         <ol class="steps">
-          <li><span class="n">01</span><span class="t">Landing</span></li>
-          <li><span class="n">02</span><span class="t">Checkout</span></li>
-          <li><span class="n">03</span><span class="t">Upsell</span></li>
-          <li aria-current="step"><span class="n">04</span><span class="t">Thank you</span></li>
+          <li><span class="n">01</span><span class="t" data-next-i18n="page.common.landing">Landing</span></li>
+          <li><span class="n">02</span><span class="t" data-next-i18n="page.common.checkout">Checkout</span></li>
+          <li><span class="n">03</span><span class="t" data-next-i18n="page.common.upsell">Upsell</span></li>
+          <li aria-current="step"><span class="n">04</span><span class="t" data-next-i18n="page.common.thank_you">Thank you</span></li>
         </ol>
       </nav>
     </header>
 
     <div class="notice-wrap after-ready" data-next-hide="param.ref_id">
       <div class="notice">
-        <h1>No order to show yet</h1>
-        <p class="lede">This page shows the order once the checkout has been paid.</p>
-        <a class="cta" href="/next-shirt/landing/">Start at the landing page</a>
+        <h1 data-next-i18n="page.thankyou.notice_title">No order to show yet</h1>
+        <p class="lede" data-next-i18n="page.thankyou.notice_text">This page shows the order once the checkout has been paid.</p>
+        <a class="cta" href="/next-shirt/landing/" data-next-i18n="page.common.start_at_landing">Start at the landing page</a>
       </div>
     </div>
 
     <main class="narrow" data-next-show="param.ref_id">
       <span class="thanks-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
-      <p class="tag"><b>04</b> Order confirmed</p>
-      <h1>Thank you<span data-next-show="order.user.first_name">, <span data-next-query="order.user.first_name"></span></span></h1>
+      <p class="tag"><b>04</b> <span data-next-i18n="page.thankyou.tag">Order confirmed</span></p>
+      <h1><span data-next-i18n="page.common.thank_you">Thank you</span><span data-next-show="order.user.first_name">, <span data-next-query="order.user.first_name"></span></span></h1>
       <p class="lede wait">
-        Order <strong data-next-query="order.number" data-next-empty="…"></strong> is in the print queue. A confirmation goes to
+        <span data-next-i18n="page.common.order">Order</span> <strong data-next-query="order.number" data-next-empty="…"></strong> <span data-next-i18n="page.thankyou.in_queue">is in the print queue. A confirmation goes to</span>
         <strong data-next-query="order.user.email" data-next-empty="…"></strong>.
       </p>
 
-      <section class="receipt" aria-label="Your order">
-        <h2>Your order</h2>
+      <section class="receipt" aria-label="Your order" data-next-i18n="[aria-label]page.thankyou.your_order">
+        <h2 data-next-i18n="page.thankyou.your_order">Your order</h2>
         <ul class="lines" data-next-each="order.lines">
           <template>
             <li class="line">
@@ -55,7 +56,7 @@ order: 4
                 <span data-next-hide="variant_title" data-next-query="product_title"></span>
                 <span class="line-print" data-line-print hidden></span>
                 <span class="line-qty">× <span data-next-query="quantity"></span></span>
-                <small data-next-show="upsell">Added after checkout</small>
+                <small data-next-show="upsell" data-next-i18n="page.thankyou.added_after">Added after checkout</small>
               </span>
               <span class="line-price"><span data-next-query="total"></span></span>
             </li>
@@ -63,20 +64,20 @@ order: 4
         </ul>
         <div class="totals">
           <div class="t-row">
-            <span>Shipping<span data-next-show="order.shipping_method.name"> · <span data-next-query="order.shipping_method.name"></span></span></span>
+            <span><span data-next-i18n="page.common.shipping">Shipping</span><span data-next-show="order.shipping_method.name"> · <span data-next-query="order.shipping_method.name"></span></span></span>
             <span data-next-show="order.shipping_method.price > 0" data-next-query="order.shipping_method.price"></span>
-            <span data-next-hide="order.shipping_method.price > 0">Free</span>
+            <span data-next-hide="order.shipping_method.price > 0" data-next-i18n="page.common.free">Free</span>
           </div>
           <div class="t-row discount" data-next-show="order.total_discount > 0">
-            <span>Discount</span>
+            <span data-next-i18n="page.thankyou.discount">Discount</span>
             <span>−<span data-next-query="order.total_discount"></span></span>
           </div>
           <div class="t-row" data-next-show="order.tax > 0">
-            <span>Tax</span>
+            <span data-next-i18n="page.thankyou.tax">Tax</span>
             <span data-next-query="order.tax"></span>
           </div>
           <div class="t-row t-total">
-            <span>Total</span>
+            <span data-next-i18n="page.common.total">Total</span>
             <span data-next-query="order.total" data-next-empty="…"></span>
           </div>
         </div>
@@ -84,16 +85,30 @@ order: 4
 
       <dl class="meta">
         <div>
-          <dt>Ships to</dt>
+          <dt data-next-i18n="page.thankyou.ships_to">Ships to</dt>
           <dd data-next-query="order.shipping_address" data-next-empty="…"></dd>
         </div>
         <div>
-          <dt>Confirmation sent to</dt>
+          <dt data-next-i18n="page.thankyou.confirmation_sent_to">Confirmation sent to</dt>
           <dd data-next-query="order.user.email" data-next-empty="…"></dd>
         </div>
       </dl>
 
-      <a class="ghost again" href="/next-shirt/landing/?reset=1">Start again</a>
+      <a class="ghost again" href="/next-shirt/landing/?reset=1" data-next-i18n="page.thankyou.start_again">Start again</a>
     </main>
+    <nav class="langs" aria-label="Language" data-next-i18n="[aria-label]page.common.language">
+      <a href="?lang=da" lang="da" hreflang="da">Dansk</a>
+      <a href="?lang=de" lang="de" hreflang="de">Deutsch</a>
+      <a href="?lang=en" lang="en" hreflang="en">English</a>
+      <a href="?lang=es" lang="es" hreflang="es">Español</a>
+      <a href="?lang=fi" lang="fi" hreflang="fi">Suomi</a>
+      <a href="?lang=fr" lang="fr" hreflang="fr">Français</a>
+      <a href="?lang=it" lang="it" hreflang="it">Italiano</a>
+      <a href="?lang=nl" lang="nl" hreflang="nl">Nederlands</a>
+      <a href="?lang=no" lang="no" hreflang="no">Norsk</a>
+      <a href="?lang=pt" lang="pt" hreflang="pt">Português</a>
+      <a href="?lang=sv" lang="sv" hreflang="sv">Svenska</a>
+      <a href="?lang=th" lang="th" hreflang="th">ไทย</a>
+    </nav>
   </body>
 </html>

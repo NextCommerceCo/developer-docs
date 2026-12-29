@@ -441,7 +441,7 @@ code {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.stage-bar span:last-child {
+.stage-bar > span:last-child {
   text-align: right;
 }
 .stage-bar b {
@@ -1149,7 +1149,7 @@ code {
   text-transform: uppercase;
 }
 .slot-n::before {
-  content: "Tee " counter(tee, decimal-leading-zero);
+  content: var(--tee-word, "Tee") " " counter(tee, decimal-leading-zero);
   color: var(--acc);
   font-weight: 500;
 }
@@ -1281,7 +1281,7 @@ code {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.nudge span {
+.nudge > span {
   display: block;
 }
 .assure {
@@ -1987,6 +1987,33 @@ code {
 .buybar .cta {
   min-height: 48px;
   padding: 0 20px;
+}
+
+/* Language switcher */
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
+  padding: 10px var(--gutter);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.langs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: inherit;
+  text-decoration: none;
+}
+.langs a:hover {
+  color: var(--ink);
+}
+.langs a[aria-current] {
+  color: var(--acc);
 }
 
 /* Exit offer: the SDK places this inside its own overlay. */

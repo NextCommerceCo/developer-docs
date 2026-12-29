@@ -11,6 +11,7 @@ order: 1
     <meta name="color-scheme" content="dark" />
     <title>Drone Hawk</title>
     <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
+    <script src="/drone-funnel/assets/i18n.js"></script>
     <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
   </head>
   <body>
@@ -19,12 +20,12 @@ order: 1
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="3" /><circle cx="19" cy="6" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m7.5 8.5 9 7m0-7-9 7" /></svg>
         Drone Hawk
       </a>
-      <nav aria-label="Funnel steps">
+      <nav aria-label="Funnel steps" data-next-i18n="[aria-label]page.common.funnel_steps">
         <ol class="steps">
-          <li aria-current="step"><span class="n">01</span><span class="t">Landing</span></li>
-          <li><span class="n">02</span><span class="t">Checkout</span></li>
-          <li><span class="n">03</span><span class="t">Upsell</span></li>
-          <li><span class="n">04</span><span class="t">Thank you</span></li>
+          <li aria-current="step"><span class="n">01</span><span class="t" data-next-i18n="page.common.step_landing">Landing</span></li>
+          <li><span class="n">02</span><span class="t" data-next-i18n="page.common.step_checkout">Checkout</span></li>
+          <li><span class="n">03</span><span class="t" data-next-i18n="page.common.step_upsell">Upsell</span></li>
+          <li><span class="n">04</span><span class="t" data-next-i18n="page.common.step_thank_you">Thank you</span></li>
         </ol>
       </nav>
     </header>
@@ -32,7 +33,7 @@ order: 1
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-stage">
-          <img class="hero-bg" src="/drone-funnel/assets/img/hero-dusk.webp" alt="A folding camera drone hovering in silhouette against an orange dusk sky" width="1920" height="1279" fetchpriority="high" />
+          <img class="hero-bg" src="/drone-funnel/assets/img/hero-dusk.webp" alt="A folding camera drone hovering in silhouette against an orange dusk sky" data-next-i18n="[alt]page.landing.hero_alt" width="1920" height="1279" fetchpriority="high" />
           <div class="hero-scrim"></div>
           <svg class="wordmark" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#f5f2ec" /><stop offset="1" stop-color="#f5f2ec" stop-opacity="0.5" /></linearGradient></defs><text x="0" y="294" font-size="408" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#wm)">HAWK</text></svg>
           <img class="hero-drone" src="/drone-funnel/assets/img/hero-drone.webp" alt="" width="1920" height="1279" />
@@ -40,86 +41,86 @@ order: 1
         <div class="hero-copy">
           <div>
             <h1 id="hero-title" class="sr-only">Drone Hawk</h1>
-            <p class="eyebrow">Camera drone <b>/ Model H-1</b></p>
-            <p class="hero-line display">Fly further. <em>See everything.</em></p>
-            <p class="lede">A folding 4K camera drone with 38 minutes in the air and 10 km of video range.</p>
+            <p class="eyebrow"><span data-next-i18n="page.landing.hero_eyebrow">Camera drone</span> <b data-next-i18n="page.landing.hero_eyebrow_model">/ Model H-1</b></p>
+            <p class="hero-line display"><span data-next-i18n="page.landing.hero_line_1">Fly further.</span> <em data-next-i18n="page.landing.hero_line_2">See everything.</em></p>
+            <p class="lede" data-next-i18n="page.landing.hero_lede">A folding 4K camera drone with 38 minutes in the air and 10 km of video range.</p>
           </div>
           <div class="hero-actions">
-            <a class="cta cta--auto" href="#kit">Choose your kit</a>
-            <a class="ghost ghost--auto" href="#features">See what it does</a>
+            <a class="cta cta--auto" href="#kit" data-next-i18n="page.landing.choose_kit">Choose your kit</a>
+            <a class="ghost ghost--auto" href="#features" data-next-i18n="page.landing.see_features">See what it does</a>
           </div>
         </div>
       </section>
 
       <div class="flow">
-      <ul class="specs" aria-label="Key specifications">
+      <ul class="specs" aria-label="Key specifications" data-next-i18n="[aria-label]page.landing.specs_label">
         <li>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" /><circle cx="12" cy="12.5" r="3.5" /><path d="M8 6l1.2-2h5.6L16 6" /></svg>
           <strong>4K</strong>
-          <span>Camera, 3-axis stabilised</span>
+          <span data-next-i18n="page.landing.spec_camera">Camera, 3-axis stabilised</span>
         </li>
         <li>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="16" height="9" rx="2" /><path d="M21.5 10.5v3M6 10.5v3M9 10.5v3M12 10.5v3" /></svg>
           <strong>38 min</strong>
-          <span>Flight per battery</span>
+          <span data-next-i18n="page.landing.spec_flight">Flight per battery</span>
         </li>
         <li>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.5" /><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8" /></svg>
           <strong>10 km</strong>
-          <span>Video range</span>
+          <span data-next-i18n="page.landing.spec_range">Video range</span>
         </li>
         <li>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" /><path d="M12 9.5v4l2.5 2M9.5 3h5M12 3v3" /></svg>
           <strong>&lt; 60 s</strong>
-          <span>Unfold to airborne</span>
+          <span data-next-i18n="page.landing.spec_unfold">Unfold to airborne</span>
         </li>
       </ul>
 
       <section class="band" id="features" aria-labelledby="features-title">
         <div class="band-head">
-          <p class="eyebrow"><b>01</b> Capability</p>
-          <h2 id="features-title">Built for the long way round</h2>
-          <p class="lede">Folds to the size of a water bottle, and is in the air in under a minute.</p>
+          <p class="eyebrow"><b>01</b> <span data-next-i18n="page.landing.features_eyebrow">Capability</span></p>
+          <h2 id="features-title" data-next-i18n="page.landing.features_title">Built for the long way round</h2>
+          <p class="lede" data-next-i18n="page.landing.features_lede">Folds to the size of a water bottle, and is in the air in under a minute.</p>
         </div>
         <div class="bento">
           <article class="tile tile--photo tile--a">
-            <img src="/drone-funnel/assets/img/night-road.webp" width="1200" height="771" loading="lazy" alt="A winding mountain road lit by light trails at night, seen from the air" />
-            <span class="tile-no">A / Camera</span>
+            <img src="/drone-funnel/assets/img/night-road.webp" width="1200" height="771" loading="lazy" alt="A winding mountain road lit by light trails at night, seen from the air" data-next-i18n="[alt]page.landing.tile_camera_alt" />
+            <span class="tile-no" data-next-i18n="page.landing.tile_camera_no">A / Camera</span>
             <div class="tile-copy">
-              <h3>4K, held steady</h3>
-              <p>The camera is stabilised on three axes, so the horizon stays level when the air does not.</p>
+              <h3 data-next-i18n="page.landing.tile_camera_title">4K, held steady</h3>
+              <p data-next-i18n="page.landing.tile_camera_text">The camera is stabilised on three axes, so the horizon stays level when the air does not.</p>
             </div>
           </article>
           <article class="tile tile--stat tile--b">
-            <span class="tile-no">B / Battery</span>
+            <span class="tile-no" data-next-i18n="page.landing.tile_battery_no">B / Battery</span>
             <p class="stat" aria-hidden="true">38<small>MIN</small></p>
             <div class="tile-copy">
-              <p><strong class="sr-only">38 minutes. </strong>On one battery. Carry a spare and stay up for 76.</p>
+              <p><strong class="sr-only" data-next-i18n="page.landing.tile_battery_sr">38 minutes.</strong> <span data-next-i18n="page.landing.tile_battery_text">On one battery. Carry a spare and stay up for 76.</span></p>
               <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </article>
           <article class="tile tile--photo tile--c">
-            <img src="/drone-funnel/assets/img/ridgelines.webp" width="1000" height="500" loading="lazy" alt="Layers of misty ridgelines fading into the distance" />
-            <span class="tile-no">C / Range</span>
+            <img src="/drone-funnel/assets/img/ridgelines.webp" width="1000" height="500" loading="lazy" alt="Layers of misty ridgelines fading into the distance" data-next-i18n="[alt]page.landing.tile_range_alt" />
+            <span class="tile-no" data-next-i18n="page.landing.tile_range_no">C / Range</span>
             <div class="tile-copy">
-              <h3>10 km video range</h3>
-              <p>Live picture from the far ridge.</p>
+              <h3 data-next-i18n="page.landing.tile_range_title">10 km video range</h3>
+              <p data-next-i18n="page.landing.tile_range_text">Live picture from the far ridge.</p>
             </div>
           </article>
           <article class="tile tile--studio tile--d">
-            <span class="tile-no">D / Form</span>
-            <img src="/drone-funnel/assets/img/drone-hawk.webp" width="900" height="900" loading="lazy" alt="Drone Hawk with its four arms unfolded" />
+            <span class="tile-no" data-next-i18n="page.landing.tile_form_no">D / Form</span>
+            <img src="/drone-funnel/assets/img/drone-hawk.webp" width="900" height="900" loading="lazy" alt="Drone Hawk with its four arms unfolded" data-next-i18n="[alt]page.landing.tile_form_alt" />
             <div class="tile-copy">
-              <h3>Folds small</h3>
-              <p>The size of a water bottle when the arms are in.</p>
+              <h3 data-next-i18n="page.landing.tile_form_title">Folds small</h3>
+              <p data-next-i18n="page.landing.tile_form_text">The size of a water bottle when the arms are in.</p>
             </div>
           </article>
           <article class="tile tile--photo tile--e">
-            <img src="/drone-funnel/assets/img/valley-dusk.webp" width="1200" height="600" loading="lazy" alt="A valley town with its lights coming on at dusk, seen from above" />
-            <span class="tile-no">E / Launch</span>
+            <img src="/drone-funnel/assets/img/valley-dusk.webp" width="1200" height="600" loading="lazy" alt="A valley town with its lights coming on at dusk, seen from above" data-next-i18n="[alt]page.landing.tile_launch_alt" />
+            <span class="tile-no" data-next-i18n="page.landing.tile_launch_no">E / Launch</span>
             <div class="tile-copy">
-              <h3>Up before the light goes</h3>
-              <p>Unfold, power on, take off: airborne in under a minute.</p>
+              <h3 data-next-i18n="page.landing.tile_launch_title">Up before the light goes</h3>
+              <p data-next-i18n="page.landing.tile_launch_text">Unfold, power on, take off: airborne in under a minute.</p>
             </div>
           </article>
         </div>
@@ -127,49 +128,49 @@ order: 1
 
       <section class="band" id="kit" aria-labelledby="kit-title">
         <div class="band-head">
-          <p class="eyebrow"><b>02</b> Your kit</p>
-          <h2 id="kit-title">Choose your kit</h2>
-          <p class="lede">Three ways to fly. Pick one, add what you need, and the total follows.</p>
+          <p class="eyebrow"><b>02</b> <span data-next-i18n="page.landing.your_kit">Your kit</span></p>
+          <h2 id="kit-title" data-next-i18n="page.landing.choose_kit">Choose your kit</h2>
+          <p class="lede" data-next-i18n="page.landing.kit_lede">Three ways to fly. Pick one, add what you need, and the total follows.</p>
         </div>
 
-        <div class="kits" data-next-selector="default" role="group" aria-label="Choose your kit">
+        <div class="kits" data-next-selector="default" role="group" aria-label="Choose your kit" data-next-i18n="[aria-label]page.landing.choose_kit">
         <button type="button" class="card card--kit" data-next-option="drone-solo" data-next-items="1">
           <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
           <span class="card-main">
-            <span class="card-title">Drone only</span>
-            <span class="card-desc">Drone Hawk · 4K camera · 38-min battery</span>
+            <span class="card-title" data-next-i18n="page.landing.kit_solo_title">Drone only</span>
+            <span class="card-desc" data-next-i18n="page.landing.kit_solo_desc">Drone Hawk · 4K camera · 38-min battery</span>
             <span class="includes"><span>1× Drone Hawk</span></span>
           </span>
           <span class="card-price">
             <span class="price money" data-next-query="total" data-next-empty="…"></span>
             <s class="was money" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
-            <span class="save money" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+            <span class="save money" data-next-show="total_discount > 0"><span data-next-i18n="page.common.save">Save</span> <span data-next-query="total_discount"></span></span>
           </span>
         </button>
         <button type="button" class="card card--kit" data-next-option="drone-battery" data-next-items="1, 2" data-next-selected>
           <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
           <span class="card-main">
-            <span class="card-title">Drone + extra battery <span class="pill">Recommended</span></span>
-            <span class="card-desc">Double your flight time: up to 76 minutes</span>
-            <span class="includes"><span>1× Drone Hawk</span><span>1× Drone Extra Battery</span></span>
+            <span class="card-title"><span data-next-i18n="page.landing.kit_battery_title">Drone + extra battery</span> <span class="pill" data-next-i18n="page.landing.pill_recommended">Recommended</span></span>
+            <span class="card-desc" data-next-i18n="page.landing.kit_battery_desc">Double your flight time: up to 76 minutes</span>
+            <span class="includes"><span>1× Drone Hawk</span><span data-next-i18n="page.landing.include_battery_1">1× Drone Extra Battery</span></span>
           </span>
           <span class="card-price">
             <span class="price money" data-next-query="total" data-next-empty="…"></span>
             <s class="was money" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
-            <span class="save money" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+            <span class="save money" data-next-show="total_discount > 0"><span data-next-i18n="page.common.save">Save</span> <span data-next-query="total_discount"></span></span>
           </span>
         </button>
         <button type="button" class="card card--kit" data-next-option="drone-pro" data-next-items="1, 2x2, 3">
           <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
           <span class="card-main">
-            <span class="card-title">Pro bundle <span class="pill">Best value</span></span>
-            <span class="card-desc">Everything you need to fly like a pro</span>
-            <span class="includes"><span>1× Drone Hawk</span><span>2× Drone Extra Battery</span><span>1× Drone Extra Propeller Set</span></span>
+            <span class="card-title"><span data-next-i18n="page.landing.kit_pro_title">Pro bundle</span> <span class="pill" data-next-i18n="page.landing.pill_best_value">Best value</span></span>
+            <span class="card-desc" data-next-i18n="page.landing.kit_pro_desc">Everything you need to fly like a pro</span>
+            <span class="includes"><span>1× Drone Hawk</span><span data-next-i18n="page.landing.include_battery_2">2× Drone Extra Battery</span><span data-next-i18n="page.landing.include_propellers_1">1× Drone Extra Propeller Set</span></span>
           </span>
           <span class="card-price">
             <span class="price money" data-next-query="total" data-next-empty="…"></span>
             <s class="was money" data-next-show="total_discount > 0" data-next-query="subtotal"></s>
-            <span class="save money" data-next-show="total_discount > 0">Save <span data-next-query="total_discount"></span></span>
+            <span class="save money" data-next-show="total_discount > 0"><span data-next-i18n="page.common.save">Save</span> <span data-next-query="total_discount"></span></span>
           </span>
         </button>
         </div>
@@ -177,8 +178,8 @@ order: 1
         <div class="builder">
           <section aria-labelledby="addons-title">
             <div class="step-head">
-              <h2 id="addons-title">Add accessories</h2>
-              <span class="hint">Optional</span>
+              <h2 id="addons-title" data-next-i18n="page.landing.addons_title">Add accessories</h2>
+              <span class="hint" data-next-i18n="page.landing.addons_optional">Optional</span>
             </div>
             <div class="stack">
             <button type="button" class="card card--addon" data-next-option="extra-battery" data-next-items="2">
@@ -186,7 +187,7 @@ order: 1
               <img class="thumb" data-next-query="lines.0.image" alt="" width="44" height="44" />
               <span class="card-main">
                 <span class="card-title"><span data-next-query="package.2.variant_title" data-next-empty="Extra battery"></span></span>
-                <span class="card-desc">Adds 38 minutes of flight time · Fast-charges in 60 minutes</span>
+                <span class="card-desc" data-next-i18n="page.landing.addon_battery_desc">Adds 38 minutes of flight time · Fast-charges in 60 minutes</span>
               </span>
               <span class="card-price">
                 <span class="price money" data-next-query="total" data-next-empty="…"></span>
@@ -197,7 +198,7 @@ order: 1
               <img class="thumb" data-next-query="lines.0.image" alt="" width="44" height="44" />
               <span class="card-main">
                 <span class="card-title"><span data-next-query="package.3.variant_title" data-next-empty="Spare parts kit"></span></span>
-                <span class="card-desc">4× propeller blades · Guards · Landing gear</span>
+                <span class="card-desc" data-next-i18n="page.landing.addon_propellers_desc">4× propeller blades · Guards · Landing gear</span>
               </span>
               <span class="card-price">
                 <span class="price money" data-next-query="total" data-next-empty="…"></span>
@@ -208,7 +209,7 @@ order: 1
               <img class="thumb" data-next-query="lines.0.image" alt="" width="44" height="44" />
               <span class="card-main">
                 <span class="card-title"><span data-next-query="package.8.variant_title" data-next-empty="2-year warranty"></span></span>
-                <span class="card-desc">Full replacement · Crash damage covered</span>
+                <span class="card-desc" data-next-i18n="page.landing.addon_warranty_desc">Full replacement · Crash damage covered</span>
               </span>
               <span class="card-price">
                 <span class="price money" data-next-query="total" data-next-empty="…"></span>
@@ -218,8 +219,8 @@ order: 1
               <span class="mark mark--box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
               <img class="thumb" data-next-query="lines.0.image" alt="" width="44" height="44" />
               <span class="card-main">
-                <span class="card-title">Shipping insurance</span>
-                <span class="card-desc">Covers loss, theft or transit damage</span>
+                <span class="card-title" data-next-i18n="page.landing.addon_insurance_title">Shipping insurance</span>
+                <span class="card-desc" data-next-i18n="page.landing.addon_insurance_desc">Covers loss, theft or transit damage</span>
               </span>
               <span class="card-price">
                 <span class="price money" data-next-query="total" data-next-empty="…"></span>
@@ -227,8 +228,8 @@ order: 1
             </button>
             </div>
             <p class="assure">
-              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg> Secure checkout</span>
-              <span>30-day returns</span>
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg> <span data-next-i18n="page.landing.secure_checkout">Secure checkout</span></span>
+              <span data-next-i18n="page.landing.returns">30-day returns</span>
               <span class="cards icons">
                 <img loading="lazy" src="/drone-funnel/assets/cards/visa.svg" alt="Visa" width="35" height="22" />
                 <img loading="lazy" src="/drone-funnel/assets/cards/mastercard.svg" alt="Mastercard" width="35" height="22" />
@@ -238,8 +239,8 @@ order: 1
             </p>
           </section>
 
-          <aside class="summary" data-next-show="cart.lines" aria-label="Order summary">
-            <h2>Order summary</h2>
+          <aside class="summary" data-next-show="cart.lines" aria-label="Order summary" data-next-i18n="[aria-label]page.common.order_summary">
+            <h2 data-next-i18n="page.common.order_summary">Order summary</h2>
             <ul class="lines" data-next-each="cart.lines">
               <template>
                 <li class="line">
@@ -258,7 +259,7 @@ order: 1
 
             <div class="totals">
               <div class="t-row">
-                <span>Subtotal</span>
+                <span data-next-i18n="page.common.subtotal">Subtotal</span>
                 <span data-next-query="cart.subtotal"></span>
               </div>
               <div class="discounts" data-next-each="cart.discounts">
@@ -270,40 +271,54 @@ order: 1
                 </template>
               </div>
               <div class="t-row">
-                <span>Shipping</span>
+                <span data-next-i18n="page.common.shipping">Shipping</span>
                 <span data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
-                <span data-next-show="cart.shipping_method.price == 0">Free</span>
+                <span data-next-show="cart.shipping_method.price == 0" data-next-i18n="page.common.free">Free</span>
               </div>
               <div class="t-row t-total">
-                <span>Total</span>
+                <span data-next-i18n="page.common.total">Total</span>
                 <span data-next-query="cart.total" data-next-empty="…"></span>
               </div>
             </div>
-            <p class="t-note">Taxes are confirmed at checkout.</p>
+            <p class="t-note" data-next-i18n="page.landing.taxes_note">Taxes are confirmed at checkout.</p>
           </aside>
         </div>
       </section>
 
       <section class="closing" aria-labelledby="closing-title">
-        <img src="/drone-funnel/assets/img/coast-dusk.webp" width="1600" height="900" loading="lazy" alt="A small drone high over a darkening coastline under an orange and violet sky" />
+        <img src="/drone-funnel/assets/img/coast-dusk.webp" width="1600" height="900" loading="lazy" alt="A small drone high over a darkening coastline under an orange and violet sky" data-next-i18n="[alt]page.landing.closing_alt" />
         <div class="closing-copy">
-          <h2 id="closing-title">Go further</h2>
-          <a class="ghost ghost--auto" href="#kit">Choose your kit</a>
+          <h2 id="closing-title" data-next-i18n="page.landing.closing_title">Go further</h2>
+          <a class="ghost ghost--auto" href="#kit" data-next-i18n="page.landing.choose_kit">Choose your kit</a>
         </div>
       </section>
 
       <footer class="foot">
-        <span>Drone Hawk is a demo product</span>
-        <span>Photos: <a href="https://pixabay.com/">Pixabay</a></span>
+        <nav class="langs" aria-label="Language" data-next-i18n="[aria-label]page.common.language">
+          <a href="?lang=da" lang="da" hreflang="da">Dansk</a>
+          <a href="?lang=de" lang="de" hreflang="de">Deutsch</a>
+          <a href="?lang=en" lang="en" hreflang="en">English</a>
+          <a href="?lang=es" lang="es" hreflang="es">Español</a>
+          <a href="?lang=fi" lang="fi" hreflang="fi">Suomi</a>
+          <a href="?lang=fr" lang="fr" hreflang="fr">Français</a>
+          <a href="?lang=it" lang="it" hreflang="it">Italiano</a>
+          <a href="?lang=nl" lang="nl" hreflang="nl">Nederlands</a>
+          <a href="?lang=no" lang="no" hreflang="no">Norsk</a>
+          <a href="?lang=pt" lang="pt" hreflang="pt">Português</a>
+          <a href="?lang=sv" lang="sv" hreflang="sv">Svenska</a>
+          <a href="?lang=th" lang="th" hreflang="th">ไทย</a>
+        </nav>
+        <span data-next-i18n="page.landing.footer_demo">Drone Hawk is a demo product</span>
+        <span><span data-next-i18n="page.landing.footer_photos">Photos:</span> <a href="https://pixabay.com/">Pixabay</a></span>
       </footer>
 
       <div class="buybar">
         <span class="buybar-name">Drone Hawk</span>
         <span class="buybar-total">
-          <small>Your kit</small>
+          <small data-next-i18n="page.landing.your_kit">Your kit</small>
           <strong class="money" data-next-query="cart.total" data-next-empty="…"></strong>
         </span>
-        <a class="cta" href="/drone-funnel/checkout/">Continue to checkout</a>
+        <a class="cta" href="/drone-funnel/checkout/" data-next-i18n="page.landing.continue_to_checkout">Continue to checkout</a>
       </div>
       </div>
     </main>

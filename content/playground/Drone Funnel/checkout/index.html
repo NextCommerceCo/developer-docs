@@ -9,10 +9,12 @@ order: 2
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>Checkout · Drone Hawk</title>
+    <title data-next-i18n="page.checkout.page_title">Checkout · Drone Hawk</title>
     <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
+    <script src="/drone-funnel/assets/i18n.js"></script>
     <script>
-      window.nextConfig = { addressConfig: { enableAutocomplete: true } };
+      window.nextConfig = window.nextConfig || {};
+      window.nextConfig.addressConfig = { enableAutocomplete: true };
     </script>
     <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
   </head>
@@ -22,86 +24,86 @@ order: 2
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="3" /><circle cx="19" cy="6" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m7.5 8.5 9 7m0-7-9 7" /></svg>
         Drone Hawk
       </a>
-      <nav aria-label="Funnel steps">
+      <nav aria-label="Funnel steps" data-next-i18n="[aria-label]page.common.funnel_steps">
         <ol class="steps">
-          <li><span class="n">01</span><span class="t">Landing</span></li>
-          <li aria-current="step"><span class="n">02</span><span class="t">Checkout</span></li>
-          <li><span class="n">03</span><span class="t">Upsell</span></li>
-          <li><span class="n">04</span><span class="t">Thank you</span></li>
+          <li><span class="n">01</span><span class="t" data-next-i18n="page.common.step_landing">Landing</span></li>
+          <li aria-current="step"><span class="n">02</span><span class="t" data-next-i18n="page.common.step_checkout">Checkout</span></li>
+          <li><span class="n">03</span><span class="t" data-next-i18n="page.common.step_upsell">Upsell</span></li>
+          <li><span class="n">04</span><span class="t" data-next-i18n="page.common.step_thank_you">Thank you</span></li>
         </ol>
       </nav>
     </header>
 
     <div class="notice-wrap after-ready" data-next-hide="cart.lines">
       <div class="notice">
-        <h1>Your cart is empty</h1>
-        <p class="lede">Pick a kit first, then come back to pay.</p>
-        <a class="cta" href="/drone-funnel/landing/">Back to the landing page</a>
+        <h1 data-next-i18n="page.checkout.empty_title">Your cart is empty</h1>
+        <p class="lede" data-next-i18n="page.checkout.empty_lede">Pick a kit first, then come back to pay.</p>
+        <a class="cta" href="/drone-funnel/landing/" data-next-i18n="page.checkout.empty_back">Back to the landing page</a>
       </div>
     </div>
 
     <div class="page page--checkout" data-next-show="cart.lines">
       <main>
-        <p class="eyebrow"><b>02</b> Checkout</p>
-        <h1>Almost airborne</h1>
+        <p class="eyebrow"><b>02</b> <span data-next-i18n="page.common.step_checkout">Checkout</span></p>
+        <h1 data-next-i18n="page.checkout.title">Almost airborne</h1>
 
         <form class="form" data-next-checkout data-next-go="/drone-funnel/upsell/">
           <div data-next-express>
-            <p class="express-title">Express checkout</p>
-            <p class="divider">or fill in your details</p>
+            <p class="express-title" data-next-i18n="page.checkout.express_title">Express checkout</p>
+            <p class="divider" data-next-i18n="page.checkout.express_divider">or fill in your details</p>
           </div>
 
           <section>
-            <h2><span class="sec-n" aria-hidden="true">01</span>Contact</h2>
+            <h2><span class="sec-n" aria-hidden="true">01</span><span data-next-i18n="checkout.contact.title">Contact</span></h2>
             <div class="row">
               <div class="form-group">
-                <label for="co-email">Email</label>
-                <input id="co-email" type="email" autocomplete="email" placeholder="you@example.com" required data-next-field="email" />
+                <label for="co-email" data-next-i18n="fields.email.label">Email</label>
+                <input id="co-email" type="email" autocomplete="email" placeholder="you@example.com" data-next-i18n="[placeholder]page.checkout.email_placeholder" required data-next-field="email" />
                 <p class="field-error" data-next-query="checkout.errors.email"></p>
               </div>
             </div>
             <div class="row row--split">
               <div class="form-group">
-                <label for="co-first">First name</label>
-                <input id="co-first" autocomplete="given-name" placeholder="First name" required data-next-field="first_name" />
+                <label for="co-first" data-next-i18n="fields.first_name.label">First name</label>
+                <input id="co-first" autocomplete="given-name" placeholder="First name" data-next-i18n="[placeholder]fields.first_name.label" required data-next-field="first_name" />
                 <p class="field-error" data-next-query="checkout.errors.first_name"></p>
               </div>
               <div class="form-group">
-                <label for="co-last">Last name</label>
-                <input id="co-last" autocomplete="family-name" placeholder="Last name" required data-next-field="last_name" />
+                <label for="co-last" data-next-i18n="fields.last_name.label">Last name</label>
+                <input id="co-last" autocomplete="family-name" placeholder="Last name" data-next-i18n="[placeholder]fields.last_name.label" required data-next-field="last_name" />
                 <p class="field-error" data-next-query="checkout.errors.last_name"></p>
               </div>
             </div>
             <div class="row">
               <div class="form-group">
-                <label for="co-phone">Phone (optional)</label>
-                <input id="co-phone" type="tel" autocomplete="tel" placeholder="Phone number" data-next-field="phone" />
+                <label for="co-phone" data-next-i18n="fields.phone_number.label_optional">Phone (optional)</label>
+                <input id="co-phone" type="tel" autocomplete="tel" placeholder="Phone number" data-next-i18n="[placeholder]fields.phone_number.label" data-next-field="phone" />
                 <p class="field-error" data-next-query="checkout.errors.phone"></p>
               </div>
             </div>
           </section>
 
           <section>
-            <h2><span class="sec-n" aria-hidden="true">02</span>Shipping address</h2>
+            <h2><span class="sec-n" aria-hidden="true">02</span><span data-next-i18n="checkout.shipping.title">Shipping address</span></h2>
             <div data-next-address="shipping"></div>
           </section>
 
           <section>
             <label class="check">
               <input type="checkbox" data-next-field="billing_same_as_shipping" checked />
-              <span>Use shipping address as billing address</span>
+              <span data-next-i18n="checkout.billing.same_as_shipping">Use shipping address as billing address</span>
             </label>
             <div class="billing-body" data-next-address="billing"></div>
           </section>
 
           <section>
-            <h2><span class="sec-n" aria-hidden="true">03</span>Shipping method</h2>
-            <div class="stack" role="group" aria-label="Shipping method">
+            <h2><span class="sec-n" aria-hidden="true">03</span><span data-next-i18n="page.checkout.shipping_method">Shipping method</span></h2>
+            <div class="stack" role="group" aria-label="Shipping method" data-next-i18n="[aria-label]page.checkout.shipping_method">
             <button type="button" class="card card--ship" data-next-action="setShipping" data-next-shipping-id="1">
               <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
               <span class="card-main">
-                <span class="card-title">Standard</span>
-                <span class="card-desc">Tracked delivery</span>
+                <span class="card-title" data-next-i18n="page.checkout.ship_standard_title">Standard</span>
+                <span class="card-desc" data-next-i18n="page.checkout.ship_standard_desc">Tracked delivery</span>
               </span>
               <span class="card-price">
                 <span class="price on" data-next-show="cart.shipping_method.id == 1" data-next-query="cart.shipping_method.price"></span>
@@ -110,8 +112,8 @@ order: 2
             <button type="button" class="card card--ship" data-next-action="setShipping" data-next-shipping-id="2">
               <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
               <span class="card-main">
-                <span class="card-title">Express</span>
-                <span class="card-desc">Priority handling and delivery</span>
+                <span class="card-title" data-next-i18n="page.checkout.ship_express_title">Express</span>
+                <span class="card-desc" data-next-i18n="page.checkout.ship_express_desc">Priority handling and delivery</span>
               </span>
               <span class="card-price">
                 <span class="price on" data-next-show="cart.shipping_method.id == 2" data-next-query="cart.shipping_method.price"></span>
@@ -121,28 +123,28 @@ order: 2
           </section>
 
           <section>
-            <h2><span class="sec-n" aria-hidden="true">04</span>Payment</h2>
+            <h2><span class="sec-n" aria-hidden="true">04</span><span data-next-i18n="page.checkout.payment">Payment</span></h2>
             <div data-next-payment class="methods">
             <div class="method">
               <label class="method-head">
                 <input type="radio" data-next-field="payment_method" value="card_token" checked />
-                Card
+                <span data-next-i18n="page.checkout.pay_card">Card</span>
                 <span class="icons"><img src="/drone-funnel/assets/cards/visa.svg" alt="Visa" width="35" height="22" /><img src="/drone-funnel/assets/cards/mastercard.svg" alt="Mastercard" width="35" height="22" /><img src="/drone-funnel/assets/cards/american-express.svg" alt="American Express" width="35" height="22" /><img src="/drone-funnel/assets/cards/discover.svg" alt="Discover" width="35" height="22" /></span>
               </label>
               <div class="method-body" data-next-show="checkout.payment_method == card_token">
                 <div class="row">
                   <div class="form-group">
-                    <span class="label" id="pay-number">Card number</span>
+                    <span class="label" id="pay-number" data-next-i18n="payment.card.number.label">Card number</span>
                     <div data-next-field="card.number" class="card-field" role="group" aria-labelledby="pay-number"></div>
                   </div>
                 </div>
                 <div class="row">
                   <div class="form-group">
-                    <label for="pay-expiry">Expiry date</label>
-                    <input id="pay-expiry" data-next-field="card.expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" />
+                    <label for="pay-expiry" data-next-i18n="page.checkout.expiry_date">Expiry date</label>
+                    <input id="pay-expiry" data-next-field="card.expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" data-next-i18n="[placeholder]page.checkout.expiry_placeholder" />
                   </div>
                   <div class="form-group">
-                    <span class="label" id="pay-cvv">Security code</span>
+                    <span class="label" id="pay-cvv" data-next-i18n="payment.card.cvv.label">Security code</span>
                     <div data-next-field="card.cvv" class="card-field" role="group" aria-labelledby="pay-cvv"></div>
                   </div>
                 </div>
@@ -159,21 +161,21 @@ order: 2
                   <svg width="96" height="56" viewBox="0 0 96 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="60" height="46" rx="5" /><path d="M1 16h60" /><path d="M8 10.5h.01M14 10.5h.01M20 10.5h.01" stroke-width="2.5" /><path d="M10 25h30M10 32h20" /><rect class="redirect-go" x="10" y="39" width="24" height="6" rx="2" /><path class="redirect-go" d="M70 28h22m-7-7 7 7-7 7" /></svg>
                   <img src="/drone-funnel/assets/cards/paypal.svg" alt="" width="54" height="36" />
                 </div>
-                <p class="redirect-title">Select Pay now to continue to PayPal</p>
-                <p class="redirect-note">You approve the payment at PayPal, then come back to this store.</p>
+                <p class="redirect-title" data-next-i18n="page.checkout.paypal_title">Select Pay now to continue to PayPal</p>
+                <p class="redirect-note" data-next-i18n="page.checkout.paypal_note">You approve the payment at PayPal, then come back to this store.</p>
               </div>
             </div>
             </div>
             <p class="alert" role="alert" data-next-query="checkout.errors.payment"></p>
           </section>
 
-          <button type="submit" class="cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg> Pay now</button>
-          <p class="demo-note">This is a demo store: <a href="https://developers.nextcommerce.com/docs/testing">test cards</a> work, and no money moves.</p>
+          <button type="submit" class="cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg> <span data-next-i18n="page.checkout.pay_now">Pay now</span></button>
+          <p class="demo-note"><span data-next-i18n="page.checkout.demo_note_before">This is a demo store:</span> <a href="https://developers.nextcommerce.com/docs/testing" data-next-i18n="page.checkout.demo_note_link">test cards</a> <span data-next-i18n="page.checkout.demo_note_after">work, and no money moves.</span></p>
         </form>
       </main>
 
-    <aside class="summary" data-next-show="cart.lines" aria-label="Order summary">
-      <h2>Order summary</h2>
+    <aside class="summary" data-next-show="cart.lines" aria-label="Order summary" data-next-i18n="[aria-label]page.common.order_summary">
+      <h2 data-next-i18n="page.common.order_summary">Order summary</h2>
       <ul class="lines" data-next-each="cart.lines">
         <template>
           <li class="line">
@@ -191,11 +193,11 @@ order: 2
       </ul>
 
       <form class="coupon" data-next-action="applyCoupon">
-        <input data-next-field="code" aria-label="Discount code" placeholder="Discount code" autocomplete="off" />
-        <button class="ghost">Apply</button>
+        <input data-next-field="code" aria-label="Discount code" placeholder="Discount code" data-next-i18n="[aria-label]page.checkout.discount_code;[placeholder]page.checkout.discount_code" autocomplete="off" />
+        <button class="ghost" data-next-i18n="page.checkout.coupon_apply">Apply</button>
       </form>
       <p class="field-error" role="alert" data-next-query="errors.code"></p>
-      <ul class="coupons" data-next-each="cart.coupons" aria-label="Applied codes">
+      <ul class="coupons" data-next-each="cart.coupons" aria-label="Applied codes" data-next-i18n="[aria-label]page.checkout.applied_codes">
         <template>
           <li><span data-next-query="value"></span> <button type="button" data-next-action="removeCoupon">Remove</button></li>
         </template>
@@ -203,7 +205,7 @@ order: 2
 
       <div class="totals">
         <div class="t-row">
-          <span>Subtotal</span>
+          <span data-next-i18n="page.common.subtotal">Subtotal</span>
           <span data-next-query="cart.subtotal"></span>
         </div>
         <div class="discounts" data-next-each="cart.discounts">
@@ -215,17 +217,31 @@ order: 2
           </template>
         </div>
         <div class="t-row">
-          <span>Shipping</span>
+          <span data-next-i18n="page.common.shipping">Shipping</span>
           <span data-next-show="cart.shipping_method.price > 0" data-next-query="cart.shipping_method.price"></span>
-          <span data-next-show="cart.shipping_method.price == 0">Free</span>
+          <span data-next-show="cart.shipping_method.price == 0" data-next-i18n="page.common.free">Free</span>
         </div>
         <div class="t-row t-total">
-          <span>Total</span>
+          <span data-next-i18n="page.common.total">Total</span>
           <span data-next-query="cart.total" data-next-empty="…"></span>
         </div>
       </div>
-      <p class="t-note">Charged in the currency shown.</p>
+      <p class="t-note" data-next-i18n="page.checkout.currency_note">Charged in the currency shown.</p>
     </aside>
     </div>
+    <nav class="langs" aria-label="Language" data-next-i18n="[aria-label]page.common.language">
+      <a href="?lang=da" lang="da" hreflang="da">Dansk</a>
+      <a href="?lang=de" lang="de" hreflang="de">Deutsch</a>
+      <a href="?lang=en" lang="en" hreflang="en">English</a>
+      <a href="?lang=es" lang="es" hreflang="es">Español</a>
+      <a href="?lang=fi" lang="fi" hreflang="fi">Suomi</a>
+      <a href="?lang=fr" lang="fr" hreflang="fr">Français</a>
+      <a href="?lang=it" lang="it" hreflang="it">Italiano</a>
+      <a href="?lang=nl" lang="nl" hreflang="nl">Nederlands</a>
+      <a href="?lang=no" lang="no" hreflang="no">Norsk</a>
+      <a href="?lang=pt" lang="pt" hreflang="pt">Português</a>
+      <a href="?lang=sv" lang="sv" hreflang="sv">Svenska</a>
+      <a href="?lang=th" lang="th" hreflang="th">ไทย</a>
+    </nav>
   </body>
 </html>

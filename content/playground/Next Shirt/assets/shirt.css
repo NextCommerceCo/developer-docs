@@ -1303,7 +1303,7 @@ code {
   text-transform: uppercase;
 }
 .icons,
-.next-payment-logo {
+.next-payment-icon {
   display: flex;
   gap: 6px;
   margin-left: auto;
@@ -3233,7 +3233,7 @@ body .pac-container-nextcommerce .pac-close-button {
 .next-payment-method + .next-payment-method[data-next-value] {
   border-top: 1px solid var(--line-strong);
 }
-.methods .next-payment-logo img {
+.methods .next-payment-icon img {
   display: block;
   width: auto;
   height: 24px;
@@ -3243,20 +3243,20 @@ body .pac-container-nextcommerce .pac-close-button {
   justify-content: center;
   column-gap: 12px;
 }
-.next-payment-note:has(.next-payment-logo)::before {
+.next-payment-note:has(.next-payment-icon)::before {
   justify-self: end;
 }
-.next-payment-note .next-payment-logo {
+.next-payment-note .next-payment-icon {
   align-self: center;
   justify-self: start;
   margin: 0 0 12px;
 }
-.methods .next-payment-note .next-payment-logo img {
+.methods .next-payment-note .next-payment-icon img {
   height: 36px;
 }
 .next-payment-note-title,
 .next-payment-note-text,
-.next-payment-note:not(:has(.next-payment-logo))::before {
+.next-payment-note:not(:has(.next-payment-icon))::before {
   grid-column: 1 / -1;
 }
 .next-payment-note::before {

@@ -1609,7 +1609,7 @@ input[type="radio"] {
   outline: 0;
 }
 .icons,
-.next-payment-logo {
+.next-payment-icon {
   display: flex;
   flex: none;
   gap: 6px;
@@ -1986,7 +1986,7 @@ body .pac-container-nextcommerce .pac-close-button {
   padding-block: 0;
   border-top-width: 0;
 }
-.methods .next-payment-logo img {
+.methods .next-payment-icon img {
   display: block;
   width: auto;
   height: 24px;
@@ -1996,20 +1996,20 @@ body .pac-container-nextcommerce .pac-close-button {
   justify-content: center;
   column-gap: 12px;
 }
-.next-payment-note:has(.next-payment-logo)::before {
+.next-payment-note:has(.next-payment-icon)::before {
   justify-self: end;
 }
-.next-payment-note .next-payment-logo {
+.next-payment-note .next-payment-icon {
   align-self: center;
   justify-self: start;
   margin: 0 0 12px;
 }
-.methods .next-payment-note .next-payment-logo img {
+.methods .next-payment-note .next-payment-icon img {
   height: 36px;
 }
 .next-payment-note-title,
 .next-payment-note-text,
-.next-payment-note:not(:has(.next-payment-logo))::before {
+.next-payment-note:not(:has(.next-payment-icon))::before {
   grid-column: 1 / -1;
 }
 .next-payment-note::before {

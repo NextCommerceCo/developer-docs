@@ -1517,6 +1517,9 @@ input[type="radio"] {
   background: #ffc439;
   color: #111111;
 }
+[data-next-express] .payment-btn.cc-shop-pay {
+  background: #5433eb;
+}
 [data-next-express] .payment-btn > div:first-child {
   display: flex;
   align-items: center;

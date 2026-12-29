@@ -3233,21 +3233,10 @@ body .pac-container-nextcommerce .pac-close-button {
 .next-payment-method + .next-payment-method[data-next-value] {
   border-top: 1px solid var(--line-strong);
 }
-.next-payment-logo {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 35px;
-  height: 22px;
-  padding: 3px 4px;
-  border-radius: 3px;
-  background: #ffffff;
-}
 .methods .next-payment-logo img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: auto;
+  height: 24px;
 }
 .next-payment-note {
   grid-template-columns: auto auto;
@@ -3260,11 +3249,10 @@ body .pac-container-nextcommerce .pac-close-button {
 .next-payment-note .next-payment-logo {
   align-self: center;
   justify-self: start;
-  width: 54px;
-  height: 36px;
   margin: 0 0 12px;
-  padding: 6px;
-  border-radius: 5px;
+}
+.methods .next-payment-note .next-payment-logo img {
+  height: 36px;
 }
 .next-payment-note-title,
 .next-payment-note-text,

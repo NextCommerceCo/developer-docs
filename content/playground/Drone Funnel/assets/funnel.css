@@ -1525,7 +1525,7 @@ input[type="radio"] {
   align-items: center;
   justify-content: center;
 }
-[data-next-express] .payment-btn svg {
+[data-next-express] .payment-btn img {
   display: block;
   width: auto;
   height: 22px;

@@ -1,6 +1,6 @@
 <!--
 title: 2. Checkout
-description: One-page checkout: contact, address, shipping method, express buttons, payment, coupon and the order summary.
+description: One-page checkout: contact, address, shipping method, express buttons, payment, coupon, an exit offer and the order summary.
 order: 2
 -->
 <!DOCTYPE html>
@@ -16,7 +16,8 @@ order: 2
       window.nextConfig = window.nextConfig || {};
       window.nextConfig.addressConfig = { enableAutocomplete: true };
     </script>
-    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
+    <script defer src="/drone-funnel/assets/funnel.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.2/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
   </head>
   <body>
     <header class="top top--line">
@@ -197,9 +198,10 @@ order: 2
         <button class="ghost" data-next-i18n="page.checkout.coupon_apply">Apply</button>
       </form>
       <p class="field-error" role="alert" data-next-query="errors.code"></p>
+      <p class="exit-status" role="status" data-exit-status></p>
       <ul class="coupons" data-next-each="cart.coupons" aria-label="Applied codes" data-next-i18n="[aria-label]page.checkout.applied_codes">
         <template>
-          <li><span data-next-query="value"></span> <button type="button" data-next-action="removeCoupon">Remove</button></li>
+          <li><span data-next-query="value"></span> <button type="button" data-next-action="removeCoupon" data-next-i18n="page.checkout.coupon_remove">Remove</button></li>
         </template>
       </ul>
 
@@ -243,5 +245,15 @@ order: 2
       <a href="?lang=sv" lang="sv" hreflang="sv">Svenska</a>
       <a href="?lang=th" lang="th" hreflang="th">ไทย</a>
     </nav>
+    <template data-template="exit-offer">
+      <div class="exit" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-text exit-code">
+        <p class="eyebrow" data-next-i18n="page.common.exit_eyebrow">Before you fly off</p>
+        <h2 id="exit-title" data-next-i18n="page.common.exit_title">Take a discount with you</h2>
+        <p id="exit-text" data-next-i18n="page.common.exit_text">This code takes a discount off your order. The amount shows in the total once the code is applied.</p>
+        <code class="exit-code" id="exit-code">AGNED7YC</code>
+        <button type="button" class="cta" data-exit-intent-action="apply-coupon" data-coupon-code="AGNED7YC" data-next-i18n="page.common.exit_apply">Apply the code</button>
+        <button type="button" class="ghost" data-exit-intent-action="close" data-next-i18n="page.common.exit_close">Not now</button>
+      </div>
+    </template>
   </body>
 </html>

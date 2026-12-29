@@ -132,7 +132,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Moms",
       "page.thankyou.ships_to": "Leveres til",
       "page.thankyou.confirmation_sent_to": "Bekræftelsen er sendt til",
-      "page.thankyou.start_again": "Start forfra"
+      "page.thankyou.start_again": "Start forfra",
+      "page.common.exit_eyebrow": "Inden du flyver videre",
+      "page.common.exit_title": "Tag en rabat med dig",
+      "page.common.exit_text": "Denne kode giver rabat på din ordre. Beløbet ses i totalen, når koden er anvendt.",
+      "page.common.exit_apply": "Anvend koden",
+      "page.common.exit_close": "Ikke nu",
+      "page.common.exit_saved": "Koden {{code}} er gemt: Rabatten ses i totalen.",
+      "page.landing.addon_battery_title": "Ekstra batteri",
+      "page.landing.addon_propellers_title": "Reservedelssæt",
+      "page.landing.addon_warranty_title": "2 års garanti",
+      "page.checkout.coupon_remove": "Fjern",
+      "page.upsell.title": "Beskyt din nye drone",
+      "page.upsell.offer_title": "Rejsetaske",
+      "page.thankyou.added_after_checkout": "Tilføjet efter betaling"
     },
     "de": {
       "page.common.funnel_steps": "Funnel-Schritte",
@@ -266,7 +279,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Steuer",
       "page.thankyou.ships_to": "Lieferung an",
       "page.thankyou.confirmation_sent_to": "Bestätigung gesendet an",
-      "page.thankyou.start_again": "Neu beginnen"
+      "page.thankyou.start_again": "Neu beginnen",
+      "page.common.exit_eyebrow": "Bevor Sie abheben",
+      "page.common.exit_title": "Nehmen Sie einen Rabatt mit",
+      "page.common.exit_text": "Mit diesem Code erhalten Sie Rabatt auf Ihre Bestellung. Der Betrag erscheint im Gesamtpreis, sobald der Code eingelöst ist.",
+      "page.common.exit_apply": "Code einlösen",
+      "page.common.exit_close": "Jetzt nicht",
+      "page.common.exit_saved": "Code {{code}} ist gespeichert: Der Rabatt erscheint im Gesamtpreis.",
+      "page.landing.addon_battery_title": "Zusatzakku",
+      "page.landing.addon_propellers_title": "Ersatzteil-Set",
+      "page.landing.addon_warranty_title": "2 Jahre Garantie",
+      "page.checkout.coupon_remove": "Entfernen",
+      "page.upsell.title": "Schützen Sie Ihre neue Drohne",
+      "page.upsell.offer_title": "Reiseetui",
+      "page.thankyou.added_after_checkout": "Nach der Kasse hinzugefügt"
     },
     "es": {
       "page.common.funnel_steps": "Pasos de compra",
@@ -400,7 +426,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Impuestos",
       "page.thankyou.ships_to": "Se envía a",
       "page.thankyou.confirmation_sent_to": "Confirmación enviada a",
-      "page.thankyou.start_again": "Empezar de nuevo"
+      "page.thankyou.start_again": "Empezar de nuevo",
+      "page.common.exit_eyebrow": "Antes de que alces el vuelo",
+      "page.common.exit_title": "Llévate un descuento",
+      "page.common.exit_text": "Este código aplica un descuento a tu pedido. El importe aparece en el total una vez aplicado el código.",
+      "page.common.exit_apply": "Aplicar el código",
+      "page.common.exit_close": "Ahora no",
+      "page.common.exit_saved": "El código {{code}} está guardado: el descuento aparece en el total.",
+      "page.landing.addon_battery_title": "Batería extra",
+      "page.landing.addon_propellers_title": "Kit de repuestos",
+      "page.landing.addon_warranty_title": "Garantía de 2 años",
+      "page.checkout.coupon_remove": "Quitar",
+      "page.upsell.title": "Protege tu nuevo dron",
+      "page.upsell.offer_title": "Estuche de viaje",
+      "page.thankyou.added_after_checkout": "Agregado después del pago"
     },
     "fi": {
       "page.common.funnel_steps": "Ostoksen vaiheet",
@@ -534,7 +573,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Vero",
       "page.thankyou.ships_to": "Toimitusosoite",
       "page.thankyou.confirmation_sent_to": "Vahvistus lähetetty osoitteeseen",
-      "page.thankyou.start_again": "Aloita alusta"
+      "page.thankyou.start_again": "Aloita alusta",
+      "page.common.exit_eyebrow": "Ennen kuin lennät tiehesi",
+      "page.common.exit_title": "Nappaa alennus mukaasi",
+      "page.common.exit_text": "Tällä koodilla saat alennusta tilauksestasi. Summa näkyy loppusummassa, kun koodi on otettu käyttöön.",
+      "page.common.exit_apply": "Käytä koodi",
+      "page.common.exit_close": "Ei nyt",
+      "page.common.exit_saved": "Koodi {{code}} on tallennettu: alennus näkyy loppusummassa.",
+      "page.landing.addon_battery_title": "Lisäakku",
+      "page.landing.addon_propellers_title": "Varaosasarja",
+      "page.landing.addon_warranty_title": "2 vuoden takuu",
+      "page.checkout.coupon_remove": "Poista",
+      "page.upsell.title": "Suojaa uusi droonisi",
+      "page.upsell.offer_title": "Kuljetuslaukku",
+      "page.thankyou.added_after_checkout": "Lisätty maksun jälkeen"
     },
     "fr": {
       "page.common.funnel_steps": "Étapes du tunnel",
@@ -668,7 +720,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Taxes",
       "page.thankyou.ships_to": "Livraison à",
       "page.thankyou.confirmation_sent_to": "Confirmation envoyée à",
-      "page.thankyou.start_again": "Recommencer"
+      "page.thankyou.start_again": "Recommencer",
+      "page.common.exit_eyebrow": "Avant de vous envoler",
+      "page.common.exit_title": "Repartez avec une remise",
+      "page.common.exit_text": "Ce code vous donne une remise sur votre commande. Le montant apparaît dans le total une fois le code appliqué.",
+      "page.common.exit_apply": "Appliquer le code",
+      "page.common.exit_close": "Pas maintenant",
+      "page.common.exit_saved": "Le code {{code}} est enregistré : la remise apparaît dans le total.",
+      "page.landing.addon_battery_title": "Batterie supplémentaire",
+      "page.landing.addon_propellers_title": "Kit de pièces de rechange",
+      "page.landing.addon_warranty_title": "Garantie 2 ans",
+      "page.checkout.coupon_remove": "Retirer",
+      "page.upsell.title": "Protégez votre nouveau drone",
+      "page.upsell.offer_title": "Mallette de transport",
+      "page.thankyou.added_after_checkout": "Ajouté après le paiement"
     },
     "it": {
       "page.common.funnel_steps": "Fasi dell’acquisto",
@@ -802,7 +867,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Imposte",
       "page.thankyou.ships_to": "Spedito a",
       "page.thankyou.confirmation_sent_to": "Conferma inviata a",
-      "page.thankyou.start_again": "Ricomincia"
+      "page.thankyou.start_again": "Ricomincia",
+      "page.common.exit_eyebrow": "Prima di volare via",
+      "page.common.exit_title": "Porta con te uno sconto",
+      "page.common.exit_text": "Questo codice applica uno sconto al tuo ordine. L’importo compare nel totale una volta applicato il codice.",
+      "page.common.exit_apply": "Applica il codice",
+      "page.common.exit_close": "Non ora",
+      "page.common.exit_saved": "Il codice {{code}} è salvato: lo sconto compare nel totale.",
+      "page.landing.addon_battery_title": "Batteria extra",
+      "page.landing.addon_propellers_title": "Kit ricambi",
+      "page.landing.addon_warranty_title": "Garanzia di 2 anni",
+      "page.checkout.coupon_remove": "Rimuovi",
+      "page.upsell.title": "Proteggi il tuo nuovo drone",
+      "page.upsell.offer_title": "Custodia da viaggio",
+      "page.thankyou.added_after_checkout": "Aggiunto dopo il pagamento"
     },
     "nl": {
       "page.common.funnel_steps": "Funnelstappen",
@@ -936,7 +1014,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Btw",
       "page.thankyou.ships_to": "Verzending naar",
       "page.thankyou.confirmation_sent_to": "Bevestiging verzonden naar",
-      "page.thankyou.start_again": "Opnieuw beginnen"
+      "page.thankyou.start_again": "Opnieuw beginnen",
+      "page.common.exit_eyebrow": "Voordat je wegvliegt",
+      "page.common.exit_title": "Neem korting mee",
+      "page.common.exit_text": "Met deze code krijg je korting op je bestelling. Het bedrag zie je in het totaal zodra de code is toegepast.",
+      "page.common.exit_apply": "Code toepassen",
+      "page.common.exit_close": "Niet nu",
+      "page.common.exit_saved": "Code {{code}} is bewaard: de korting zie je in het totaal.",
+      "page.landing.addon_battery_title": "Extra accu",
+      "page.landing.addon_propellers_title": "Set reserveonderdelen",
+      "page.landing.addon_warranty_title": "2 jaar garantie",
+      "page.checkout.coupon_remove": "Verwijderen",
+      "page.upsell.title": "Bescherm je nieuwe drone",
+      "page.upsell.offer_title": "Reiskoffer",
+      "page.thankyou.added_after_checkout": "Toegevoegd na het afrekenen"
     },
     "no": {
       "page.common.funnel_steps": "Trinn i kjøpet",
@@ -1070,7 +1161,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Mva.",
       "page.thankyou.ships_to": "Leveres til",
       "page.thankyou.confirmation_sent_to": "Bekreftelsen er sendt til",
-      "page.thankyou.start_again": "Start på nytt"
+      "page.thankyou.start_again": "Start på nytt",
+      "page.common.exit_eyebrow": "Før du flyr videre",
+      "page.common.exit_title": "Ta med deg en rabatt",
+      "page.common.exit_text": "Denne koden gir rabatt på ordren din. Beløpet vises i totalen når koden er brukt.",
+      "page.common.exit_apply": "Bruk koden",
+      "page.common.exit_close": "Ikke nå",
+      "page.common.exit_saved": "Koden {{code}} er lagret: rabatten vises i totalen.",
+      "page.landing.addon_battery_title": "Ekstra batteri",
+      "page.landing.addon_propellers_title": "Reservedelssett",
+      "page.landing.addon_warranty_title": "2 års garanti",
+      "page.checkout.coupon_remove": "Fjern",
+      "page.upsell.title": "Beskytt den nye dronen din",
+      "page.upsell.offer_title": "Reiseetui",
+      "page.thankyou.added_after_checkout": "Lagt til etter betaling"
     },
     "pt": {
       "page.common.funnel_steps": "Etapas da compra",
@@ -1204,7 +1308,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Impostos",
       "page.thankyou.ships_to": "Enviado para",
       "page.thankyou.confirmation_sent_to": "Confirmação enviada para",
-      "page.thankyou.start_again": "Começar de novo"
+      "page.thankyou.start_again": "Começar de novo",
+      "page.common.exit_eyebrow": "Antes de voar embora",
+      "page.common.exit_title": "Leve um desconto com você",
+      "page.common.exit_text": "Este código dá um desconto no seu pedido. O valor aparece no total quando o código é aplicado.",
+      "page.common.exit_apply": "Aplicar o código",
+      "page.common.exit_close": "Agora não",
+      "page.common.exit_saved": "O código {{code}} está salvo: o desconto aparece no total.",
+      "page.landing.addon_battery_title": "Bateria extra",
+      "page.landing.addon_propellers_title": "Kit de peças extras",
+      "page.landing.addon_warranty_title": "Garantia de 2 anos",
+      "page.checkout.coupon_remove": "Remover",
+      "page.upsell.title": "Proteja seu novo drone",
+      "page.upsell.offer_title": "Estojo de viagem",
+      "page.thankyou.added_after_checkout": "Adicionado depois do pagamento"
     },
     "sv": {
       "page.common.funnel_steps": "Steg i köpet",
@@ -1338,7 +1455,20 @@ window.nextConfig = {
       "page.thankyou.tax": "Moms",
       "page.thankyou.ships_to": "Levereras till",
       "page.thankyou.confirmation_sent_to": "Bekräftelsen har skickats till",
-      "page.thankyou.start_again": "Börja om"
+      "page.thankyou.start_again": "Börja om",
+      "page.common.exit_eyebrow": "Innan du flyger iväg",
+      "page.common.exit_title": "Ta med dig en rabatt",
+      "page.common.exit_text": "Den här koden ger rabatt på din order. Beloppet syns i totalen när koden är tillagd.",
+      "page.common.exit_apply": "Använd koden",
+      "page.common.exit_close": "Inte nu",
+      "page.common.exit_saved": "Koden {{code}} är sparad: rabatten syns i totalen.",
+      "page.landing.addon_battery_title": "Extrabatteri",
+      "page.landing.addon_propellers_title": "Reservdelssats",
+      "page.landing.addon_warranty_title": "2 års garanti",
+      "page.checkout.coupon_remove": "Ta bort",
+      "page.upsell.title": "Skydda din nya drönare",
+      "page.upsell.offer_title": "Resväska",
+      "page.thankyou.added_after_checkout": "Tillagd efter betalningen"
     },
     "th": {
       "page.common.funnel_steps": "ขั้นตอนการสั่งซื้อ",
@@ -1472,7 +1602,20 @@ window.nextConfig = {
       "page.thankyou.tax": "ภาษี",
       "page.thankyou.ships_to": "จัดส่งไปที่",
       "page.thankyou.confirmation_sent_to": "ส่งอีเมลยืนยันไปที่",
-      "page.thankyou.start_again": "เริ่มใหม่อีกครั้ง"
+      "page.thankyou.start_again": "เริ่มใหม่อีกครั้ง",
+      "page.common.exit_eyebrow": "ก่อนจะบินจากไป",
+      "page.common.exit_title": "รับส่วนลดติดมือไป",
+      "page.common.exit_text": "โค้ดนี้เป็นส่วนลดสำหรับคำสั่งซื้อของคุณ ยอดส่วนลดจะแสดงในยอดรวมเมื่อใช้โค้ดแล้ว",
+      "page.common.exit_apply": "ใช้โค้ดนี้",
+      "page.common.exit_close": "ไว้ทีหลัง",
+      "page.common.exit_saved": "บันทึกโค้ด {{code}} แล้ว ส่วนลดจะแสดงในยอดรวม",
+      "page.landing.addon_battery_title": "แบตเตอรี่เสริม",
+      "page.landing.addon_propellers_title": "ชุดอะไหล่สำรอง",
+      "page.landing.addon_warranty_title": "รับประกัน 2 ปี",
+      "page.checkout.coupon_remove": "ลบ",
+      "page.upsell.title": "ปกป้องโดรนลำใหม่ของคุณ",
+      "page.upsell.offer_title": "กระเป๋าเดินทางสำหรับโดรน",
+      "page.thankyou.added_after_checkout": "เพิ่มหลังชำระเงิน"
     }
   },
 };
@@ -1487,7 +1630,7 @@ window.nextConfig = {
       const query = new URLSearchParams(location.search);
       query.set('lang', link.hreflang);
       link.href = `?${query}`;
-      if (link.hreflang === lang) link.setAttribute('aria-current', 'true');
+      if (link.hreflang === (lang || 'en').toLowerCase().split('-')[0]) link.setAttribute('aria-current', 'true');
     }
   });
 }

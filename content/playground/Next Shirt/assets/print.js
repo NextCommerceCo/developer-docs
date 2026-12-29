@@ -98,7 +98,7 @@
       const url = new URL(location.href);
       url.searchParams.set('lang', link.hreflang);
       link.href = url.href;
-      if (link.hreflang === baseLang()) link.setAttribute('aria-current', 'true');
+      if (link.hreflang === (baseLang() || 'en')) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
   }
@@ -145,7 +145,13 @@
   function refuse(file) {
     const megabytes = (file.size / 1024 / 1024).toFixed(1);
     if (!TYPES[file.type]) {
-      const ext = (file.name.split('.').pop() || 'file').toUpperCase();
+      const ext = /\.([^.]+)$/.exec(file.name)?.[1].toUpperCase();
+      if (!ext)
+        return t(
+          'page.print.wrong_type_unknown',
+          '"{{name}}" is not an image file. Use a PNG, JPG, SVG or WebP image.',
+          { name: file.name },
+        );
       return t('page.print.wrong_type', '"{{name}}" is a {{type}} file. Use a PNG, JPG, SVG or WebP image.', {
         name: file.name,
         type: ext,

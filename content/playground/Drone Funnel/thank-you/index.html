@@ -12,7 +12,8 @@ order: 4
     <title data-next-i18n="page.thankyou.page_title">Thank you · Drone Hawk</title>
     <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
     <script src="/drone-funnel/assets/i18n.js"></script>
-    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
+    <script defer src="/drone-funnel/assets/funnel.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.2/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
   </head>
   <body>
     <header class="top top--line">
@@ -55,7 +56,7 @@ order: 4
               <span>
                 <span data-next-query="product_title"></span>
                 <span class="line-qty">× <span data-next-query="quantity"></span></span>
-                <small data-next-show="upsell">Added after checkout</small>
+                <small data-next-show="upsell" data-next-i18n="page.thankyou.added_after_checkout">Added after checkout</small>
               </span>
               <span class="line-price"><span data-next-query="total"></span></span>
             </li>

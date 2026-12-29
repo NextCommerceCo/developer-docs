@@ -12,7 +12,8 @@ order: 3
     <title data-next-i18n="page.upsell.page_title">One more thing · Drone Hawk</title>
     <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
     <script src="/drone-funnel/assets/i18n.js"></script>
-    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
+    <script defer src="/drone-funnel/assets/funnel.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.2/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
   </head>
   <body>
     <header class="top top--line">
@@ -46,13 +47,16 @@ order: 3
 
       <div data-next-show="order.supports_upsells">
         <p class="eyebrow upsell-head"><b>03</b> <span data-next-i18n="page.upsell.eyebrow">Before you go</span></p>
-        <h1><span data-next-query="order.user.first_name" data-next-empty="One more thing"></span><span data-next-i18n="page.upsell.title_after_name">, protect your new drone</span></h1>
+        <h1>
+          <span data-next-show="order.user.first_name"><span data-next-query="order.user.first_name"></span><span data-next-i18n="page.upsell.title_after_name">, protect your new drone</span></span>
+          <span data-next-hide="order.user.first_name" data-next-i18n="page.upsell.title">Protect your new drone</span>
+        </h1>
         <p class="lede" data-next-i18n="page.upsell.lede">Add the travel case to the order you just placed. One tap, no card details again, and it ships in the same box.</p>
 
         <article class="offer" data-next-option="travel-case" data-next-items="4">
           <img class="offer-img" data-next-query="lines.0.image" alt="" width="400" height="400" />
           <div>
-            <h2 data-next-query="lines.0.product_title" data-next-empty="Travel case"></h2>
+            <h2 data-next-query="lines.0.product_title" data-next-empty="Travel case" data-empty-i18n="page.upsell.offer_title"></h2>
             <ul>
               <li data-next-i18n="page.upsell.bullet_shell">Hard shell with moulded foam</li>
               <li data-next-i18n="page.upsell.bullet_fits">Fits the drone, controller and three batteries</li>

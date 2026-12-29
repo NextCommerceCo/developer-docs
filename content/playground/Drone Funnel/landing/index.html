@@ -1,6 +1,6 @@
 <!--
 title: 1. Landing
-description: Pick a drone kit and add-ons; the pick is the cart, so the button is a plain link to the checkout.
+description: Pick a drone kit and add-ons; the pick is the cart, so the button is a plain link to the checkout, and an exit offer applies a code.
 order: 1
 -->
 <!DOCTYPE html>
@@ -12,7 +12,8 @@ order: 1
     <title>Drone Hawk</title>
     <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
     <script src="/drone-funnel/assets/i18n.js"></script>
-    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.1/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
+    <script defer src="/drone-funnel/assets/funnel.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.2/dist/loader.js" data-campaign="8u7lRK1NRWR6g2Gh6eAEdAEEDnQBtI4GbivJWwAa"></script>
   </head>
   <body>
     <header class="top top--over">
@@ -186,7 +187,7 @@ order: 1
               <span class="mark mark--box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
               <img class="thumb" data-next-query="lines.0.image" alt="" width="44" height="44" />
               <span class="card-main">
-                <span class="card-title"><span data-next-query="package.2.variant_title" data-next-empty="Extra battery"></span></span>
+                <span class="card-title"><span data-next-query="package.2.variant_title" data-next-empty="Extra battery" data-empty-i18n="page.landing.addon_battery_title"></span></span>
                 <span class="card-desc" data-next-i18n="page.landing.addon_battery_desc">Adds 38 minutes of flight time · Fast-charges in 60 minutes</span>
               </span>
               <span class="card-price">
@@ -197,7 +198,7 @@ order: 1
               <span class="mark mark--box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
               <img class="thumb" data-next-query="lines.0.image" alt="" width="44" height="44" />
               <span class="card-main">
-                <span class="card-title"><span data-next-query="package.3.variant_title" data-next-empty="Spare parts kit"></span></span>
+                <span class="card-title"><span data-next-query="package.3.variant_title" data-next-empty="Spare parts kit" data-empty-i18n="page.landing.addon_propellers_title"></span></span>
                 <span class="card-desc" data-next-i18n="page.landing.addon_propellers_desc">4× propeller blades · Guards · Landing gear</span>
               </span>
               <span class="card-price">
@@ -208,7 +209,7 @@ order: 1
               <span class="mark mark--box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
               <img class="thumb" data-next-query="lines.0.image" alt="" width="44" height="44" />
               <span class="card-main">
-                <span class="card-title"><span data-next-query="package.8.variant_title" data-next-empty="2-year warranty"></span></span>
+                <span class="card-title"><span data-next-query="package.8.variant_title" data-next-empty="2-year warranty" data-empty-i18n="page.landing.addon_warranty_title"></span></span>
                 <span class="card-desc" data-next-i18n="page.landing.addon_warranty_desc">Full replacement · Crash damage covered</span>
               </span>
               <span class="card-price">
@@ -280,6 +281,7 @@ order: 1
                 <span data-next-query="cart.total" data-next-empty="…"></span>
               </div>
             </div>
+            <p class="exit-status" role="status" data-exit-status></p>
             <p class="t-note" data-next-i18n="page.landing.taxes_note">Taxes are confirmed at checkout.</p>
           </aside>
         </div>
@@ -322,5 +324,15 @@ order: 1
       </div>
       </div>
     </main>
+    <template data-template="exit-offer">
+      <div class="exit" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-text exit-code">
+        <p class="eyebrow" data-next-i18n="page.common.exit_eyebrow">Before you fly off</p>
+        <h2 id="exit-title" data-next-i18n="page.common.exit_title">Take a discount with you</h2>
+        <p id="exit-text" data-next-i18n="page.common.exit_text">This code takes a discount off your order. The amount shows in the total once the code is applied.</p>
+        <code class="exit-code" id="exit-code">AGNED7YC</code>
+        <button type="button" class="cta" data-exit-intent-action="apply-coupon" data-coupon-code="AGNED7YC" data-next-i18n="page.common.exit_apply">Apply the code</button>
+        <button type="button" class="ghost" data-exit-intent-action="close" data-next-i18n="page.common.exit_close">Not now</button>
+      </div>
+    </template>
   </body>
 </html>

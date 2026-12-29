@@ -1302,7 +1302,8 @@ code {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.icons {
+.icons,
+.next-payment-logo {
   display: flex;
   gap: 6px;
   margin-left: auto;
@@ -2162,7 +2163,8 @@ label,
 }
 input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
 select,
-.card-field {
+.card-field,
+.next-payment-field {
   display: block;
   width: 100%;
   height: 54px;
@@ -2174,7 +2176,8 @@ select,
   font: 16px/1.2 var(--sans);
   color-scheme: light;
 }
-.card-field {
+.card-field,
+.next-payment-field {
   display: flex;
   align-items: center;
   --next-card-background: var(--field);
@@ -2228,7 +2231,10 @@ body input::placeholder {
 input:focus-visible,
 select:focus-visible,
 .card-field.next-focused,
-.card-field:focus-within {
+.card-field:focus-within,
+.next-payment-field.next-focused,
+.next-payment-field:focus-within,
+input.next-payment-field:focus {
   outline: 2px solid var(--acc);
   outline-offset: 2px;
 }
@@ -2416,10 +2422,12 @@ input[type="radio"] {
   border: 1px solid var(--line-strong);
   background: var(--panel);
 }
-.method + .method {
+.method + .method,
+.next-payment-method + .next-payment-method {
   border-top: 1px solid var(--line-strong);
 }
-.method-head {
+.method-head,
+.next-payment-option {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2436,20 +2444,26 @@ input[type="radio"] {
     box-shadow 0.15s;
 }
 .method-head:hover,
-.method-head:has(input:checked) {
+.method-head:has(input:checked),
+.next-payment-option:hover,
+.next-payment-option:has(input:checked) {
   color: var(--ink);
 }
-.method-head:has(input:checked) {
+.method-head:has(input:checked),
+.next-payment-option:has(input:checked) {
   box-shadow: inset 3px 0 0 var(--acc);
 }
-.method-head:has(input:focus-visible) {
+.method-head:has(input:focus-visible),
+.next-payment-option:has(input:focus-visible) {
   outline: 2px solid var(--acc);
   outline-offset: -2px;
 }
-.method-head input:focus-visible {
+.method-head input:focus-visible,
+.next-payment-option input:focus-visible {
   outline: 0;
 }
-.method-body {
+.method-body,
+.next-payment-fields {
   margin: 0;
   padding: 16px;
   border-top: 1px solid var(--line);
@@ -3187,4 +3201,60 @@ body .pac-item-nextcommerce--active .pac-item-query {
 }
 body .pac-container-nextcommerce .pac-close-button {
   color: var(--muted) !important;
+}
+
+/* The payment methods the SDK draws from the campaign */
+.next-payment-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.next-payment-method:not([data-next-selected]) .next-payment-fields {
+  padding-block: 0;
+  border-top-width: 0;
+}
+.next-payment-method[data-next-value] {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: auto;
+}
+.next-payment-method + .next-payment-method[data-next-value] {
+  border-top: 1px solid var(--line-strong);
+}
+.next-payment-logo {
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: #ffffff;
+}
+.next-payment-logo img {
+  display: block;
+  height: 14px;
+}
+.next-payment-fields > [data-next-field="card.number"] {
+  grid-column: 1 / -1;
+}
+.next-payment-fields > [data-next-field="card.expiry"] {
+  order: 1;
+}
+.next-payment-fields > [data-next-field="card.cvv"] {
+  order: 2;
+}
+.next-payment-method[data-next-value="card_token"] .next-payment-option::after {
+  content: "";
+  flex: none;
+  width: 158px;
+  height: 22px;
+  margin-left: auto;
+  background:
+    url("cards/visa.svg") 0 0 / 35px 22px no-repeat,
+    url("cards/mastercard.svg") 41px 0 / 35px 22px no-repeat,
+    url("cards/american-express.svg") 82px 0 / 35px 22px no-repeat,
+    url("cards/discover.svg") 123px 0 / 35px 22px no-repeat;
 }

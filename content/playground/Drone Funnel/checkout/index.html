@@ -125,48 +125,7 @@ order: 2
 
           <section>
             <h2><span class="sec-n" aria-hidden="true">04</span><span data-next-i18n="page.checkout.payment">Payment</span></h2>
-            <div data-next-payment class="methods">
-            <div class="method">
-              <label class="method-head">
-                <input type="radio" data-next-field="payment_method" value="card_token" checked />
-                <span data-next-i18n="page.checkout.pay_card">Card</span>
-                <span class="icons"><img src="/drone-funnel/assets/cards/visa.svg" alt="Visa" width="35" height="22" /><img src="/drone-funnel/assets/cards/mastercard.svg" alt="Mastercard" width="35" height="22" /><img src="/drone-funnel/assets/cards/american-express.svg" alt="American Express" width="35" height="22" /><img src="/drone-funnel/assets/cards/discover.svg" alt="Discover" width="35" height="22" /></span>
-              </label>
-              <div class="method-body" data-next-show="checkout.payment_method == card_token">
-                <div class="row">
-                  <div class="form-group">
-                    <span class="label" id="pay-number" data-next-i18n="payment.card.number.label">Card number</span>
-                    <div data-next-field="card.number" class="card-field" role="group" aria-labelledby="pay-number"></div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="form-group">
-                    <label for="pay-expiry" data-next-i18n="page.checkout.expiry_date">Expiry date</label>
-                    <input id="pay-expiry" data-next-field="card.expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" data-next-i18n="[placeholder]page.checkout.expiry_placeholder" />
-                  </div>
-                  <div class="form-group">
-                    <span class="label" id="pay-cvv" data-next-i18n="payment.card.cvv.label">Security code</span>
-                    <div data-next-field="card.cvv" class="card-field" role="group" aria-labelledby="pay-cvv"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="method">
-              <label class="method-head">
-                <input type="radio" data-next-field="payment_method" value="paypal" />
-                PayPal
-                <span class="icons"><img src="/drone-funnel/assets/cards/paypal.svg" alt="" width="35" height="22" /></span>
-              </label>
-              <div class="method-body redirect" data-next-show="checkout.payment_method == paypal">
-                <div class="redirect-art" aria-hidden="true">
-                  <svg width="96" height="56" viewBox="0 0 96 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="60" height="46" rx="5" /><path d="M1 16h60" /><path d="M8 10.5h.01M14 10.5h.01M20 10.5h.01" stroke-width="2.5" /><path d="M10 25h30M10 32h20" /><rect class="redirect-go" x="10" y="39" width="24" height="6" rx="2" /><path class="redirect-go" d="M70 28h22m-7-7 7 7-7 7" /></svg>
-                  <img src="/drone-funnel/assets/cards/paypal.svg" alt="" width="54" height="36" />
-                </div>
-                <p class="redirect-title" data-next-i18n="page.checkout.paypal_title">Select Pay now to continue to PayPal</p>
-                <p class="redirect-note" data-next-i18n="page.checkout.paypal_note">You approve the payment at PayPal, then come back to this store.</p>
-              </div>
-            </div>
-            </div>
+            <div data-next-payment class="methods"></div>
             <p class="alert" role="alert" data-next-query="checkout.errors.payment"></p>
           </section>
 

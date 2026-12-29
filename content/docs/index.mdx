@@ -98,8 +98,8 @@ Use themes to control the appearance and behavior of your storefront — product
 **Get started**
 
 1. Install [Theme Kit](/docs/storefront/themes/theme-kit), the CLI for local theme development
-2. Start from [Spark](https://github.com/NextCommerceCo/spark), the Tailwind CSS starter theme
-3. Run `ntk pull` to sync files locally, make changes, then `ntk push` to deploy
+2. For a new theme, clone [Spark](https://github.com/NextCommerceCo/spark), the Tailwind CSS starter theme, and run `ntk init`. To edit a theme already on your store, run `ntk checkout`. See [Theme Kit setup](/docs/storefront/themes/theme-kit#setup) for the required options
+3. Make changes, then run `ntk push`. Changes to the active theme go live on your storefront
 
 **Resources**
 - [Themes overview](/docs/storefront/themes) — theme structure and Theme Kit
@@ -140,7 +140,7 @@ Use apps to package an integration as an installable unit that works across mult
 
 **Get started**
 
-1. Review the [example apps](#example-apps) to understand the full pattern before writing any code
+1. Review the example apps below to understand the full pattern before writing any code
 2. Define your [App Manifest](/docs/apps/manifest)
 3. Implement the [OAuth install flow](/docs/apps/oauth/getting-started)
 

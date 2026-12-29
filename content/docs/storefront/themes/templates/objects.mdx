@@ -35,7 +35,7 @@ Returns a list of active storefront currencies you can iterate over, see [curren
 
 ### languages_active_storefront
 
-Returns a list of active storefront languages you can iterate over, see [language](#language).
+Returns a list of active storefront languages you can iterate over. Each item is a language code and a name.
 
 
 ```django title="Example Storefront Change Language Form"
@@ -812,7 +812,7 @@ Use the [`purchase_info_for_product`](/docs/storefront/themes/templates/tags#pur
 </Callout>
 
 <Callout type="warn">
-**Cart and user data must use the [Storefront GraphQL API](/docs/storefront/graphql).** All storefront pages are fully cached per language and currency combination. Per-user data (cart contents, authentication state, wishlists) rendered in server-side templates would be cached and served to other visitors. Use client-side JavaScript with the GraphQL API for all cart and user interactions.
+**In cached templates, load cart and user data with the [Storefront GraphQL API](/docs/storefront/graphql).** On your public domain, home, product, category, search, blog, support and content pages are cached and shared between visitors, including signed-in customers. Cart or account data rendered in them, or in their layouts and partials, is served to other visitors. The cart page is not cached.
 </Callout>
 
 

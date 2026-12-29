@@ -49,11 +49,14 @@ The Test Gateway behaves exactly as a regular gateway, when orders are created u
 
 ### Setup Test Gateway
 
-To setup the test gateway, go to **Settings > Payments > Add Gateway** to add the Test Gateway to your store. Next, add the Test Gateway to your default gateway group or use the gateway ID directly through the Admin API.
-
 <Callout type="warn">
-The `test` gateway path requires setting up the gateway and can negatively impact your store's live order flows. **Use with caution if your store has live traffic.**
+Orders sent to the Test Gateway are not charged. Keep it out of any gateway group that a live checkout or campaign uses.
 </Callout>
+
+To set up the Test Gateway, go to **Settings > Payments > Add Gateway** and select **Test Gateway**. **Add to Default Gateway Group** is ticked by default:
+
+- **Live store:** untick it, and pass the gateway ID in your test Admin API requests.
+- **Store not live yet:** leave it ticked. Before you take live orders, add your live gateway to the group, then open the Test Gateway and choose **Deactivate**.
 ## Test Subscriptions
 
 Both [test cards](#test-cards) and the [Test Gateway](#test-gateway) can create a test subscription. Use a test card to check the subscription terms after checkout. Use the Test Gateway to test gateway transactions on renewal. Scheduled renewals skip test subscriptions. See [Testing Subscriptions and Renewals](/docs/testing#testing-subscriptions-and-renewals).

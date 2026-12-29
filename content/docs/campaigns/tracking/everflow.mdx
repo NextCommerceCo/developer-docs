@@ -133,19 +133,24 @@ If an order is reopened later, for example after being archived, the app sends i
 
 - **Never pay affiliates from a GTM purchase tag alone.** A browser tag can fire without a completed order behind it. The app cannot.
 - **Funnel-step events are fine in GTM.** A partner can send page views, checkout started and similar events from their own container. Those are not sales.
-- **Changing setups? Add before you remove.** When moving a partner from a GTM conversion tag to the app, add the bridge, check one test order end to end, and only then remove the old tag.
+- **Changing setups? Add before you remove.** When moving a partner from a GTM conversion tag to the app, add the bridge and set the old tag up as described in [If a partner also reports from GTM](#if-a-partner-also-reports-from-gtm), so a sale is not counted twice. Check one test order end to end, and only then remove the old tag.
 
 ## If a partner also reports from GTM
 
 Some partners want their own Everflow conversion tag in GTM as well as the app. That only works when the tag sends the same transaction ID that is on the order.
 
-- **Pass the ID yourself.** Read it from where the click script saved it:
+- **Pass the ID yourself.** Read the ID the campaign puts on the order:
 
 ```js
-EF.conversion({
-  // ...the partner's other fields
-  transaction_id: localStorage.getItem('evclid')
-});
+// On SDK 0.4.x, use localStorage.getItem('evclid') instead
+var everflowId = next.context().attribution.everflow_transaction_id;
+
+if (everflowId) {
+  EF.conversion({
+    // ...the partner's other fields
+    transaction_id: everflowId
+  });
+}
 ```
 
 - **Do not let Everflow pick the ID.** A conversion sent without `transaction_id`, or one that uses `EF.getTransactionId()` or `EF.getAdvertiserTransactionId()`, can send a different click's ID, or several IDs joined together. The sale is then credited to the wrong click, or counted twice.
@@ -178,7 +183,7 @@ If the second network's ID ends up in `evclid`, its sales are sent to the first 
 3. Place an order with a [test card](/docs/testing).
 4. Open the order in your store dashboard. Its attribution should show an Everflow transaction ID.
 5. In Everflow, search for that transaction ID. You should see one conversion with your order number as the Order ID.
-6. **Reject the test conversion in Everflow.** If you do not, it counts as a real conversion and the affiliate is paid for it.
+6. **Reject the test conversion in Everflow.** Otherwise the affiliate can be paid. Canceling the order in NEXT does not reject it.
 7. Turn **Enable S2S Postback for test orders** off again.
 
 ## Comparing your numbers with your partner's

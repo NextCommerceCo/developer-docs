@@ -1,16 +1,4 @@
-import { Callout } from 'fumadocs-ui/components/callout';
+After payment, the customer's browser sends a form-encoded POST request to your `payment_return_url`, with the order data as a JSON string in the `response` field. If your framework has CSRF protection, exempt this URL.
 
-After the customer has completed their payment, they will be redirected to your application with a POST request containing data in the `response` key comprising all of the order information as a string. See examples below.
-
-<Callout type="warn">
-Order data structure follows Admin Order API and is application/x-www-form-urlencoded in  a variable called response. If the order data is an empty dictionary {}, it means payment collection was unsuccessful and the order was not created.
-</Callout>
-
-```python title="Example Parsing of Order Data"
-import json
-
-def order_receiver_view(request):
-    data = json.loads(request.POST.get("response"))
-    ...
-    return HttpResponse(status=201)
-```
+- **`response` has an order `number`**: the order was created. The data has the same structure as an Admin API order. Show the confirmation page.
+- **`response` has no `number`**: payment was not completed and there is no order. `payment_details`, when present, holds the error `key` and `message`. Send the customer back to checkout.

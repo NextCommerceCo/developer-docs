@@ -43,12 +43,12 @@ At this time, the primary use case of settings is to allow apps to store setting
 
 You can then use the settings in your app snippets.
 
-```javascript title="Example Settings Usage in Snippet"
-// access your app settings through app.settings.<settings name>
-
-if (app.settings.custom_app_id_enabled) {
-    console.log(app.settings.custom_app_id);
-}
+```django title="Example Settings Usage in Snippet"
+{% if app.settings.custom_app_id_enabled %}
+<script>
+    console.log("{{ app.settings.custom_app_id|escapejs }}");
+</script>
+{% endif %}
 ```
 
 <Callout type="info">

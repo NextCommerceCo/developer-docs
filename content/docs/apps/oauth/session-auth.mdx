@@ -17,9 +17,10 @@ The JWT token can be verified with your App `CLIENT ID` and `CLIENT SECRET`, see
 import jwt
 
 token = jwt.decode(
-    <TOKEN>, <APP CLIENT SECRET>,
-    audience=<APP CLIENT ID>
-    algorithms=["HS256"]
+    "<TOKEN>",
+    "<APP CLIENT SECRET>",
+    audience="<APP CLIENT ID>",
+    algorithms=["HS256"],
 )
 print(token)
 ```
@@ -43,7 +44,7 @@ Tokens include details of the store and the store user (id & email) making the r
 
 ## Token Expiration
 
-Tokens are shortlived with an expiration of 30 seconds, meaning they quickly expire and cannot be reused. It is recommended that you authenticate the users into your App with every request.
+Tokens expire after 60 seconds. It is recommended that you authenticate the users into your App with every request.
 
 ## Session Token Flow
 

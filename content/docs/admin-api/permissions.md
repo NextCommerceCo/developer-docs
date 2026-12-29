@@ -37,6 +37,7 @@ Admin API access is controlled granularly by Scopes that are associated with eac
 | `metadata:write` | Access to create and update metadata definitions |
 | `orders:read` | Access to list and view all orders |
 | `orders:write` | Access to create and update orders |
+| `shipping_methods:read` | Access to list and view all shipping methods |
 | `store:read` | Access to list and view store |
 | `subscriptions:read` | Access to list and view all subscriptions |
 | `subscriptions:write` | Access to create and update subscriptions |

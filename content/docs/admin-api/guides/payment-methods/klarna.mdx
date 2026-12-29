@@ -29,14 +29,13 @@ When creating a new order using Klarna using the orders_create API method, you m
     "payment_method": "klarna",
     "payment_details": {
         "payment_return_url": "<external checkout url>",
-        "payment_gateway": "<gateway id>", // optional
-        "payment_gateway_group": "<gateway group id>" // optional
+        "payment_gateway": 12 // optional, or payment_gateway_group
     }
 }
 ```
 
 <Callout type="idea">
-You can optionally provide a `payment_gateway` when creating the order to use a Klarna account connected to a specific gateway. 
+To choose which Klarna account processes the order, pass `payment_gateway` or `payment_gateway_group`, not both.
 
 </Callout>
 ## Redirect Customer to Klarna

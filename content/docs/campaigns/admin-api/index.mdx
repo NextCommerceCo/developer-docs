@@ -78,7 +78,9 @@ A package is the campaign's sellable reference to a product or variant. Its `id`
 - Only `name` and `product_id` are required.
 - Create packages before the offers that use them.
 - The response is a list with one package per variant, even for a single variant. Read each `id` from the list; the reference shows a single object.
-- A variant can be in only one package per campaign. A duplicate returns `400`. Sell it at another price with an offer.
+- Without `price`, a package uses the variant's store retail price when one is set, otherwise its store price. Without `price_recurring`, a subscription package uses the store's subscription price.
+- Without `product_variant_ids`, one package is created for every variant.
+- Each variant can have one package for one-time purchase and one for each subscription interval in a campaign. A duplicate returns `400`. Sell it at another price with an offer.
 - The dashboard creates packages when you pick products in an offer. Call [campaignsPackagesList](/docs/admin-api/reference/campaigns/campaignsPackagesList) first to avoid duplicates.
 
 ```json title="Create Package" http-method="POST" http-target="https://{store}.29next.store/api/admin/campaigns/{id}/packages/"
@@ -96,7 +98,7 @@ Don't create `1x`, `2x`, and `3x` packages. Create one package at the base price
 
 ### Create a Subscription Package
 
-Add `price_recurring`, `interval` (`day` or `month`), and `interval_count` to make a package recurring.
+Add `price_recurring`, `interval` (`day`, `week`, `month` or `year`), and `interval_count` to make a package recurring.
 
 ```json title="Create Recurring Package" http-method="POST" http-target="https://{store}.29next.store/api/admin/campaigns/{id}/packages/"
 {
@@ -105,7 +107,7 @@ Add `price_recurring`, `interval` (`day` or `month`), and `interval_count` to ma
   "product_variant_ids": [512],
   "price": "49.95", // charged on the initial order
   "price_recurring": "39.95", // charged on each renewal
-  "interval": "month", // day or month
+  "interval": "month", // day, week, month or year
   "interval_count": 1 // renew every 1 month
 }
 ```

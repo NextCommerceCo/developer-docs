@@ -29,8 +29,7 @@ Bankcard orders set `payment_method` to `card_token` and pass the tokenized card
     "card_token": "<card token>",        // from the iFrame (see below)
     "save_card": true,                    // customer agreed to save the card (default true)
     "statement_descriptor": "BRANDNAME",  // optional, up to 22 chars
-    "payment_gateway": 12,                // optional, route to a specific gateway
-    "payment_gateway_group": 3,           // optional, route to a gateway group
+    "payment_gateway": 12,                // optional, or payment_gateway_group
     "payment_return_url": "<url>"         // required for 3DS (see below)
 }
 ```
@@ -98,7 +97,7 @@ The platform picks the gateway. [3DS rules](#3d-secure-3ds2) still apply, so sen
 
 ## Card Tokenization (iFrame)
 
-Tokenize cards in our iFrame payment form before you send them to the Admin API. Your checkout never handles raw card data, which keeps it out of PCI scope.
+Tokenize cards in our iFrame payment form before you send them to the Admin API.
 
 <Callout type="info">
 Try the [Demo](https://nextcommerceco.github.io/demo-iframe-payment-form/). The source is on [GitHub](https://github.com/NextCommerceCo/demo-iframe-payment-form/blob/main/index.html).
@@ -303,12 +302,11 @@ Always assign `onValidation`. Without it, `submit()` skips the check and sends t
 ```js title="Retrieve Card Token"
 payment.onTokenized = (result) => {
   const payment_method = result.tokenResponse.payment_method;
-  console.log('Payment Method Data:', payment_method);
-  document.getElementById("card-token").textContent = payment_method.token;
-  submitButton.textContent = 'Pay Now';
-  submitButton.removeAttribute('disabled');
+  sendTokenToBackend(payment_method.token); // your own function
 };
 ```
+
+Keep the button disabled until your backend responds.
 
 <Callout type="warn">
 There are two tokens. `tokenResponse.token` is the transaction. `tokenResponse.payment_method.token` is the payment method. Pass the second one as `card_token`.
@@ -497,8 +495,7 @@ When creating an order using a 3DS2-enabled gateway, use `payment_method=card_to
 "payment_details": {
     "card_token": "<card token>",
     "payment_return_url": "<external checkout url>",
-    "payment_gateway": 12,             // optional
-    "payment_gateway_group": 3         // optional
+    "payment_gateway": 12              // optional, or payment_gateway_group
 }
 ```
 <Callout type="idea">

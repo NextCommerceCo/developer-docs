@@ -30,13 +30,13 @@ When creating a new order using iDEAL using the orders_create API method, you mu
     "payment_method": "ideal",
     "payment_details": {
         "payment_return_url": "<external checkout url>",
-        "payment_gateway": "<gateway ID with iDEAL account>" // optional
+        "payment_gateway": 12 // optional, or payment_gateway_group
     }
 }
 ```
 
 <Callout type="idea">
-You can optionally provide a `payment_gateway` when creating the order to use a iDEAL account connected to a specific gateway. 
+To choose which iDEAL account processes the order, pass `payment_gateway` or `payment_gateway_group`, not both.
 
 </Callout>
 ## Redirect Customer to iDEAL

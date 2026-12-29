@@ -65,6 +65,8 @@ Cart and order responses return `discounts`, `total_discounts`, and per-line dis
 
 To get started, create a new campaign with a package mapped to a product in your store. Use the examples below with your **Campaign API Key** to get started using the Campaign Cart API.
 
+Browser calls work only from `localhost`, `127.0.0.1` and hosts registered under [Domains](/docs/campaigns#domains), including their subdomains. Register your preview and live hosts before you deploy.
+
 ### Add Session Tracking
 
 Add the script below to every page of your campaign for full session tracking integration.
@@ -234,7 +236,7 @@ const result = await response.json();
 console.log(result); // Show result in console
 ```
 
-Only call `orderUpsellCreate` when `supports_post_purchase_upsells` is `true`. Otherwise, skip the upsell and show the receipt.
+Only call [`ordersUpsellCreate`](/docs/campaigns/api/orders/ordersUpsellCreate) when `supports_post_purchase_upsells` is `true`. Otherwise, skip the upsell and show the receipt.
 
 ```javascript title="Add Upsell to Order"
 const refId = '<YOUR ORDER REF ID>'

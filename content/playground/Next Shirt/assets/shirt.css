@@ -2463,7 +2463,8 @@ input[type="radio"] {
   outline: 0;
 }
 .method-body,
-.next-payment-fields {
+.next-payment-fields,
+.next-payment-note {
   margin: 0;
   padding: 16px;
   border-top: 1px solid var(--line);
@@ -2478,7 +2479,8 @@ input[type="radio"] {
     transform: translateY(-6px);
   }
 }
-.redirect {
+.redirect,
+.next-payment-note {
   display: grid;
   justify-items: center;
   gap: 8px;
@@ -2506,14 +2508,16 @@ input[type="radio"] {
 rect.redirect-go {
   fill: var(--acc);
 }
-.redirect-title {
+.redirect-title,
+.next-payment-note-title {
   max-width: 30ch;
   margin: 0;
   color: var(--ink);
   font: 500 16px/1.35 var(--sans);
   text-wrap: balance;
 }
-.redirect-note {
+.redirect-note,
+.next-payment-note-text {
   max-width: 44ch;
   margin: 0;
   color: var(--muted);
@@ -3209,7 +3213,8 @@ body .pac-container-nextcommerce .pac-close-button {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
-.next-payment-method:not([data-next-selected]) .next-payment-fields {
+.next-payment-method:not([data-next-selected]) .next-payment-fields,
+.next-payment-method:not([data-next-selected]) .next-payment-note {
   padding-block: 0;
   border-top-width: 0;
 }
@@ -3236,6 +3241,13 @@ body .pac-container-nextcommerce .pac-close-button {
 .next-payment-logo img {
   display: block;
   height: 14px;
+}
+.next-payment-note::before {
+  content: "";
+  width: 96px;
+  height: 56px;
+  margin-bottom: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='56' viewBox='0 0 96 56' fill='none' stroke='%2355555c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='5' width='60' height='46' rx='5'/%3E%3Cpath d='M1 16h60'/%3E%3Cpath d='M8 10.5h.01M14 10.5h.01M20 10.5h.01' stroke-width='2.5'/%3E%3Cpath d='M10 25h30M10 32h20'/%3E%3Crect x='10' y='39' width='24' height='6' rx='2' fill='%23d4ff3f' stroke='%23d4ff3f'/%3E%3Cpath d='M70 28h22m-7-7 7 7-7 7' stroke='%23d4ff3f'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .next-payment-fields > [data-next-field="card.number"] {
   grid-column: 1 / -1;

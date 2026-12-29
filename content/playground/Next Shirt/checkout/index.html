@@ -95,27 +95,19 @@ order: 2
 
           <section>
             <h2><span class="sec-n" aria-hidden="true">03</span><span data-next-i18n="page.checkout.shipping_method">Shipping method</span></h2>
-            <div class="stack" role="group" aria-label="Shipping method" data-next-i18n="[aria-label]page.checkout.shipping_method">
-            <button type="button" class="card card--ship" data-next-action="setShipping" data-next-shipping-id="1">
-              <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
-              <span class="card-main">
-                <span class="card-title" data-next-i18n="page.checkout.ship_standard">Standard</span>
-                <span class="card-desc" data-next-i18n="page.checkout.ship_standard_text">Tracked delivery</span>
-              </span>
-              <span class="card-price">
-                <span class="price on" data-next-show="cart.shipping_method.id == 1" data-next-query="cart.shipping_method.price"></span>
-              </span>
-            </button>
-            <button type="button" class="card card--ship" data-next-action="setShipping" data-next-shipping-id="2">
-              <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
-              <span class="card-main">
-                <span class="card-title" data-next-i18n="page.checkout.ship_express">Express</span>
-                <span class="card-desc" data-next-i18n="page.checkout.ship_express_text">Priority handling and delivery</span>
-              </span>
-              <span class="card-price">
-                <span class="price on" data-next-show="cart.shipping_method.id == 2" data-next-query="cart.shipping_method.price"></span>
-              </span>
-            </button>
+            <div class="stack" role="group" aria-label="Shipping method" data-next-i18n="[aria-label]page.checkout.shipping_method" data-next-each="campaign.shipping_methods">
+            <template>
+              <button type="button" class="card card--ship" data-next-action="setShipping">
+                <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                <span class="card-main">
+                  <span class="card-title" data-next-query="code"></span>
+                </span>
+                <span class="card-price">
+                  <span class="price" data-next-query="price"></span>
+                  <span class="on" data-next-show="selected" hidden></span>
+                </span>
+              </button>
+            </template>
             </div>
           </section>
 

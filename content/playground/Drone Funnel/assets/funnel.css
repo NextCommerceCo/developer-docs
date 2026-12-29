@@ -2040,3 +2040,11 @@ body .pac-container-nextcommerce .pac-close-button {
     url("cards/american-express.svg") 82px 0 / 35px 22px no-repeat,
     url("cards/discover.svg") 123px 0 / 35px 22px no-repeat;
 }
+
+/* The shipping methods listed from the campaign */
+.card--ship .card-title {
+  text-transform: capitalize;
+}
+.card--ship .on:empty {
+  display: none;
+}

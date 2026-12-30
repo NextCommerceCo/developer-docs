@@ -1469,74 +1469,16 @@ input[type="radio"] {
 
 /* Express and payment methods */
 [data-next-express] {
-  display: grid;
   gap: 10px;
   margin-top: 32px;
 }
 [data-next-express] > :not(button, .next-native-pay) {
-  grid-column: 1 / -1;
-}
-[data-next-express]:has(> button:nth-of-type(3)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-[data-next-express] > button:nth-of-type(odd):last-of-type,
-[data-next-express] > button:nth-of-type(odd):last-of-type + .next-native-pay {
-  grid-column: 1 / -1;
-}
-@media (min-width: 720px) {
-  [data-next-express]:has(> button:nth-of-type(2)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  [data-next-express]:has(> button:nth-of-type(3)):not(
-      :has(> button:nth-of-type(4))
-    ) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  [data-next-express]:has(> button:nth-of-type(3)):not(
-      :has(> button:nth-of-type(4))
-    )
-    > :is(button, .next-native-pay) {
-    grid-column: auto;
-  }
-}
-[data-next-express] .payment-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 52px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 8px;
-  background: #000000;
-  color: #ffffff;
-  cursor: pointer;
+  flex: 0 0 100%;
 }
 [data-next-express] .next-native-pay {
   overflow: hidden;
   border-radius: 8px;
   color-scheme: light;
-}
-[data-next-express] .payment-btn.cc-paypal {
-  background: #ffc439;
-  color: #111111;
-}
-[data-next-express] .payment-btn.cc-shop-pay {
-  background: #5433eb;
-}
-[data-next-express] .payment-btn > div:first-child {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-[data-next-express] .payment-btn img {
-  display: block;
-  width: auto;
-  height: 22px;
-}
-[data-next-express] .payment-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 .express-title {
   color: var(--muted);

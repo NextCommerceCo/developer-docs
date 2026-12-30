@@ -11,6 +11,8 @@ order: 2
     <meta name="color-scheme" content="dark" />
     <title data-next-i18n="page.checkout.page_title">Checkout · Drone Hawk</title>
     <link rel="stylesheet" href="/drone-funnel/assets/funnel.css" />
+    <!-- postMessage / iframe debugger. Does nothing unless the URL has ?pmdebug=1 (see the file header). Not deferred: it must run before the SDK and payment.js. -->
+    <script src="/drone-funnel/assets/pm-debug.js"></script>
     <script src="/drone-funnel/assets/i18n.js"></script>
     <script>
       window.nextConfig = window.nextConfig || {};

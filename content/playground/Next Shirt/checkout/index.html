@@ -11,6 +11,8 @@ order: 2
     <meta name="color-scheme" content="dark" />
     <title data-next-i18n="page.checkout.title">Checkout · Next Shirt</title>
     <link rel="stylesheet" href="/next-shirt/assets/shirt.css" />
+    <!-- postMessage / iframe debugger. Does nothing unless the URL has ?pmdebug=1 (see the file header). Not deferred: it must run before the SDK and payment.js. -->
+    <script src="/next-shirt/assets/pm-debug.js"></script>
     <script src="/next-shirt/assets/i18n.js"></script>
     <script>
       (window.nextConfig ||= {}).addressConfig = { enableAutocomplete: true };

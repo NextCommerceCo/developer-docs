@@ -54,7 +54,7 @@ const PUBLIC_DIR = join(ROOT, 'public');
 const OUTPUT_DIR = join(PUBLIC_DIR, 'preview');
 
 const SDK_LOADER_URL =
-  'https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.5/dist/loader.js';
+  'https://cdn.jsdelivr.net/gh/NextCommerceCo/campaign-cart@v0.5.4-beta.6/dist/loader.js';
 
 const LAYOUT_STYLES = {
   center:
